@@ -198,6 +198,52 @@
     ],
     "volume": "WCBarrel",
     "wavelength": 400.0
+   },
+   {
+    "detector": "hk_id",
+    "name": "hk_id",
+    "sources": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      8.0,
+      3.0,
+      -5.0
+     ],
+     [
+      12.0,
+      0.0,
+      12.0
+     ]
+    ],
+    "volume": "WCBarrel",
+    "wavelength": 400.0
+   },
+   {
+    "detector": "hk_od",
+    "name": "hk_od",
+    "sources": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      8.0,
+      3.0,
+      -5.0
+     ],
+     [
+      12.0,
+      0.0,
+      12.0
+     ]
+    ],
+    "volume": "WCBarrel",
+    "wavelength": 400.0
    }
   ],
   "mc": [
