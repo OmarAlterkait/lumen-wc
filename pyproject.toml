@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lumen-wc"
-version = "0.2.0"
+version = "0.2.2"
 description = "lumen for water Cherenkov detectors (WCSim: Super-K, WCTE, ANNIE, Hyper-K, IWCD)."
 readme = "README.md"
 license = "Apache-2.0"
