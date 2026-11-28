@@ -423,34 +423,6 @@
    "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/gdml-repaired.tar.gz",
    "sha256": "sha256:36ff44312e58818ca4d8de5d5de178e74d5dd0c1e11267a38c62e2c788878502"
   },
-  "mc-gate-wc-de9e145": {
-   "files": {
-    "annie_photons.npz": "sha256:e91975de3f39a04450cc98107194bdcd33f1975d920b0377c3c42acbde72f830",
-    "annie_record.npz": "sha256:3b90d0bfa6c32359e1affd9963720593574f1cc19be30cb59224e52b2cb4c370",
-    "sk_photons.npz": "sha256:a151140df74093442b2bcba2fd19a3d01efe75c9b659c587a28d1a52e3f2852e",
-    "sk_record.npz": "sha256:10a3660e454a85ada285c9626557092f53270f697fd074df92589c066a663170",
-    "wcte_photons.npz": "sha256:dae632a7539f0269414ef0e2e8fda92be6519c5ca4704da8478d53a9fd908392",
-    "wcte_record.npz": "sha256:67588ec715a6288b5a5a1592f42d281a5a67d2d480f587565a23c667228dcdaa"
-   },
-   "id": "mc-gate-wc-de9e145",
-   "inputs": {
-    "annie_photons.npz": "annie_photons.npz",
-    "annie_record.npz": "annie_record.npz",
-    "sk_photons.npz": "sk_photons.npz",
-    "sk_record.npz": "sk_record.npz",
-    "wcte_photons.npz": "wcte_photons.npz",
-    "wcte_record.npz": "wcte_record.npz"
-   },
-   "producer": {
-    "commit": "de9e145",
-    "lumen": "lumen p3/final (lumen-wc f890108)",
-    "photons": "fixed emission rows per detector (FromArrays), sampled once from the detector's golden event by lumen's port of 0.1",
-    "tool": "gates/mc_gate.py (lumen.compare.mc record: 16 seeds x 65,536 photons, the arrivals and the derivatives along each family key)"
-   },
-   "reduced": "2026-11-19",
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/mc-gate-wc-de9e145.tar.gz",
-   "sha256": "sha256:6f48317bb28b78e9aaca7e83ecfdda3d93b490f7400da7221e8a61b06c01f918"
-  },
   "wcsim-annie-e88314b": {
    "chunks": 8,
    "files": {

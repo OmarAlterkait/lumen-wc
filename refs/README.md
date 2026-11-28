@@ -10,7 +10,6 @@ first use. Each product's `producer` entry in the manifest records the tool, its
 | `sk-g4ref-original`, `hk-g4ref-original`, `wcte-g4ref-original`, `annie-g4ref-original` | g4ref on the original GDMLs: their producers' `run` blocks with lumen's `tools/g4ref` (`references.sh --runs`, `make_store.sh --runs`) |
 | `sk-g4ref-export`, `hk-g4ref-export`, `wcte-g4ref-export`, `annie-g4ref-export` | g4ref on the overlap-free exports (`python -m lumen.compare.ownership`), the same way |
 | `mc-gate-wc-3b241f1` | lumen's `tools/g4ref/mc_store.sh STORE ID lumen_wc ...`: the MC gate's records at lumen 3b241f1 (`python -m lumen.compare gate --package lumen_wc`, each record's environment inside it and in the producer) and the same photon files; the mc checks gate on it |
-| `mc-gate-wc-de9e145` | lumen's `tools/g4ref/mc_store.sh STORE ID lumen_wc ...`: the MC gate's records (`python -m lumen.compare.mc gate --package lumen_wc`) and its photon files; superseded by mc-gate-wc-3b241f1 (records before lumen's deposit convention, decision 11: arrivals over A_n) |
 
 The g4ref runs on the original GDMLs (`g4ref-sk`, `g4ref-wcte`, `g4ref-annie`) read the product `gdml-repaired`, which `make_store.sh`
 writes from WCSim's exports with `python -m lumen.gdml.repair` (its edits listed in the producer). The stored
