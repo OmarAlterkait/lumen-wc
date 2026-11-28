@@ -175,6 +175,29 @@
     ],
     "volume": "WCBarrel",
     "wavelength": 400.0
+   },
+   {
+    "detector": "iwcd",
+    "name": "iwcd",
+    "sources": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      1.5,
+      1.0,
+      -1.0
+     ],
+     [
+      2.5,
+      -1.5,
+      1.5
+     ]
+    ],
+    "volume": "WCBarrel",
+    "wavelength": 400.0
    }
   ],
   "mc": [
