@@ -252,21 +252,21 @@
     "name": "sk",
     "photons": "sk_photons.npz",
     "record": "sk_record.npz",
-    "reference": "mc-gate-wc-3b241f1"
+    "reference": "mc-gate-wc-31c349d"
    },
    {
     "detector": "wcte",
     "name": "wcte",
     "photons": "wcte_photons.npz",
     "record": "wcte_record.npz",
-    "reference": "mc-gate-wc-3b241f1"
+    "reference": "mc-gate-wc-31c349d"
    },
    {
     "detector": "annie",
     "name": "annie",
     "photons": "annie_photons.npz",
     "record": "annie_record.npz",
-    "reference": "mc-gate-wc-3b241f1"
+    "reference": "mc-gate-wc-31c349d"
    }
   ]
  },
@@ -1036,6 +1036,73 @@
    "reduced": "2026-11-20",
    "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/mc-gate-wc-3b241f1.tar.gz",
    "sha256": "sha256:c71ec545729d4e95b4604323f407331888a49da02f1934053614dab284eb940d"
+  },
+  "mc-gate-wc-31c349d": {
+   "files": {
+    "annie_photons.npz": "sha256:e91975de3f39a04450cc98107194bdcd33f1975d920b0377c3c42acbde72f830",
+    "annie_record.npz": "sha256:4810e2015dd9874b23aa150fbb817ab87b65786661826deca5a55bdcebdf51d0",
+    "sk_photons.npz": "sha256:a151140df74093442b2bcba2fd19a3d01efe75c9b659c587a28d1a52e3f2852e",
+    "sk_record.npz": "sha256:cf8ab461d979937c5f01e73393fe1d2f555f7b894deb02e3237dc6f04e653dd2",
+    "wcte_photons.npz": "sha256:dae632a7539f0269414ef0e2e8fda92be6519c5ca4704da8478d53a9fd908392",
+    "wcte_record.npz": "sha256:801bfcb62a137cfb7d3276c6c9b56036e9aaa5d035b8ef47b732f0a847f40991"
+   },
+   "id": "mc-gate-wc-31c349d",
+   "inputs": {
+    "annie_photons.npz": "annie_photons.npz",
+    "annie_record.npz": "annie_record.npz",
+    "sk_photons.npz": "sk_photons.npz",
+    "sk_record.npz": "sk_record.npz",
+    "wcte_photons.npz": "wcte_photons.npz",
+    "wcte_record.npz": "wcte_record.npz"
+   },
+   "producer": {
+    "commit": "31c349d",
+    "lumen": "lumen 31c349d (lumen-wc lumen-0.2.2 d678c31; tallymap v0.9.0 cef8f49)",
+    "photons": "fixed emission rows per detector (FromArrays), sampled once from the detector's reference event",
+    "tool": "python -m lumen.compare gate --package lumen_wc (lumen.compare.mc record: 16 seeds x 65,536 photons, the arrivals and the derivatives along each family key)",
+    "environment": {
+     "annie": {
+      "commits": {
+       "lumen": "0.2.2.dev98+g31c349d (tree 31c349d23740)",
+       "tallymap": "0.9.0",
+       "jax": "0.6.2",
+       "jaxlib": "0.6.2",
+       "cuda": "PJRT C API cuda 12080",
+       "nvrtc": "12.9.86"
+      },
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "date": "2026-11-29 22:24"
+     },
+     "sk": {
+      "commits": {
+       "lumen": "0.2.2.dev98+g31c349d (tree 31c349d23740)",
+       "tallymap": "0.9.0",
+       "jax": "0.6.2",
+       "jaxlib": "0.6.2",
+       "cuda": "PJRT C API cuda 12080",
+       "nvrtc": "12.9.86"
+      },
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "date": "2026-11-29 22:18"
+     },
+     "wcte": {
+      "commits": {
+       "lumen": "0.2.2.dev98+g31c349d (tree 31c349d23740)",
+       "tallymap": "0.9.0",
+       "jax": "0.6.2",
+       "jaxlib": "0.6.2",
+       "cuda": "PJRT C API cuda 12080",
+       "nvrtc": "12.9.86"
+      },
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "date": "2026-11-29 22:21"
+     }
+    },
+    "environment_note": "tallymap reports its package version (0.9.0); the tree is its tag v0.9.0 (cef8f49), lumen's pin"
+   },
+   "reduced": "2026-11-29",
+   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.2/mc-gate-wc-31c349d.tar.gz",
+   "sha256": "sha256:4b65bd81049fc354554082413cf36797a5eb8d37dcacaf018bad1a1295151294"
   }
  }
 }

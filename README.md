@@ -48,5 +48,5 @@ references of Super-K and WCTE (about 100 MB). All of this repository's referenc
 | `tests/` | the recipes', value sets' and references' tests (`pytest`) |
 
 What runs where: `pytest` here needs no GPU except the notebooks. The MC gate (`python -m lumen.compare gate
---package lumen_wc [NAME ...]`: converted with the recipes, bitwise against the manifest's reference records), the gradient gates on
+--package lumen_wc [NAME ...]`: converted with the recipes, bitwise against the manifest's reference records, made on an NVIDIA A100: bitwise on that GPU model only), the gradient gates on
 64 seeds and the comparisons with WCSim and Geant4 need a GPU; they run on a GPU host before a release, not on GitHub.
