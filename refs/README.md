@@ -53,8 +53,11 @@ Geant4 10.7 behaviours, both on by default:
 
 lumen-sim builds WCSim e2dc7a48 with lumen's `tools/images/wcsim/` patches: a GDML writer, the stepping action's
 boundary cast (a C cast that crashes on Geant4 10.7), Hyper-K's obsolete-geometry exit removed, and the C++ standard
-ROOT 6.26 needs. Before 0.2.2 the WCSim references ran WCSim on Geant4 10.3.3 (the collaboration's image): its photons
-crossed water faster than Geant4 10.7.4's (hit times a uniform 0.9982 of g4ref's on WCTE). Each macro names its tuning
+ROOT 6.26 needs. Before 0.2.2 the WCSim references ran WCSim on Geant4 10.3.3 (the collaboration's image). On Geant4
+10.7.4 WCSim has Geant4 10.7's photon speed after a boundary step, which g4ref corrects (above): its hit times are 0.2 %
+short of g4ref's on WCTE (median 0.9978) and 22 % short on Hyper-K's OD sources, where photons cross many Tyvek
+boundaries (g4ref with `--no-fix-velocity` gives WCSim's times there: median 59.8 ns against WCSim's 59.7, g4ref's own
+76.9; WCSim's WLS time profile moves nothing measurable). The WCSim checks are reported cross-checks; g4ref's gate. Each macro names its tuning
 file (`# tuning:`); `tuning_parameters_iwcd.mac` and `tuning_parameters_hkfd.mac` differ only in the three OD
 reflectivities, which only a geometry with an OD reads.
 
