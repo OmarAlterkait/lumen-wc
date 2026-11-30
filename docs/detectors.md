@@ -55,28 +55,29 @@ no source gives (fit ranges, the charge histogram's grid, an efficiency or gain 
 reason (`provenance.choices`), and the tests check that every field is one or the other. The validation report is
 regenerated after a change to the value sets or the recipes.
 
-## Validation summary (0.2.0)
+## Validation summary (0.2.2)
 
-From the records in [validation-report.md](validation-report.md) (`python -m lumen.compare charge|gradients`, lumen
-3b241f1 with tallymap cba41b6 and jax 0.6.2, RTX 2080 Ti, 2026-11-20). Total charge, lumen over the reference, with both
-Monte Carlo errors; the g4ref rows gate (|z| ≤ 3), the WCSim rows gate only where the detector has no g4ref reference
-(the Hyper-K ID and OD, IWCD).
+From the records in [validation-report.md](validation-report.md) (`python -m lumen.compare charge|geometry|gradients`,
+lumen 31c349d with tallymap 0.9.0 and jax 0.6.2, NVIDIA A100, 2026-11-29). Total charge, lumen over the reference, with
+both Monte Carlo errors; the g4ref rows gate (|z| ≤ 3), the WCSim rows gate only where the detector has no g4ref
+reference (the Hyper-K ID and OD, IWCD).
 
 | detector | against Geant4 10.7.4 (g4ref, export) | against WCSim | Geant4 export / original |
 |---|---|---|---|
 | Super-K | 1.0001 ± 0.0006 | 0.9991 ± 0.0006 | 0.9994 ± 0.0008 |
-| WCTE | 0.9996 ± 0.0007 | 0.9999 ± 0.0007 | 1.0008 ± 0.0009 |
+| WCTE | 0.9997 ± 0.0007 | 0.9999 ± 0.0007 | 1.0008 ± 0.0009 |
 | ANNIE | 0.9991 ± 0.0008 | 1.0760 ± 0.0014 (below) | 1.0008 ± 0.0010 |
 | Hyper-K | 0.9994 ± 0.0006 | 0.9989 ± 0.0006 | 1.0000 ± 0.0007 |
-| Hyper-K ID |  | 1.0002 ± 0.0005 |  |
-| Hyper-K OD |  | 0.9990 ± 0.0015 |  |
-| IWCD |  | 1.0000 ± 0.0007 |  |
+| Hyper-K ID |  | 1.0003 ± 0.0005 |  |
+| Hyper-K OD |  | 0.9996 ± 0.0015 |  |
+| IWCD |  | 0.9998 ± 0.0007 |  |
 
-Every gated charge row passes (105 of 105, per-sensor agreement included). Gradient gates (16 seeds of 32,768 photons;
-the production comparison on 64 seeds): ANNIE 24 of 24, Super-K 8 of 8, WCTE 19 of 19 gated parameter families pass; 8,
-5 and 15 more are reported, not gated. Super-K's reverse-mode row (jax.grad of a fixed weighting of the arrivals against
-fixed-reference finite differences, lumen 96f0633 with tallymap a7d93d4): largest ratio 0.042, 10 of 10 tested families
-agree; the other detectors have no reverse-mode row.
+Every gated charge row passes (105 of 105, per-sensor agreement included). Gradient gates (64 seeds of 32,768
+photons; the production comparison on 64 seeds): ANNIE 26 of 26, Super-K 8 of 8, WCTE 19 of 19, IWCD 15 of 15,
+Hyper-K ID 13 of 13 and Hyper-K OD 13 of 13 gated parameter families pass; 6, 5, 18, 6, 15 and 21 more are reported,
+not gated. Super-K's reverse-mode row (jax.grad of a fixed weighting of the arrivals against fixed-reference finite
+differences): largest ratio 0.057, 9 of 9 tested families agree; the other detectors have no reverse-mode row. The
+geometry check (points located as Geant4 locates them on the overlap-free export) passes on Super-K, WCTE and ANNIE.
 
 **ANNIE against WCSim.** ANNIE's WCSim runs on Geant4 10.1.3, which loses 7 to 8 % of the light reflected off the
 inner-structure frame where g4ref and lumen agree (a navigation difference of that Geant4 build, measured with a minimal
