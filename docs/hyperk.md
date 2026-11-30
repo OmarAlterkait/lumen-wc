@@ -24,7 +24,7 @@ its WCSim reference ran.
 
 ## The GDML
 
-WCSim publishes no GDML file. `refs/wcsim/run.sh DET gdml` builds the geometry with WCSim e2dc7a4 and writes it with
+WCSim publishes no GDML file. WCSim e2dc7a4 builds the geometry (`src/lumen_wc/wcsim_run/macros/<det>.mac`) and writes it with
 Geant4's GDML writer (`refs/wcsim/patches/wcsim_main_gdml.patch`, built against Geant4 10.7.4), with three changes at
 export that leave the geometry as WCSim builds it (`refs/wcsim/patches/wcsim_hk_export.patch`: the mPMTs'
 parameterised tubes written as placements, the realistic placement's assemblies written as their placements, and

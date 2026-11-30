@@ -1,11 +1,11 @@
 {
- "note": "Hyper-K and IWCD geometry as WCSim e2dc7a48 builds it, exported to GDML by WCSim itself (WCSim publishes no GDML file: url and commit are of the WCSim source, export says how the file was written; the patches add the GDML writer and the three export-time changes of lumen_wc.wcsim, none of which changes the geometry). WCSim is MIT-licensed (its LICENSE at that commit). The export has export_sha256, the sha256 of the GDML each WCSim charge reference holds (references.json: products wcsim-hk-, wcsim-hk-id-, wcsim-hk-od- and wcsim-iwcd-e2dc7a48). Like SK's and WCTE's exports it writes inf in one GROUPVEL table (3 values, on a surface, which no Geant4 process reads), which Geant4 and lumen refuse; what ships is the copy python -m lumen.gdml.repair writes (repair), stored xz-compressed (<name>.gdml.xz); sha256 and bytes are of the decompressed file, checked when it is converted (lumen_wc.inputs).",
+ "note": "Super-K, WCTE, Hyper-K and IWCD geometry as WCSim e2dc7a48 builds it, exported to GDML by WCSim itself (WCSim publishes no GDML file: url and commit are of the WCSim source, export says how the file was written; the patches add the GDML writer and the three export-time changes of lumen_wc.wcsim, none of which changes the geometry). WCSim is MIT-licensed (its LICENSE at that commit). The export has export_sha256, the sha256 of the GDML each WCSim charge reference holds (the WCSim e2dc7a48 products of lumen-wc 0.2.0, whose GDML each holds). Each export writes inf in one GROUPVEL table (3 values, on a surface, which no Geant4 process reads), which Geant4 and lumen refuse; what ships is the copy python -m lumen.gdml.repair writes (repair), stored xz-compressed (<name>.gdml.xz); sha256 and bytes are of the decompressed file, checked when it is converted (lumen_wc.inputs).",
  "files": {
   "hk.gdml": {
    "url": "https://github.com/WCSim/WCSim/tree/e2dc7a48b1f83c74a541123542606a90d7b67a6f",
    "repo": "https://github.com/WCSim/WCSim",
    "commit": "e2dc7a48b1f83c74a541123542606a90d7b67a6f",
-   "export": "refs/wcsim/run.sh hk gdml (refs/wcsim/macros/hk.mac, macros/tuning_parameters_iwcd.mac; WCSim built with refs/wcsim/patches/wcsim_main_gdml.patch and wcsim_hk_export.patch against Geant4 10.7.4)",
+   "export": "WCSim's /persistency/gdml/write after src/lumen_wc/wcsim_run/macros/hk.mac (macros/tuning_parameters_iwcd.mac; WCSim built with refs/wcsim/patches/wcsim_main_gdml.patch and wcsim_hk_export.patch against Geant4 10.7.4)",
    "export_bytes": 14295762,
    "export_sha256": "415ceeb76faed32cf0a58280a462055d985dbd6a97660eb11e4dd989defe16db",
    "repair": "python -m lumen.gdml.repair EXPORT DST: matrix 'GROUPVEL0x558fd1e04150': 3 non-finite value(s) written +-1e30 (nothing else changed)",
@@ -16,7 +16,7 @@
    "url": "https://github.com/WCSim/WCSim/tree/e2dc7a48b1f83c74a541123542606a90d7b67a6f",
    "repo": "https://github.com/WCSim/WCSim",
    "commit": "e2dc7a48b1f83c74a541123542606a90d7b67a6f",
-   "export": "refs/wcsim/run.sh hkid gdml (refs/wcsim/macros/hkid.mac, macros/tuning_parameters_iwcd.mac; WCSim built with refs/wcsim/patches/wcsim_main_gdml.patch and wcsim_hk_export.patch against Geant4 10.7.4)",
+   "export": "WCSim's /persistency/gdml/write after src/lumen_wc/wcsim_run/macros/hkid.mac (macros/tuning_parameters_iwcd.mac; WCSim built with refs/wcsim/patches/wcsim_main_gdml.patch and wcsim_hk_export.patch against Geant4 10.7.4)",
    "export_bytes": 7097968,
    "export_sha256": "e4f34c1a5ef8a616977a03cd463645ef0c320bca6dd84a991cf56559d72a4c8b",
    "repair": "python -m lumen.gdml.repair EXPORT DST: matrix 'GROUPVEL0x55cac306abb0': 3 non-finite value(s) written +-1e30 (nothing else changed)",
@@ -27,7 +27,7 @@
    "url": "https://github.com/WCSim/WCSim/tree/e2dc7a48b1f83c74a541123542606a90d7b67a6f",
    "repo": "https://github.com/WCSim/WCSim",
    "commit": "e2dc7a48b1f83c74a541123542606a90d7b67a6f",
-   "export": "refs/wcsim/run.sh hkod gdml (refs/wcsim/macros/hkod.mac, macros/tuning_parameters_hkfd.mac; WCSim built with refs/wcsim/patches/wcsim_main_gdml.patch and wcsim_hk_export.patch against Geant4 10.7.4)",
+   "export": "WCSim's /persistency/gdml/write after src/lumen_wc/wcsim_run/macros/hkod.mac (macros/tuning_parameters_hkfd.mac; WCSim built with refs/wcsim/patches/wcsim_main_gdml.patch and wcsim_hk_export.patch against Geant4 10.7.4)",
    "export_bytes": 8501134,
    "export_sha256": "9a2fab5e1bb23574ab80d7c288bfd51d08a55ca8e53bebafe3932bc01624e8e6",
    "repair": "python -m lumen.gdml.repair EXPORT DST: matrix 'GROUPVEL0x55e4789d70a0': 3 non-finite value(s) written +-1e30 (nothing else changed)",
@@ -38,12 +38,34 @@
    "url": "https://github.com/WCSim/WCSim/tree/e2dc7a48b1f83c74a541123542606a90d7b67a6f",
    "repo": "https://github.com/WCSim/WCSim",
    "commit": "e2dc7a48b1f83c74a541123542606a90d7b67a6f",
-   "export": "refs/wcsim/run.sh iwcd gdml (refs/wcsim/macros/iwcd.mac, macros/tuning_parameters_iwcd.mac; WCSim built with refs/wcsim/patches/wcsim_main_gdml.patch and wcsim_hk_export.patch against Geant4 10.7.4)",
+   "export": "WCSim's /persistency/gdml/write after src/lumen_wc/wcsim_run/macros/iwcd.mac (macros/tuning_parameters_iwcd.mac; WCSim built with refs/wcsim/patches/wcsim_main_gdml.patch and wcsim_hk_export.patch against Geant4 10.7.4)",
    "export_bytes": 324932,
    "export_sha256": "857445e385e909282d8886afad0d038b2b4b8331ca2eed6564619ee5e1cad058",
    "repair": "python -m lumen.gdml.repair EXPORT DST: matrix 'GROUPVEL0x55b4bc4f8440': 3 non-finite value(s) written +-1e30 (nothing else changed)",
    "bytes": 324935,
    "sha256": "8d7455e67ee86ceef34d1a51560d9802ba446e2389a480529ec161195ad82dd6"
+  },
+  "sk.gdml": {
+   "url": "https://github.com/WCSim/WCSim/tree/e2dc7a48b1f83c74a541123542606a90d7b67a6f",
+   "repo": "https://github.com/WCSim/WCSim",
+   "commit": "e2dc7a48b1f83c74a541123542606a90d7b67a6f",
+   "export": "WCSim's /persistency/gdml/write after src/lumen_wc/wcsim_run/macros/sk.mac (macros/tuning_parameters_iwcd.mac; WCSim built with refs/wcsim/patches/wcsim_main_gdml.patch against Geant4 10.7.4)",
+   "export_bytes": 7952090,
+   "export_sha256": "1f58c50127110e168e6546d2bfbf993104b3dd9f09a9d0e1b335bbc048d7e169",
+   "repair": "python -m lumen.gdml.repair EXPORT DST: matrix 'GROUPVEL0x557c1b341300': 3 non-finite value(s) written +-1e30 (nothing else changed)",
+   "bytes": 7952093,
+   "sha256": "05fea92f31049aa910441af2bf990f96b7f5186897fe833c9f3e8c1ffe73b38b"
+  },
+  "wcte.gdml": {
+   "url": "https://github.com/WCSim/WCSim/tree/e2dc7a48b1f83c74a541123542606a90d7b67a6f",
+   "repo": "https://github.com/WCSim/WCSim",
+   "commit": "e2dc7a48b1f83c74a541123542606a90d7b67a6f",
+   "export": "WCSim's /persistency/gdml/write after src/lumen_wc/wcsim_run/macros/wcte.mac (macros/tuning_parameters_iwcd.mac; WCSim built with refs/wcsim/patches/wcsim_main_gdml.patch against Geant4 10.7.4)",
+   "export_bytes": 229622,
+   "export_sha256": "ce6123ed68da113896981e55d6c864c330aaf98f8aee71a212c3d9fe595fc3da",
+   "repair": "python -m lumen.gdml.repair EXPORT DST: matrix 'GROUPVEL0x564f8cb590b0': 3 non-finite value(s) written +-1e30 (nothing else changed)",
+   "bytes": 229625,
+   "sha256": "3fb956572fa9e7a939b4c9d69bfcb910ecf05c1cb7c047282025611844b1adba"
   }
  }
 }

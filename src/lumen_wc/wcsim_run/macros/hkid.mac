@@ -6,3 +6,7 @@
 /hits/verbose 0
 /WCSim/WCgeom HyperK_HybridmPMT_IDonly_Realistic
 /WCSim/Construct
+/DarkRate/SetDetectorElement tank
+/DarkRate/SetDarkRate 0 kHz
+/DarkRate/SetDetectorElement tankPMT2
+/DarkRate/SetDarkRate 0 kHz

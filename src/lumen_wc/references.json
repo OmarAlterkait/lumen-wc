@@ -7,7 +7,7 @@
     "dt": 1.0,
     "name": "sk",
     "nt": 700,
-    "reference": "wcsim-sk-e2dc7a48",
+    "reference": "wcsim-sk",
     "note": "WCSim e2dc7a48 runs Geant4 10.3.3, whose photons cross water faster than Geant4 10.7.4's (on WCTE's sources WCSim's hit times are a uniform 0.9982 of g4ref's, KS p 0.79 once scaled): a reported cross-check, the detector gating on g4ref on its export"
    },
    {
@@ -22,7 +22,7 @@
     "dt": 0.25,
     "name": "wcte",
     "nt": 280,
-    "reference": "wcsim-wcte-e2dc7a48",
+    "reference": "wcsim-wcte",
     "note": "WCSim e2dc7a48 runs Geant4 10.3.3, whose photons cross water faster than Geant4 10.7.4's (on WCTE's sources WCSim's hit times are a uniform 0.9982 of g4ref's, KS p 0.79 once scaled): a reported cross-check, the detector gating on g4ref on its export"
    },
    {
@@ -55,7 +55,7 @@
     "dt": 1.0,
     "name": "hk",
     "nt": 1000,
-    "reference": "wcsim-hk-e2dc7a48"
+    "reference": "wcsim-hk"
    },
    {
     "detector": "hk",
@@ -69,7 +69,7 @@
     "dt": 0.25,
     "name": "iwcd",
     "nt": 400,
-    "reference": "wcsim-iwcd-e2dc7a48",
+    "reference": "wcsim-iwcd",
     "note": "WCSim e2dc7a48 runs Geant4 10.3.3, whose photons cross water faster than Geant4 10.7.4's (on WCTE's sources WCSim's hit times are a uniform 0.9982 of g4ref's, KS p 0.79 once scaled): a reported cross-check, the detector gating on g4ref on its export"
    },
    {
@@ -78,7 +78,7 @@
     "group_column": "collection",
     "name": "hk_id",
     "nt": 1000,
-    "reference": "wcsim-hk-id-e2dc7a48",
+    "reference": "wcsim-hk-id",
     "note": "WCSim e2dc7a48 runs Geant4 10.3.3, whose photons cross water faster than Geant4 10.7.4's (on WCTE's sources WCSim's hit times are a uniform 0.9982 of g4ref's, KS p 0.79 once scaled): a reported cross-check, the detector gating on g4ref on its export"
    },
    {
@@ -88,14 +88,14 @@
     "name": "hk_od",
     "note": "WCSim runs G4OpWLS with the exponential time profile (WCSimPhysicsListFactory.cc:154, e2dc7a48; the run macro sets it again), recorded by the recipes' decision wls_exponential; with tuning_parameters_hkfd.mac; WCSim e2dc7a48 runs Geant4 10.3.3, whose photons cross water faster than Geant4 10.7.4's (on WCTE's sources WCSim's hit times are a uniform 0.9982 of g4ref's, KS p 0.79 once scaled): a reported cross-check, the detector gating on g4ref on its export",
     "nt": 1000,
-    "reference": "wcsim-hk-od-e2dc7a48"
+    "reference": "wcsim-hk-od"
    },
    {
     "detector": "iwcd",
     "dt": 0.25,
     "name": "iwcd_g4",
     "nt": 400,
-    "reference": "iwcd-g4ref-export-7c5f402a"
+    "reference": "iwcd-g4ref-export"
    },
    {
     "detector": "hk_id",
@@ -103,7 +103,7 @@
     "group_column": "collection",
     "name": "hk_id_g4",
     "nt": 1000,
-    "reference": "hk-id-g4ref-export-7c5f402a"
+    "reference": "hk-id-g4ref-export"
    },
    {
     "detector": "hk_od",
@@ -111,22 +111,18 @@
     "group_column": "collection",
     "name": "hk_od_g4",
     "nt": 1000,
-    "reference": "hk-od-g4ref-export-7c5f402a",
+    "reference": "hk-od-g4ref-export",
     "note": "g4ref with the exponential WLS time profile (--wls-profile exponential), as WCSim and the recipes' decision wls_exponential"
    }
   ],
   "geometry": [
    {
     "detector": "sk",
-    "gdml": "sk.gdml",
-    "name": "sk",
-    "reference": "gdml-repaired"
+    "name": "sk"
    },
    {
     "detector": "wcte",
-    "gdml": "wcte.gdml",
-    "name": "wcte",
-    "reference": "gdml-repaired"
+    "name": "wcte"
    },
    {
     "detector": "annie",
@@ -136,21 +132,15 @@
    },
    {
     "detector": "iwcd",
-    "gdml": "iwcd.gdml",
-    "name": "iwcd",
-    "reference": "gdml-repaired-hk-e2dc7a48"
+    "name": "iwcd"
    },
    {
     "detector": "hk_id",
-    "gdml": "hk_id.gdml",
-    "name": "hk_id",
-    "reference": "gdml-repaired-hk-e2dc7a48"
+    "name": "hk_id"
    },
    {
     "detector": "hk_od",
-    "gdml": "hk_od.gdml",
-    "name": "hk_od",
-    "reference": "gdml-repaired-hk-e2dc7a48"
+    "name": "hk_od"
    }
   ],
   "gradients": [
@@ -350,53 +340,6 @@
   ]
  },
  "products": {
-  "annie-g4ref-original": {
-   "chunks": 16,
-   "files": {
-    "annie_v2_g4clean.gdml": "sha256:4aba633fd61a55889f654ecf323cf28586034b5c11222f1940822b3d4838ad92",
-    "hits.npz": "sha256:113b9e2922b14a02801eaec529851fcec51ddceaaa535b6b29bbb8e487ea3b8d",
-    "launched.json": "sha256:69a83ac3ab8a58c62a7ae54277fd5bbe61088f723a154a5bcdac33c8ff3b3385",
-    "sensors.csv": "sha256:93c2ed5b5d3dff81e377f92cf61c4a814ea6cc228e5a5a7635442c43d3fd9fc8",
-    "sources.cfg": "sha256:59efabe7eb9a30d3f09f5c9dafe4b05dec7d1c3efe642f565cb0b5f8ae92f86b"
-   },
-   "hits": 1937791,
-   "id": "annie-g4ref-original",
-   "inputs": {
-    "annie_v2_g4clean.gdml": "annie_v2_g4clean.gdml"
-   },
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "9fd555c0c4982458834db9800bfcd7e5c7a4815de5c1e4005f4910018a24fd84",
-    "config": "annie_main.cfg",
-    "config_sha256": "59efabe7eb9a30d3f09f5c9dafe4b05dec7d1c3efe642f565cb0b5f8ae92f86b",
-    "flags": [
-     "--wcsim-hits"
-    ],
-    "gdml": "annie_v2_g4clean.gdml",
-    "gdml_sha256": "4aba633fd61a55889f654ecf323cf28586034b5c11222f1940822b3d4838ad92",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 16,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/wcsim/out/annie_main.cfg",
-     "gdml": "lumen/store/gdml-repaired/annie_v2.gdml",
-     "time": "00:40:00"
-    },
-    "seed": 20261106,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "50ca6bdd08af3a082399778e86a1b260dae39a89a6d5131e7093f27b046528a1",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-09",
-   "sensors": 132,
-   "sources": 4,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/annie-g4ref-original.tar.gz",
-   "sha256": "sha256:5a0abe326ec75261ce8052c326e9278662d6ce1006f80667843d1d26e1618437"
-  },
   "g4ref-events-wc-933e631d": {
    "files": {
     "sk_mu600.npz": "sha256:de1d0fb8ca09f19d604f74bfaeaf196386f4608fe1107be6208ba8117d3cb0e6",
@@ -413,53 +356,6 @@
    "reduced": "2026-11-19",
    "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/g4ref-events-wc-933e631d.tar.gz",
    "sha256": "sha256:a7c91eab6ac7ec1c24518cfed33cbedea9d714742d94e8db574e36e4ef0eeb08"
-  },
-  "wcte-g4ref-original": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:8b3ded6036750d50d38ad2cccdd7194da9d32c19596bb1defd6bc22cf8122a10",
-    "launched.json": "sha256:07f70b96e4ac5258b835e06d0a4203b64c077436e7a6434d3053705f02af959c",
-    "sensors.csv": "sha256:537f41234814d6d999e5ab53124d034ca77b454a609df8ff64ac3f698db3a1ef",
-    "sources.cfg": "sha256:3248fbe3891d105dc9770a8e2c12d3a49c4b7fdefbef4356091f3420d8c601b7",
-    "wcte_probe.gdml": "sha256:3fb956572fa9e7a939b4c9d69bfcb910ecf05c1cb7c047282025611844b1adba"
-   },
-   "hits": 2527819,
-   "id": "wcte-g4ref-original",
-   "inputs": {
-    "wcte_probe.gdml": "wcte_probe.gdml"
-   },
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "9fd555c0c4982458834db9800bfcd7e5c7a4815de5c1e4005f4910018a24fd84",
-    "config": "wcte_main.cfg",
-    "config_sha256": "3248fbe3891d105dc9770a8e2c12d3a49c4b7fdefbef4356091f3420d8c601b7",
-    "flags": [
-     "--wcsim-hits"
-    ],
-    "gdml": "wcte_probe.gdml",
-    "gdml_sha256": "3fb956572fa9e7a939b4c9d69bfcb910ecf05c1cb7c047282025611844b1adba",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 100,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/wcsim/out/wcte_main.cfg",
-     "gdml": "lumen/store/gdml-repaired/wcte.gdml",
-     "time": "00:20:00"
-    },
-    "seed": 20261102,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "50ca6bdd08af3a082399778e86a1b260dae39a89a6d5131e7093f27b046528a1",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-09",
-   "sensors": 1995,
-   "sources": 7,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/wcte-g4ref-original.tar.gz",
-   "sha256": "sha256:446026a5238fe388e317199436b2efd9e4a44a1f21d0c81e682e63fdeafcc748"
   },
   "gdml-repaired": {
    "files": {
@@ -529,892 +425,126 @@
    "sources": 4,
    "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/wcsim-annie-e88314b.tar.gz",
    "sha256": "sha256:79d37b013c6fac5953885e23bd3feeea02422457b4ee54e06d423a3b8e50f631"
-  },
-  "wcsim-hk-e2dc7a48": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:03ae34c3f07aa94c8c71d65930133a6f828575a235beef10ba7ebfb77424f8c4",
-    "hk.gdml": "sha256:415ceeb76faed32cf0a58280a462055d985dbd6a97660eb11e4dd989defe16db",
-    "launched.json": "sha256:9e1161eccfe211d4e423dfd565dba2a7804d5ab4cf7b22f06d3052e907c36b60",
-    "sensors.csv": "sha256:282460b84339a643af8fc35481a293139eb3cd03b1bea4d030984ea6a424ef2a",
-    "sources.cfg": "sha256:a5f0618dc9b5ea1c43eb9c48aa65095cf77e39dc13b47e2586d92ed31c68c94c"
-   },
-   "hits": 3910039,
-   "id": "wcsim-hk-e2dc7a48",
-   "inputs": {
-    "hk.gdml": "hk.gdml"
-   },
-   "producer": {
-    "commit": "e2dc7a48b1f83c74a541123542606a90d7b67a6f",
-    "geant4": "10.3.3",
-    "harness": "WCSim run with its true-hits output, every PMT collection with its own tube ids (the harness is kept outside the repository)",
-    "hit": "a photon absorbed at WCSim's photocathode boundary (glass to InteriorWCPMT), true hits of trigger 0",
-    "image": "hk-software_main.sif",
-    "image_sha256": "53e28b7df7c1681eae8f8247c450874b3628e929716c8414846ccd7b082ae46f",
-    "macro": "WCSim macro hk.mac (kept outside the repository)",
-    "repository": "WCSim/WCSim",
-    "response": "DoNotApplyQE, collection efficiency off, no dark noise; HyperK's obsolete-geometry exit commented out (the only change to WCSim)",
-    "tool": "WCSim"
-   },
-   "reduced": "2026-11-12",
-   "sensors": 19620,
-   "sources": 5,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/wcsim-hk-e2dc7a48.tar.gz",
-   "sha256": "sha256:28d0c04495445619d9b22e0588b4c20d94219c3cb08af30379d1f353bcfebe75"
-  },
-  "wcsim-hk-id-e2dc7a48": {
-   "chunks": 25,
-   "files": {
-    "hits.npz": "sha256:56b471869bbdd2a717b22ed68fb4604026f7b8b4842b82b0c50e368511bd9f8e",
-    "hk_id.gdml": "sha256:e4f34c1a5ef8a616977a03cd463645ef0c320bca6dd84a991cf56559d72a4c8b",
-    "launched.json": "sha256:9ac37ed98d87ff2bd8cf31131bd53dda54d9a9c377036fa26d40ae7f4b361ff6",
-    "sensors.csv": "sha256:a340b6a920fe19b7075b2900f58eaa66136bb77dd00a05a5c9f4d4257492d51c",
-    "sources.cfg": "sha256:8bc034e981ae1461064d87664d02ab52da05c41298a6b71360db81d188f69230"
-   },
-   "hits": 4727650,
-   "id": "wcsim-hk-id-e2dc7a48",
-   "inputs": {
-    "hk_id.gdml": "hk_id.gdml"
-   },
-   "producer": {
-    "commit": "e2dc7a48b1f83c74a541123542606a90d7b67a6f",
-    "geant4": "10.3.3",
-    "harness": "WCSim run with its true-hits output, every PMT collection with its own tube ids (the harness is kept outside the repository)",
-    "hit": "a photon absorbed at WCSim's photocathode boundary (glass to InteriorWCPMT), true hits of trigger 0",
-    "image": "hk-software_main.sif",
-    "image_sha256": "53e28b7df7c1681eae8f8247c450874b3628e929716c8414846ccd7b082ae46f",
-    "macro": "WCSim macro hkid.mac (kept outside the repository)",
-    "repository": "WCSim/WCSim",
-    "response": "DoNotApplyQE, collection efficiency off, no dark noise; dark noise 0 in tank and tankPMT2",
-    "tool": "WCSim"
-   },
-   "reduced": "2026-11-12",
-   "sensors": 35250,
-   "sources": 7,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/wcsim-hk-id-e2dc7a48.tar.gz",
-   "sha256": "sha256:f73b53e1466e917acad0c59e846d61b1ad35baa2c6d78ee5d1688eedee3eb4b4"
-  },
-  "wcsim-hk-od-e2dc7a48": {
-   "chunks": 25,
-   "files": {
-    "hits.npz": "sha256:40c566b5b8aa33c3b1a366529be8486b68c20156c70c82bc506a15f467feee25",
-    "hk_od.gdml": "sha256:9a2fab5e1bb23574ab80d7c288bfd51d08a55ca8e53bebafe3932bc01624e8e6",
-    "launched.json": "sha256:548598dc87646f53a3fdb402367a1ee853da556e755d2f69a5a5e9897c20618e",
-    "sensors.csv": "sha256:d66bbf0feffec6f89fda1b3db948c4e1b398810dd5cabebfed6c5df1d4c0b595",
-    "sources.cfg": "sha256:0126f0a97e56a46dda5c5c538a3da1cf15036e67e28d1e60ed4042c9bce67c5a"
-   },
-   "hits": 519103,
-   "id": "wcsim-hk-od-e2dc7a48",
-   "inputs": {
-    "hk_od.gdml": "hk_od.gdml"
-   },
-   "producer": {
-    "commit": "e2dc7a48b1f83c74a541123542606a90d7b67a6f",
-    "geant4": "10.3.3",
-    "harness": "WCSim run with its true-hits output, every PMT collection with its own tube ids (the harness is kept outside the repository)",
-    "hit": "a photon absorbed at WCSim's photocathode boundary (glass to InteriorWCPMT), true hits of trigger 0",
-    "image": "hk-software_main.sif",
-    "image_sha256": "53e28b7df7c1681eae8f8247c450874b3628e929716c8414846ccd7b082ae46f",
-    "macro": "WCSim macro hkod.mac (kept outside the repository)",
-    "repository": "WCSim/WCSim",
-    "response": "DoNotApplyQE, collection efficiency off, no dark noise; dark noise 0 in tank, tankPMT2 and OD; tuning_parameters_hkfd.mac; G4OpWLS time profile exponential (WCSim's default: delta)",
-    "tool": "WCSim"
-   },
-   "reduced": "2026-11-13",
-   "sensors": 38818,
-   "sources": 5,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/wcsim-hk-od-e2dc7a48.tar.gz",
-   "sha256": "sha256:2686bfdd72f06b26bfe5938eb7500999b197e9eb123f093bc3cdf67863698fe7"
-  },
-  "wcsim-iwcd-e2dc7a48": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:81e98625d30613553eee20ead2561c25546980e6b9dc0f6960fdcf02164643f7",
-    "iwcd.gdml": "sha256:857445e385e909282d8886afad0d038b2b4b8331ca2eed6564619ee5e1cad058",
-    "launched.json": "sha256:9e1161eccfe211d4e423dfd565dba2a7804d5ab4cf7b22f06d3052e907c36b60",
-    "sensors.csv": "sha256:9d05b92d6c78509cbc414c1873ce465f39de91f7e2bcd5b1ac6873c21c84184c",
-    "sources.cfg": "sha256:006d31667be51d77a8c772972d4a479fe1516ba2c822028d3193e08d392941fb"
-   },
-   "hits": 2306354,
-   "id": "wcsim-iwcd-e2dc7a48",
-   "inputs": {
-    "iwcd.gdml": "iwcd.gdml"
-   },
-   "producer": {
-    "commit": "e2dc7a48b1f83c74a541123542606a90d7b67a6f",
-    "geant4": "10.3.3",
-    "harness": "WCSim run with its true-hits output, every PMT collection with its own tube ids (the harness is kept outside the repository)",
-    "hit": "a photon absorbed at WCSim's photocathode boundary (glass to InteriorWCPMT), true hits of trigger 0",
-    "image": "hk-software_main.sif",
-    "image_sha256": "53e28b7df7c1681eae8f8247c450874b3628e929716c8414846ccd7b082ae46f",
-    "macro": "WCSim macro iwcd.mac (kept outside the repository)",
-    "repository": "WCSim/WCSim",
-    "response": "DoNotApplyQE, collection efficiency off, no dark noise",
-    "tool": "WCSim"
-   },
-   "reduced": "2026-11-12",
-   "sensors": 6992,
-   "sources": 5,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/wcsim-iwcd-e2dc7a48.tar.gz",
-   "sha256": "sha256:ceeb93c1e964efb33c126f0e090063ae83b793bba0890a2bf4ab5e9ec28e1cde"
-  },
-  "wcsim-sk-e2dc7a48": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:7eb46c8e1f8fcf81b43a34dcdddb80b92fb78b6129c2adf2e508952bb262d664",
-    "launched.json": "sha256:f91b321be4fcd7135c1a07ca5997f3f1ae8cd3645f0c339a41f21b2028d39587",
-    "sensors.csv": "sha256:a811771825c36e504c061cc3d39d483ac763359095db526c2d740a1c433391ea",
-    "sk.gdml": "sha256:1f58c50127110e168e6546d2bfbf993104b3dd9f09a9d0e1b335bbc048d7e169",
-    "sources.cfg": "sha256:4222914727081691880b8df8dcf3648e2226c35050315b6a91a2a74d010039df"
-   },
-   "hits": 3226716,
-   "id": "wcsim-sk-e2dc7a48",
-   "inputs": {
-    "sk.gdml": "sk.gdml"
-   },
-   "producer": {
-    "commit": "e2dc7a48b1f83c74a541123542606a90d7b67a6f",
-    "geant4": "10.3.3",
-    "harness": "WCSim run with its true-hits output (the harness is kept outside the repository)",
-    "hit": "a photon absorbed at WCSim's photocathode boundary (glass to InteriorWCPMT), true hits of trigger 0",
-    "image": "hk-software_main.sif",
-    "image_sha256": "53e28b7df7c1681eae8f8247c450874b3628e929716c8414846ccd7b082ae46f",
-    "macro": "WCSim macro sk.mac (kept outside the repository)",
-    "repository": "WCSim/WCSim",
-    "response": "DoNotApplyQE, collection efficiency off, no dark noise",
-    "tool": "WCSim"
-   },
-   "reduced": "2026-11-09",
-   "sensors": 11096,
-   "sources": 5,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/wcsim-sk-e2dc7a48.tar.gz",
-   "sha256": "sha256:fb576febc43fdf316b41806e1b7155c29ffb26b344bc9ed782f713995f8c34cb"
-  },
-  "wcsim-wcte-e2dc7a48": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:659f8055c6c0619e28ac7880a5ed827867aef2478d301604bd66458f8025748d",
-    "launched.json": "sha256:07f70b96e4ac5258b835e06d0a4203b64c077436e7a6434d3053705f02af959c",
-    "sensors.csv": "sha256:90960adb32429767e46523309d64ab79252f6672d83901a072cec8dab3cb2d77",
-    "sources.cfg": "sha256:3248fbe3891d105dc9770a8e2c12d3a49c4b7fdefbef4356091f3420d8c601b7",
-    "wcte.gdml": "sha256:ce6123ed68da113896981e55d6c864c330aaf98f8aee71a212c3d9fe595fc3da"
-   },
-   "hits": 2529262,
-   "id": "wcsim-wcte-e2dc7a48",
-   "inputs": {
-    "wcte.gdml": "wcte.gdml"
-   },
-   "producer": {
-    "commit": "e2dc7a48b1f83c74a541123542606a90d7b67a6f",
-    "geant4": "10.3.3",
-    "harness": "WCSim run with its true-hits output (the harness is kept outside the repository)",
-    "hit": "a photon absorbed at WCSim's photocathode boundary (glass to InteriorWCPMT), true hits of trigger 0",
-    "image": "hk-software_main.sif",
-    "image_sha256": "53e28b7df7c1681eae8f8247c450874b3628e929716c8414846ccd7b082ae46f",
-    "macro": "WCSim macro wcte.mac (kept outside the repository)",
-    "repository": "WCSim/WCSim",
-    "response": "DoNotApplyQE, collection efficiency off, no dark noise",
-    "tool": "WCSim"
-   },
-   "reduced": "2026-11-09",
-   "sensors": 1995,
-   "sources": 7,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/wcsim-wcte-e2dc7a48.tar.gz",
-   "sha256": "sha256:926932d91ed0d220efebf0de191a72e27d3b7e33079390e5050262a28bc0a651"
-  },
-  "sk-g4ref-original": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:dd26ad4c288339a0e70e5dbb0deae978f7fb5087451266cf45c63451e4009e4a",
-    "launched.json": "sha256:f91b321be4fcd7135c1a07ca5997f3f1ae8cd3645f0c339a41f21b2028d39587",
-    "sensors.csv": "sha256:bc1da0041f099a593afb9e2433262a401eaeb6daece8641bca62f737031bd701",
-    "sources.cfg": "sha256:4222914727081691880b8df8dcf3648e2226c35050315b6a91a2a74d010039df"
-   },
-   "hits": 3225632,
-   "id": "sk-g4ref-original",
-   "inputs": {},
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "9fd555c0c4982458834db9800bfcd7e5c7a4815de5c1e4005f4910018a24fd84",
-    "config": "sk_main.cfg",
-    "config_sha256": "4222914727081691880b8df8dcf3648e2226c35050315b6a91a2a74d010039df",
-    "flags": [
-     "--wcsim-hits"
-    ],
-    "gdml": "sk.gdml",
-    "gdml_sha256": "05fea92f31049aa910441af2bf990f96b7f5186897fe833c9f3e8c1ffe73b38b",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 100,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/wcsim/out/sk_main.cfg",
-     "gdml": "lumen/store/gdml-repaired/sk.gdml",
-     "time": "01:00:00"
-    },
-    "seed": 20261119,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "50ca6bdd08af3a082399778e86a1b260dae39a89a6d5131e7093f27b046528a1",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-19",
-   "sensors": 11096,
-   "sources": 5,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/sk-g4ref-original.tar.gz",
-   "sha256": "sha256:49196afd18fb64ddcc1b840f72f4d1d0441978b8256c6f70d1db2e20e6dc62ba"
-  },
-  "hk-g4ref-original": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:2c2e86bef9fb3bcfe0fbb4aafaf46771f55dd30e9c0148deb94c52750c7187c4",
-    "hk.gdml": "sha256:0823b60e3383991d17062e9d6cc268f4252796b5864c3c4eea2dfa9af9f04525",
-    "launched.json": "sha256:9e1161eccfe211d4e423dfd565dba2a7804d5ab4cf7b22f06d3052e907c36b60",
-    "sensors.csv": "sha256:2d3f8218314158a3826fb798160fe5d2557e166043425135d5c67a71cd0c4c1f",
-    "sources.cfg": "sha256:a5f0618dc9b5ea1c43eb9c48aa65095cf77e39dc13b47e2586d92ed31c68c94c"
-   },
-   "hits": 3908093,
-   "id": "hk-g4ref-original",
-   "inputs": {
-    "hk.gdml": "hk.gdml"
-   },
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "9fd555c0c4982458834db9800bfcd7e5c7a4815de5c1e4005f4910018a24fd84",
-    "config": "sources.cfg",
-    "config_sha256": "a5f0618dc9b5ea1c43eb9c48aa65095cf77e39dc13b47e2586d92ed31c68c94c",
-    "flags": [
-     "--wcsim-hits"
-    ],
-    "gdml": "hk.gdml",
-    "gdml_sha256": "0823b60e3383991d17062e9d6cc268f4252796b5864c3c4eea2dfa9af9f04525",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 100,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/store/wcsim-hk-e2dc7a48/sources.cfg",
-     "gdml": "lumen/g4ref/geom/hk.gdml",
-     "time": "01:00:00"
-    },
-    "seed": 20261120,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "50ca6bdd08af3a082399778e86a1b260dae39a89a6d5131e7093f27b046528a1",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-19",
-   "sensors": 19620,
-   "sources": 5,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/hk-g4ref-original.tar.gz",
-   "sha256": "sha256:1d342d5db7c5118ba055eb63f7b9fdde68a724ce4b607937bf290e511a24268b"
-  },
+  }
+ },
+ "recipe_defaults": {
+  "seed": 1,
+  "g4ref": {
+   "sensors": "^InteriorWCPMT",
+   "flags": [
+    "--wcsim-hits"
+   ]
+  }
+ },
+ "recipes": {
   "sk-g4ref-export": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:30de72b9da9bf86edd7fe3655a5face0c9a3dbd6e44b4a8dd859606b28384352",
-    "launched.json": "sha256:f91b321be4fcd7135c1a07ca5997f3f1ae8cd3645f0c339a41f21b2028d39587",
-    "sensors.csv": "sha256:bc1da0041f099a593afb9e2433262a401eaeb6daece8641bca62f737031bd701",
-    "sk_owned.gdml": "sha256:04eb4c36c6a310139aa3d20de2da9a10df9302c2317b8790c208c19388eecbe3",
-    "sources.cfg": "sha256:4222914727081691880b8df8dcf3648e2226c35050315b6a91a2a74d010039df"
-   },
-   "hits": 3223634,
-   "id": "sk-g4ref-export",
-   "inputs": {
-    "sk_owned.gdml": "sk_owned.gdml"
-   },
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "9fd555c0c4982458834db9800bfcd7e5c7a4815de5c1e4005f4910018a24fd84",
-    "config": "sk_main.cfg",
-    "config_sha256": "4222914727081691880b8df8dcf3648e2226c35050315b6a91a2a74d010039df",
-    "export": {
-     "detector": "sk",
-     "detector_digest": "sha256:ade9b49ab606d4f706e1221df3a1c16706f5eac08c6a7f2472c248c03c1c94a5",
-     "lossless": true,
-     "lumen": "0.0.0",
-     "notes": [
-      "no overlapping siblings, no daughter reaching out of its mother: written as it is"
-     ],
-     "original": "sk-g4ref-original",
-     "sha256": "sha256:04eb4c36c6a310139aa3d20de2da9a10df9302c2317b8790c208c19388eecbe3",
-     "tool": "lumen.compare.ownership"
-    },
-    "flags": [
-     "--wcsim-hits"
-    ],
-    "gdml": "sk_owned.gdml",
-    "gdml_sha256": "04eb4c36c6a310139aa3d20de2da9a10df9302c2317b8790c208c19388eecbe3",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 100,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/wcsim/out/sk_main.cfg",
-     "gdml": "lumen/g4ref/export_min/sk_owned.gdml",
-     "time": "02:00:00"
-    },
-    "seed": 20263119,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "50ca6bdd08af3a082399778e86a1b260dae39a89a6d5131e7093f27b046528a1",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-19",
-   "sensors": 11096,
-   "sources": 5,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/sk-g4ref-export.tar.gz",
-   "sha256": "sha256:ce9db7500ded73ce1908d35d055c54716a4376d964636ee5c4599dceaaafe710"
-  },
-  "hk-g4ref-export": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:872c16708d9ee93d198ec8b08460088391a1066a9010b100b0804bd1a242117b",
-    "hk_owned.gdml": "sha256:676d24ea79bd06035295dd5616ae4a48e567116a56b774de53081d155f585ec8",
-    "launched.json": "sha256:9e1161eccfe211d4e423dfd565dba2a7804d5ab4cf7b22f06d3052e907c36b60",
-    "sensors.csv": "sha256:2d3f8218314158a3826fb798160fe5d2557e166043425135d5c67a71cd0c4c1f",
-    "sources.cfg": "sha256:a5f0618dc9b5ea1c43eb9c48aa65095cf77e39dc13b47e2586d92ed31c68c94c"
-   },
-   "hits": 3908063,
-   "id": "hk-g4ref-export",
-   "inputs": {
-    "hk_owned.gdml": "hk_owned.gdml"
-   },
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "9fd555c0c4982458834db9800bfcd7e5c7a4815de5c1e4005f4910018a24fd84",
-    "config": "sources.cfg",
-    "config_sha256": "a5f0618dc9b5ea1c43eb9c48aa65095cf77e39dc13b47e2586d92ed31c68c94c",
-    "export": {
-     "detector": "hk",
-     "detector_digest": "sha256:d8a5748288d1895987bd31e692428a00b4f5a8bb123d44fa0fa1e0c301c5bdf3",
-     "lossless": true,
-     "lumen": "0.0.0",
-     "notes": [
-      "no overlapping siblings, no daughter reaching out of its mother: written as it is"
-     ],
-     "original": "hk-g4ref-original",
-     "sha256": "sha256:676d24ea79bd06035295dd5616ae4a48e567116a56b774de53081d155f585ec8",
-     "tool": "lumen.compare.ownership"
-    },
-    "flags": [
-     "--wcsim-hits"
-    ],
-    "gdml": "hk_owned.gdml",
-    "gdml_sha256": "676d24ea79bd06035295dd5616ae4a48e567116a56b774de53081d155f585ec8",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 100,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/store/wcsim-hk-e2dc7a48/sources.cfg",
-     "gdml": "lumen/g4ref/export_min/hk_owned.gdml",
-     "time": "02:00:00"
-    },
-    "seed": 20263120,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "50ca6bdd08af3a082399778e86a1b260dae39a89a6d5131e7093f27b046528a1",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-19",
-   "sensors": 19620,
-   "sources": 5,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/hk-g4ref-export.tar.gz",
-   "sha256": "sha256:6f1dffd6b9ecbca03113512f1a0b4447f3a03d229318aee335be611a986801d5"
+   "tool": "g4ref",
+   "detector": "sk",
+   "geometry": "export",
+   "sources": "sources/sk.cfg"
   },
   "wcte-g4ref-export": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:eca31e53cebf77e301b3927624387eade2ddc7f2e3f3be658389b074deae123c",
-    "launched.json": "sha256:07f70b96e4ac5258b835e06d0a4203b64c077436e7a6434d3053705f02af959c",
-    "sensors.csv": "sha256:537f41234814d6d999e5ab53124d034ca77b454a609df8ff64ac3f698db3a1ef",
-    "sources.cfg": "sha256:3248fbe3891d105dc9770a8e2c12d3a49c4b7fdefbef4356091f3420d8c601b7",
-    "wcte_owned.gdml": "sha256:785cedad959c31c0f2151f3af0d4371737b4ebb802ab27f9413b78a57ab30667"
-   },
-   "hits": 2529823,
-   "id": "wcte-g4ref-export",
-   "inputs": {
-    "wcte_owned.gdml": "wcte_owned.gdml"
-   },
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "9fd555c0c4982458834db9800bfcd7e5c7a4815de5c1e4005f4910018a24fd84",
-    "config": "wcte_main.cfg",
-    "config_sha256": "3248fbe3891d105dc9770a8e2c12d3a49c4b7fdefbef4356091f3420d8c601b7",
-    "export": {
-     "detector": "wcte",
-     "detector_digest": "sha256:b6d433374b8c01443b34136e0b46892a585123a776f502049a7d5a6dbc71352d",
-     "lossless": true,
-     "lumen": "0.0.0",
-     "notes": [
-      "no overlapping siblings, no daughter reaching out of its mother: written as it is"
-     ],
-     "original": "wcte-g4ref-original",
-     "sha256": "sha256:785cedad959c31c0f2151f3af0d4371737b4ebb802ab27f9413b78a57ab30667",
-     "tool": "lumen.compare.ownership"
-    },
-    "flags": [
-     "--wcsim-hits"
-    ],
-    "gdml": "wcte_owned.gdml",
-    "gdml_sha256": "785cedad959c31c0f2151f3af0d4371737b4ebb802ab27f9413b78a57ab30667",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 100,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/wcsim/out/wcte_main.cfg",
-     "gdml": "lumen/g4ref/export_min/wcte_owned.gdml",
-     "time": "01:00:00"
-    },
-    "seed": 20265102,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "50ca6bdd08af3a082399778e86a1b260dae39a89a6d5131e7093f27b046528a1",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-19",
-   "sensors": 1995,
-   "sources": 7,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/wcte-g4ref-export.tar.gz",
-   "sha256": "sha256:c1e96dd9710f458df02cb0d583b4e09b545bf0aee8226b915f87fa9fea26f42e"
+   "tool": "g4ref",
+   "detector": "wcte",
+   "geometry": "export",
+   "sources": "sources/wcte.cfg"
+  },
+  "annie-g4ref-original": {
+   "tool": "g4ref",
+   "detector": "annie",
+   "geometry": "original",
+   "sources": "sources/annie.cfg"
   },
   "annie-g4ref-export": {
-   "chunks": 64,
-   "files": {
-    "annie_owned.gdml": "sha256:48ac2294dac78e38fb6127e3221b2035d70dc537bfdfd7b88428fa2463c1dca6",
-    "hits.npz": "sha256:12c442512231945628fca2af7e572d81490b893aa570e82384b7574d14d40493",
-    "launched.json": "sha256:69a83ac3ab8a58c62a7ae54277fd5bbe61088f723a154a5bcdac33c8ff3b3385",
-    "sensors.csv": "sha256:93c2ed5b5d3dff81e377f92cf61c4a814ea6cc228e5a5a7635442c43d3fd9fc8",
-    "sources.cfg": "sha256:59efabe7eb9a30d3f09f5c9dafe4b05dec7d1c3efe642f565cb0b5f8ae92f86b"
-   },
-   "hits": 1939347,
-   "id": "annie-g4ref-export",
-   "inputs": {
-    "annie_owned.gdml": "annie_owned.gdml"
-   },
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "9fd555c0c4982458834db9800bfcd7e5c7a4815de5c1e4005f4910018a24fd84",
-    "config": "annie_main.cfg",
-    "config_sha256": "59efabe7eb9a30d3f09f5c9dafe4b05dec7d1c3efe642f565cb0b5f8ae92f86b",
-    "export": {
-     "detector": "annie",
-     "detector_digest": "sha256:06947e84919751adf3aed6475bd27866b2a31b73403433187b00417a11812561",
-     "lossless": true,
-     "lumen": "0.1.4.dev457+g054390d",
-     "notes": [
-      "cad_logical in WCBarrel less ANNIEHolder, WCCapBlackSheet0x2d20740, WCCapBlackSheetHole0x323db40, WCLAPPD"
-     ],
-     "original": "annie-g4ref-original",
-     "sha256": "sha256:48ac2294dac78e38fb6127e3221b2035d70dc537bfdfd7b88428fa2463c1dca6",
-     "tool": "lumen.compare.ownership"
-    },
-    "flags": [
-     "--wcsim-hits"
-    ],
-    "gdml": "annie_owned.gdml",
-    "gdml_sha256": "48ac2294dac78e38fb6127e3221b2035d70dc537bfdfd7b88428fa2463c1dca6",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 64,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/wcsim/out/annie_main.cfg",
-     "gdml": "lumen/g4ref/export_min2/annie_owned.gdml",
-     "time": "01:30:00"
-    },
-    "seed": 20265106,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "50ca6bdd08af3a082399778e86a1b260dae39a89a6d5131e7093f27b046528a1",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-19",
-   "sensors": 132,
-   "sources": 4,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/annie-g4ref-export.tar.gz",
-   "sha256": "sha256:fc03539c37f6bf58b475525ff4670606577764ef0b7864aecf7ca39fe9edea71"
+   "tool": "g4ref",
+   "detector": "annie",
+   "geometry": "export",
+   "sources": "sources/annie.cfg",
+   "original": "annie-g4ref-original"
   },
-  "iwcd-g4ref-export-7c5f402a": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:36a641abbc4a0ceecf969941aadb259c9e85f3762813d6e674f950210bba9c15",
-    "iwcd_owned.gdml": "sha256:3269b63c3c0f9fddbd88b3a5f29d4f40f7d3cab2ee8c8973ffe88a2982441d03",
-    "launched.json": "sha256:9e1161eccfe211d4e423dfd565dba2a7804d5ab4cf7b22f06d3052e907c36b60",
-    "sensors.csv": "sha256:59a66a8d2596664e84109b9170104f56064e935cc37faa4272f42efa9b8f31a8",
-    "sources.cfg": "sha256:006d31667be51d77a8c772972d4a479fe1516ba2c822028d3193e08d392941fb"
-   },
-   "hits": 2308173,
-   "id": "iwcd-g4ref-export-7c5f402a",
-   "inputs": {
-    "iwcd_owned.gdml": "iwcd_owned.gdml"
-   },
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "7c5f402a7952c5e36e2bcf94b715bb3d7e94edbc38580caedee43b2ded79b5e2",
-    "config": "sources.cfg",
-    "config_sha256": "006d31667be51d77a8c772972d4a479fe1516ba2c822028d3193e08d392941fb",
-    "export": {
-     "detector": "iwcd",
-     "detector_digest": "sha256:35cae4d2e5d684934515d0152be7d1d16886b86e753dc1614e5148131007648a",
-     "lossless": true,
-     "lumen": "0.2.2.dev103+geddbb7b.dirty",
-     "notes": [
-      "no overlapping siblings, no daughter reaching out of its mother: written as it is"
-     ],
-     "sha256": "sha256:3269b63c3c0f9fddbd88b3a5f29d4f40f7d3cab2ee8c8973ffe88a2982441d03",
-     "tool": "lumen.compare.ownership"
-    },
-    "flags": [
-     "--wcsim-hits"
-    ],
-    "gdml": "iwcd_owned.gdml",
-    "gdml_sha256": "3269b63c3c0f9fddbd88b3a5f29d4f40f7d3cab2ee8c8973ffe88a2982441d03",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 100,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/store/wcsim-iwcd-e2dc7a48/sources.cfg",
-     "gdml": "lumen/g4ref/export_valid/iwcd_owned.gdml",
-     "time": "01:00:00"
-    },
-    "seed": 20263121,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "f468772c83b75f42cd749be27d5a12673453c380e0c885746956fc3dc23723f9",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-30",
-   "sensors": 6992,
-   "sources": 5,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.2/iwcd-g4ref-export-7c5f402a.tar.gz",
-   "sha256": "sha256:97a329bc634cda59a55cc6fb7d64d47a5c3945dece7b89f6a797eba2d70c4e73"
+  "hk-g4ref-export": {
+   "tool": "g4ref",
+   "detector": "hk",
+   "geometry": "export",
+   "sources": "sources/hk.cfg"
   },
-  "hk-id-g4ref-export-7c5f402a": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:c7aadeb91457f81d7535c2c5c93bcdbd9e8fc41f1854107bd6f5fe1de2f11aa4",
-    "hk_id_owned.gdml": "sha256:cb9fe74e46038ffa35d89e90040f8fe26ccb3d5f86de2ce656e779cb11af78d2",
-    "launched.json": "sha256:9ac37ed98d87ff2bd8cf31131bd53dda54d9a9c377036fa26d40ae7f4b361ff6",
-    "sensors.csv": "sha256:6091032e23857d377170c20ad79e1a35a0f9965c7c14d80b9756f866659afa16",
-    "sources.cfg": "sha256:8bc034e981ae1461064d87664d02ab52da05c41298a6b71360db81d188f69230"
-   },
-   "hits": 4729530,
-   "id": "hk-id-g4ref-export-7c5f402a",
-   "inputs": {
-    "hk_id_owned.gdml": "hk_id_owned.gdml"
-   },
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "7c5f402a7952c5e36e2bcf94b715bb3d7e94edbc38580caedee43b2ded79b5e2",
-    "config": "sources.cfg",
-    "config_sha256": "8bc034e981ae1461064d87664d02ab52da05c41298a6b71360db81d188f69230",
-    "export": {
-     "detector": "hk_id",
-     "detector_digest": "sha256:95d76eb844e8fed752a947d2371debe3561fb3544b4a8aa8c093b68d7a42a699",
-     "lossless": true,
-     "lumen": "0.2.2.dev103+geddbb7b.dirty",
-     "notes": [
-      "WCPMT0x55cac3f23b30 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac3f23b30 in InnerDetector less WCPMT0x55cac4babfb0",
-      "InteriorWCPMT0x55cac4bac400 in InnerDetector less WCPMT0x55cac4babfb0",
-      "HyperK_HybridmPMT_IDonly_Realistic-glassFaceWCPMT in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac3f23b30 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac3f23b30 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac3f23b30 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac3f23b30 in InnerDetector less WCPMT0x55cac4babfb0",
-      "InteriorWCPMT0x55cac4bac400 in InnerDetector less WCPMT0x55cac4babfb0",
-      "HyperK_HybridmPMT_IDonly_Realistic-glassFaceWCPMT in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac3f23b30 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac3f23b30 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac3f23b30 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCMultiPMT in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCMultiPMT_vessel in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCMultiPMT_container in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac4b80220 in InnerDetector less WCPMT0x55cac4babfb0",
-      "InteriorWCPMT0x55cac4b806f0 in InnerDetector less WCPMT0x55cac4babfb0",
-      "HyperK_HybridmPMT_IDonly_Realistic-glassFaceWCPMT2 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac4b80220 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCMultiPMT in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCMultiPMT_vessel in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCMultiPMT_container in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac4b80220 in InnerDetector less WCPMT0x55cac4babfb0",
-      "InteriorWCPMT0x55cac4b806f0 in InnerDetector less WCPMT0x55cac4babfb0",
-      "HyperK_HybridmPMT_IDonly_Realistic-glassFaceWCPMT2 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac4b80220 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCMultiPMT in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCMultiPMT_vessel in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCMultiPMT_container in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac4b80220 in InnerDetector less WCPMT0x55cac4babfb0",
-      "InteriorWCPMT0x55cac4b806f0 in InnerDetector less WCPMT0x55cac4babfb0",
-      "HyperK_HybridmPMT_IDonly_Realistic-glassFaceWCPMT2 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCPMT0x55cac4b80220 in InnerDetector less WCPMT0x55cac4babfb0",
-      "WCMultiPMT in InnerDetector less WCPMT0x55cac4babfb0"
-     ],
-     "original": "hk-id-g4ref-original-7c5f402a",
-     "sha256": "sha256:cb9fe74e46038ffa35d89e90040f8fe26ccb3d5f86de2ce656e779cb11af78d2",
-     "tool": "lumen.compare.ownership"
-    },
-    "flags": [
-     "--wcsim-hits"
-    ],
-    "gdml": "hk_id_owned.gdml",
-    "gdml_sha256": "cb9fe74e46038ffa35d89e90040f8fe26ccb3d5f86de2ce656e779cb11af78d2",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 100,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/store/wcsim-hk-id-e2dc7a48/sources.cfg",
-     "gdml": "lumen/g4ref/export_valid/hk_id_owned.gdml",
-     "time": "01:00:00"
-    },
-    "seed": 20263122,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "f468772c83b75f42cd749be27d5a12673453c380e0c885746956fc3dc23723f9",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-30",
-   "sensors": 35250,
-   "sources": 7,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.2/hk-id-g4ref-export-7c5f402a.tar.gz",
-   "sha256": "sha256:4680ef8f0dc439b89bdadfc33123edea069b0d1fba1b8f583cbbec3394157292"
+  "iwcd-g4ref-export": {
+   "tool": "g4ref",
+   "detector": "iwcd",
+   "geometry": "export",
+   "sources": "sources/iwcd.cfg"
   },
-  "hk-id-g4ref-original-7c5f402a": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:c5c2f1d0c5d690e4834c7e67ee9764d679a52555f102ade72d5b575034bfa6f7",
-    "hk_id.gdml": "sha256:a6326753e0045e5c4bb7bac6335d479c51b59c86b07f06b2bdfb2f10a4b3e916",
-    "launched.json": "sha256:9ac37ed98d87ff2bd8cf31131bd53dda54d9a9c377036fa26d40ae7f4b361ff6",
-    "sensors.csv": "sha256:6091032e23857d377170c20ad79e1a35a0f9965c7c14d80b9756f866659afa16",
-    "sources.cfg": "sha256:8bc034e981ae1461064d87664d02ab52da05c41298a6b71360db81d188f69230"
-   },
-   "hits": 4728056,
-   "id": "hk-id-g4ref-original-7c5f402a",
-   "inputs": {
-    "hk_id.gdml": "hk_id.gdml"
-   },
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "7c5f402a7952c5e36e2bcf94b715bb3d7e94edbc38580caedee43b2ded79b5e2",
-    "config": "sources.cfg",
-    "config_sha256": "8bc034e981ae1461064d87664d02ab52da05c41298a6b71360db81d188f69230",
-    "flags": [
-     "--wcsim-hits"
-    ],
-    "gdml": "hk_id.gdml",
-    "gdml_sha256": "a6326753e0045e5c4bb7bac6335d479c51b59c86b07f06b2bdfb2f10a4b3e916",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 100,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/store/wcsim-hk-id-e2dc7a48/sources.cfg",
-     "gdml": "lumen/g4ref/geom/hk_id.gdml",
-     "time": "01:00:00"
-    },
-    "seed": 20261122,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "f468772c83b75f42cd749be27d5a12673453c380e0c885746956fc3dc23723f9",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-30",
-   "sensors": 35250,
-   "sources": 7,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.2/hk-id-g4ref-original-7c5f402a.tar.gz",
-   "sha256": "sha256:796c4cb81f0f8de50720531cdb70ec6612a7d451679e2630c4ad1d122105cf01"
+  "hk-id-g4ref-original": {
+   "tool": "g4ref",
+   "detector": "hk_id",
+   "geometry": "original",
+   "sources": "sources/hkid.cfg"
   },
-  "hk-od-g4ref-export-7c5f402a": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:661ea64f5488609b0ac6d8288b9243a2de442f39035f685b03d0ddb34b5380a0",
-    "hk_od_owned.gdml": "sha256:8af2dfe460fa1edafa8f45b7a489ede793306bbc0fb2b50dff1d660ee4242f9e",
-    "launched.json": "sha256:548598dc87646f53a3fdb402367a1ee853da556e755d2f69a5a5e9897c20618e",
-    "sensors.csv": "sha256:2af922a635bd64f97aa84f2b8fccf272b1e3ad1d37439efd192dd69a4a5fa864",
-    "sources.cfg": "sha256:0126f0a97e56a46dda5c5c538a3da1cf15036e67e28d1e60ed4042c9bce67c5a"
-   },
-   "hits": 519687,
-   "id": "hk-od-g4ref-export-7c5f402a",
-   "inputs": {
-    "hk_od_owned.gdml": "hk_od_owned.gdml"
-   },
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "7c5f402a7952c5e36e2bcf94b715bb3d7e94edbc38580caedee43b2ded79b5e2",
-    "config": "sources.cfg",
-    "config_sha256": "0126f0a97e56a46dda5c5c538a3da1cf15036e67e28d1e60ed4042c9bce67c5a",
-    "export": {
-     "detector": "hk_od",
-     "detector_digest": "sha256:33a693268b0747dc15a0901e20b57667090bb06a8c881c8c02dbdb1e17399a92",
-     "lossless": true,
-     "lumen": "0.2.2.dev103+geddbb7b.dirty",
-     "notes": [
-      "WCPMT0x55e4798e4430 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e4798e4430 in InnerDetector less WCPMT0x55e47a5182a0",
-      "InteriorWCPMT0x55e47a5186f0 in InnerDetector less WCPMT0x55e47a5182a0",
-      "HyperK_HybridmPMT_WithOD_Realistic-glassFaceWCPMT in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e4798e4430 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e4798e4430 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e4798e4430 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e4798e4430 in InnerDetector less WCPMT0x55e47a5182a0",
-      "InteriorWCPMT0x55e47a5186f0 in InnerDetector less WCPMT0x55e47a5182a0",
-      "HyperK_HybridmPMT_WithOD_Realistic-glassFaceWCPMT in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e4798e4430 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e4798e4430 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e4798e4430 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCMultiPMT in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCMultiPMT_vessel in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCMultiPMT_container in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e47a4ec510 in InnerDetector less WCPMT0x55e47a5182a0",
-      "InteriorWCPMT0x55e47a4ec9e0 in InnerDetector less WCPMT0x55e47a5182a0",
-      "HyperK_HybridmPMT_WithOD_Realistic-glassFaceWCPMT2 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e47a4ec510 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCMultiPMT in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCMultiPMT_vessel in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCMultiPMT_container in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e47a4ec510 in InnerDetector less WCPMT0x55e47a5182a0",
-      "InteriorWCPMT0x55e47a4ec9e0 in InnerDetector less WCPMT0x55e47a5182a0",
-      "HyperK_HybridmPMT_WithOD_Realistic-glassFaceWCPMT2 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e47a4ec510 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCMultiPMT in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCMultiPMT_vessel in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCMultiPMT_container in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e47a4ec510 in InnerDetector less WCPMT0x55e47a5182a0",
-      "InteriorWCPMT0x55e47a4ec9e0 in InnerDetector less WCPMT0x55e47a5182a0",
-      "HyperK_HybridmPMT_WithOD_Realistic-glassFaceWCPMT2 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCPMT0x55e47a4ec510 in InnerDetector less WCPMT0x55e47a5182a0",
-      "WCMultiPMT in InnerDetector less WCPMT0x55e47a5182a0"
-     ],
-     "original": "hk-od-g4ref-original-7c5f402a",
-     "sha256": "sha256:8af2dfe460fa1edafa8f45b7a489ede793306bbc0fb2b50dff1d660ee4242f9e",
-     "tool": "lumen.compare.ownership"
-    },
-    "flags": [
-     "--wcsim-hits",
-     "--wls-profile",
-     "exponential"
-    ],
-    "gdml": "hk_od_owned.gdml",
-    "gdml_sha256": "8af2dfe460fa1edafa8f45b7a489ede793306bbc0fb2b50dff1d660ee4242f9e",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 100,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/store/wcsim-hk-od-e2dc7a48/sources.cfg",
-     "gdml": "lumen/g4ref/export_valid/hk_od_owned.gdml",
-     "time": "01:00:00"
-    },
-    "seed": 20263123,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "f468772c83b75f42cd749be27d5a12673453c380e0c885746956fc3dc23723f9",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-30",
-   "sensors": 38818,
-   "sources": 5,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.2/hk-od-g4ref-export-7c5f402a.tar.gz",
-   "sha256": "sha256:8e96df04348afc9adbb64ac1aa5f22d09ba901b16ad2da49c67ebc5e91fc2c45"
+  "hk-id-g4ref-export": {
+   "tool": "g4ref",
+   "detector": "hk_id",
+   "geometry": "export",
+   "sources": "sources/hkid.cfg",
+   "original": "hk-id-g4ref-original"
   },
-  "hk-od-g4ref-original-7c5f402a": {
-   "chunks": 100,
-   "files": {
-    "hits.npz": "sha256:1732cb515eff09fa502668b469fb433a58cabe0df37693b89f2d6339ec81779a",
-    "hk_od.gdml": "sha256:ae665994bf45981bfb5f40f6fe69070577efb9990f04d2ba4e9ebc006e1f4f1c",
-    "launched.json": "sha256:548598dc87646f53a3fdb402367a1ee853da556e755d2f69a5a5e9897c20618e",
-    "sensors.csv": "sha256:2af922a635bd64f97aa84f2b8fccf272b1e3ad1d37439efd192dd69a4a5fa864",
-    "sources.cfg": "sha256:0126f0a97e56a46dda5c5c538a3da1cf15036e67e28d1e60ed4042c9bce67c5a"
-   },
-   "hits": 519527,
-   "id": "hk-od-g4ref-original-7c5f402a",
-   "inputs": {
-    "hk_od.gdml": "hk_od.gdml"
-   },
-   "producer": {
-    "binary": "g4ref",
-    "binary_sha256": "7c5f402a7952c5e36e2bcf94b715bb3d7e94edbc38580caedee43b2ded79b5e2",
-    "config": "sources.cfg",
-    "config_sha256": "0126f0a97e56a46dda5c5c538a3da1cf15036e67e28d1e60ed4042c9bce67c5a",
-    "flags": [
-     "--wcsim-hits",
-     "--wls-profile",
-     "exponential"
-    ],
-    "gdml": "hk_od.gdml",
-    "gdml_sha256": "ae665994bf45981bfb5f40f6fe69070577efb9990f04d2ba4e9ebc006e1f4f1c",
-    "geant4": "10.7.4",
-    "image": "Geant4 10.7.4 image",
-    "nchunks": 100,
-    "patch": "tools/g4ref/velocity_after_relocation.patch (the photon speed after a reflection at a relocation: the medium of the volume it continues in)",
-    "pencil": null,
-    "physics": "G4OpticalPhysics, photons as primaries",
-    "run": {
-     "config": "lumen/store/wcsim-hk-od-e2dc7a48/sources.cfg",
-     "gdml": "lumen/g4ref/geom/hk_od.gdml",
-     "time": "01:00:00"
-    },
-    "seed": 20261123,
-    "sens_regex": "^InteriorWCPMT",
-    "source": "g4ref.cc",
-    "source_sha256": "f468772c83b75f42cd749be27d5a12673453c380e0c885746956fc3dc23723f9",
-    "tool": "g4ref"
-   },
-   "reduced": "2026-11-30",
-   "sensors": 38818,
-   "sources": 5,
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.2/hk-od-g4ref-original-7c5f402a.tar.gz",
-   "sha256": "sha256:3d618ce0ba02fafb7e6360a76b036d8bb84245506cb0bcf489a6ef438e38a613"
+  "hk-od-g4ref-original": {
+   "tool": "g4ref",
+   "detector": "hk_od",
+   "geometry": "original",
+   "sources": "sources/hkod.cfg",
+   "flags": [
+    "--wcsim-hits",
+    "--wls-profile",
+    "exponential"
+   ]
   },
-  "gdml-repaired-hk-e2dc7a48": {
-   "files": {
-    "hk_id.gdml": "sha256:a6326753e0045e5c4bb7bac6335d479c51b59c86b07f06b2bdfb2f10a4b3e916",
-    "hk_od.gdml": "sha256:ae665994bf45981bfb5f40f6fe69070577efb9990f04d2ba4e9ebc006e1f4f1c",
-    "iwcd.gdml": "sha256:8d7455e67ee86ceef34d1a51560d9802ba446e2389a480529ec161195ad82dd6"
-   },
-   "id": "gdml-repaired-hk-e2dc7a48",
-   "inputs": {
-    "hk_id.gdml": "hk_id.gdml",
-    "hk_od.gdml": "hk_od.gdml",
-    "iwcd.gdml": "iwcd.gdml"
-   },
-   "producer": {
-    "edits": {
-     "hk_id.gdml": "matrix 'GROUPVEL0x55cac306abb0': 3 non-finite value(s) written +-1e30",
-     "hk_od.gdml": "matrix 'GROUPVEL0x55e4789d70a0': 3 non-finite value(s) written +-1e30",
-     "iwcd.gdml": "matrix 'GROUPVEL0x55b4bc4f8440': 3 non-finite value(s) written +-1e30"
-    },
-    "source": "gdml-hk-e2dc7a48",
-    "tool": "python -m lumen.gdml.repair SRC DST on the product gdml-hk-e2dc7a48's WCSim exports: the copies Geant4 10.7.4 loads (the detector files' recorded sources); nothing but the listed values changed"
-   },
-   "reduced": "2026-11-30",
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.2/gdml-repaired-hk-e2dc7a48.tar.gz",
-   "sha256": "sha256:1fb4a8727c40e446c87092f351c61fa0a1aeb393f34d668a20a557913d817fcd"
+  "hk-od-g4ref-export": {
+   "tool": "g4ref",
+   "detector": "hk_od",
+   "geometry": "export",
+   "sources": "sources/hkod.cfg",
+   "flags": [
+    "--wcsim-hits",
+    "--wls-profile",
+    "exponential"
+   ],
+   "original": "hk-od-g4ref-original"
+  },
+  "wcsim-sk": {
+   "tool": "wcsim",
+   "detector": "sk",
+   "macro": "sk",
+   "sources": "sources/sk.cfg"
+  },
+  "wcsim-wcte": {
+   "tool": "wcsim",
+   "detector": "wcte",
+   "macro": "wcte",
+   "sources": "sources/wcte.cfg"
+  },
+  "wcsim-hk": {
+   "tool": "wcsim",
+   "detector": "hk",
+   "macro": "hk",
+   "sources": "sources/hk.cfg"
+  },
+  "wcsim-iwcd": {
+   "tool": "wcsim",
+   "detector": "iwcd",
+   "macro": "iwcd",
+   "sources": "sources/iwcd.cfg"
+  },
+  "wcsim-hk-id": {
+   "tool": "wcsim",
+   "detector": "hk_id",
+   "macro": "hkid",
+   "sources": "sources/hkid.cfg"
+  },
+  "wcsim-hk-od": {
+   "tool": "wcsim",
+   "detector": "hk_od",
+   "macro": "hkod",
+   "sources": "sources/hkod.cfg"
   }
  }
 }

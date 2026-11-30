@@ -11,3 +11,5 @@
 /WCSim/PMT/PositionVariation 0 mm
 /WCSim/PMT/TankRadiusChange 0 0 0 mm
 /WCSim/Construct
+/DarkRate/SetDetectorElement tank
+/DarkRate/SetDarkRate 0 kHz

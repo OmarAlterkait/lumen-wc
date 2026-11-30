@@ -13,10 +13,12 @@ pip install "lumen-wc[notebooks] @ git+https://github.com/OmarAlterkait/lumen-wc
 This installs lumen 0.2.2 from its repository (lumen is not on PyPI; `pip install lumen` installs an unrelated
 package). For a GPU, install lumen's `cuda` extra too and follow [Installing
 lumen](https://github.com/OmarAlterkait/lumen/blob/v0.2.2/docs/howto/install.md) (the CUDA 12 driver, the caches).
-The reference data (the GDMLs this package does not ship, Geant4 and the experiments' reference runs) is fetched on
-first use from this repository's release assets into `LUMEN_DATA`, or `data` under lumen's cache root
-(`LUMEN_CACHE`) when it is unset, and checked by sha256. `LUMEN_ASSETS` names a mirror of the release assets
-(a base URL, `file://` too) to fetch them from instead.
+The Geant4 and WCSim references the checks compare against are built by you, from this package's recipes, in
+lumen's lumen-sim image (`python -m lumen.compare reference build NAME --package lumen_wc`; lumen's
+[references how-to](https://github.com/OmarAlterkait/lumen/blob/v0.2.2/docs/howto/references.md)), into `LUMEN_DATA`,
+or `data` under lumen's cache root (`LUMEN_CACHE`) when it is unset. The few fixed inputs (the GDMLs this package
+does not ship, the references no recipe can rebuild: `refs/README.md`) are fetched on first use from this
+repository's release assets and checked by sha256; `LUMEN_ASSETS` names a mirror of them (a base URL, `file://` too).
 
 ## Start here
 
@@ -43,7 +45,7 @@ references of Super-K and WCTE (about 100 MB). All of this repository's referenc
 | `src/lumen_wc/sensor_values/` | the PMT value sets, `lumen_wc:<set>` (written by `tools/transcribe.py`) |
 | `src/lumen_wc/references.json` | the reference manifest of the comparisons (`python -m lumen.compare charge|geometry|gradients NAME --package lumen_wc`) |
 | `docs/detectors.md`, `docs/hyperk.md`, `docs/validation-report.md` | the detectors; Hyper-K and IWCD; the comparisons' report |
-| `refs/` | how every reference product was made (`README.md`): `make_store.sh` (the g4ref runs: the manifest's producers' `run` blocks, with lumen's `tools/g4ref`), `wcsim/` (WCSim's builds, patches, macros, sources and run harness) |
+| `refs/` | how every reference is made (`README.md`: the recipes, built with `python -m lumen.compare reference build` in lumen-sim) and the WCSim patches the shipped GDMLs were exported with |
 | `notebooks/` | the user notebooks (Start here, above) |
 | `tests/` | the recipes', value sets' and references' tests (`pytest`) |
 

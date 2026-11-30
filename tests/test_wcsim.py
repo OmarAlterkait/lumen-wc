@@ -117,8 +117,9 @@ def test_every_input_is_checked_by_one_rule(tmp_path):
 
     d = tmp_path / "gdml-repaired"
     d.mkdir()
-    (d / "sk.gdml").write_text("<gdml/>")
-    with pytest.raises(inputs.InputError, match="not the expected"), lumen_wc.prepare(wcsim.SK, d / "sk.gdml", {}):
+    (d / "annie_v2.gdml").write_text("<gdml/>")
+    with pytest.raises(inputs.InputError, match="not the expected"), lumen_wc.prepare(wcsim.ANNIE, d / "annie_v2.gdml",
+                                                                                     {}):  # fmt: skip
         pass
     with pytest.raises(inputs.InputError, match="records no sha256"):
         lumen_wc.expected(tmp_path / "other.gdml")
@@ -126,7 +127,8 @@ def test_every_input_is_checked_by_one_rule(tmp_path):
 
 def test_the_engine_lumen_follows_gates_and_other_references_of_its_detector_cross_check():
     """g4ref (Geant4 10.7.4; what g4ref changes in it: refs/README.md) on the overlap-free export gates, with its run
-    on the original GDML named beside it where the export rewrote overlaps (none where it is written as it is: IWCD);
+    on the original GDML named beside it where the export rewrote overlaps (ANNIE, Hyper-K ID and OD; none where it
+    is written as it is: Super-K, WCTE, Hyper-K, IWCD);
     every detector's other simulation, WCSim, is then a reported cross-check. No entry scales a parameter to pass."""
     from lumen.compare import references
 
@@ -135,9 +137,9 @@ def test_the_engine_lumen_follows_gates_and_other_references_of_its_detector_cro
     assert all(gate[n] for n in g4)
     m = (REFERENCES,)
     originals = {n: references.original(references.spec("charge", n, m)["reference"], m) for n in g4}
-    assert originals["iwcd_g4"] is None  # IWCD's export rewrote nothing
-    assert all(originals[n] and originals[n].startswith(n[:-3].replace("_", "-") + "-g4ref-original") for n in g4
-               if n != "iwcd_g4")  # fmt: skip
+    plain = ("sk_g4", "wcte_g4", "hk_g4", "iwcd_g4")  # their exports rewrote nothing
+    assert all(originals[n] is None for n in plain)
+    assert all(originals[n] == n[:-3].replace("_", "-") + "-g4ref-original" for n in g4 if n not in plain)
     assert not any(gate[n] for n in ("wcte", "annie", "sk", "hk", "iwcd", "hk_id", "hk_od"))  # WCSim: cross-checks
 
 
@@ -156,15 +158,24 @@ def test_every_detector_s_mc_gate_entry_names_its_keys_and_sources():
     assert not any(p.startswith("mc-gate-") for p in m["products"])  # nothing stored
 
 
-HK_REFERENCE = {"hk": "wcsim-hk-e2dc7a48", "hk_id": "wcsim-hk-id-e2dc7a48", "hk_od": "wcsim-hk-od-e2dc7a48",
-                "iwcd": "wcsim-iwcd-e2dc7a48"}  # fmt: skip
+# the tubes of each detector's WCSim e2dc7a48 run (lumen-wc 0.2.0's products: their sensors), and the sha256 of the GDML
+# each held: WCSim's export, which the shipped file is the repaired copy of
+WCSIM_TUBES = {"hk": 19620, "iwcd": 6992}
+WCSIM_EXPORT = {
+    "sk": "1f58c50127110e168e6546d2bfbf993104b3dd9f09a9d0e1b335bbc048d7e169",
+    "wcte": "ce6123ed68da113896981e55d6c864c330aaf98f8aee71a212c3d9fe595fc3da",
+    "hk": "415ceeb76faed32cf0a58280a462055d985dbd6a97660eb11e4dd989defe16db",
+    "hk_id": "e4f34c1a5ef8a616977a03cd463645ef0c320bca6dd84a991cf56559d72a4c8b",
+    "hk_od": "9a2fab5e1bb23574ab80d7c288bfd51d08a55ca8e53bebafe3932bc01624e8e6",
+    "iwcd": "857445e385e909282d8886afad0d038b2b4b8331ca2eed6564619ee5e1cad058",
+}
 
 
-@pytest.mark.parametrize("name", sorted(HK_REFERENCE))
+@pytest.mark.parametrize("name", sorted(WCSIM_EXPORT))
 def test_shipped_gdml_is_the_one_its_wcsim_reference_ran(name):
-    """Hyper-K's and IWCD's GDML ship here (xz): decompressed, each has the sha256 and size gdml/SOURCES.json records;
-    it is the repaired copy (lumen.gdml.repair) of the export whose sha256 is that of the GDML in its WCSim charge
-    reference (the manifest), so lumen converts what WCSim ran."""
+    """Super-K's, WCTE's, Hyper-K's and IWCD's GDML ship here (xz): decompressed, each has the sha256 and size
+    gdml/SOURCES.json records; it is the repaired copy (lumen.gdml.repair) of WCSim's export, the GDML WCSim's own runs
+    held, so lumen converts what WCSim ran."""
     import hashlib
     import lzma
 
@@ -175,8 +186,7 @@ def test_shipped_gdml_is_the_one_its_wcsim_reference_ran(name):
     data = lzma.open(gdml).read()
     assert len(data) == src["bytes"] and hashlib.sha256(data).hexdigest() == src["sha256"]
     assert src["commit"] == "e2dc7a48b1f83c74a541123542606a90d7b67a6f" and src["url"].endswith(src["commit"])
-    product = json.loads(Path(REFERENCES).read_text())["products"][HK_REFERENCE[name]]
-    assert product["files"][f"{name}.gdml"] == "sha256:" + src["export_sha256"]
+    assert src["export_sha256"] == WCSIM_EXPORT[name]
     assert "GROUPVEL" in src["repair"] and src["bytes"] - src["export_bytes"] == 3  # 3 inf -> 1e30
     with inputs.gdml_file(gdml) as path:
         assert path.name == f"{name}.gdml" and inputs.sha256(path) == src["sha256"]
@@ -199,7 +209,7 @@ def test_hk_converts_from_its_shipped_gdml(tmp_path):
     import lumen
 
     det = lumen.load(lumen.convert("lumen_wc:hk", out=tmp_path / "hk.lumen", data=tmp_path / "unused"))
-    want = json.loads(Path(REFERENCES).read_text())["products"]["wcsim-hk-e2dc7a48"]["sensors"]
+    want = WCSIM_TUBES["hk"]
     assert len(det.sensor_table().name) == want
 
 
@@ -208,5 +218,5 @@ def test_iwcd_converts_from_its_shipped_gdml(tmp_path):
     import lumen
 
     det = lumen.load(lumen.convert("lumen_wc:iwcd", out=tmp_path / "iwcd.lumen", data=tmp_path / "unused"))
-    want = json.loads(Path(REFERENCES).read_text())["products"]["wcsim-iwcd-e2dc7a48"]["sensors"]
+    want = WCSIM_TUBES["iwcd"]
     assert len(det.sensor_table().name) == want

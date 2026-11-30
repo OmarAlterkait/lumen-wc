@@ -41,13 +41,13 @@ it. The gradient check reports this parameter as "zero"; this is correct for thi
 
 ## Where the GDML comes from
 
-SK's, WCTE's and ANNIE's GDML are not in the repository: `lumen_wc.DETECTORS` names each one's path in the reference
-data directory (`references.store()`: `LUMEN_DATA`, else `data` under lumen's cache root): `gdml-repaired/sk.gdml`,
-`gdml-repaired/wcte.gdml`, `gdml-repaired/annie_v2.gdml` (the copies `python -m lumen.gdml.repair` writes of WCSim's
-exports, which Geant4 refuses as written). A conversion that finds them missing fetches the product `gdml-repaired`
-(64 MB, this repository's release asset) and checks its sha256. Hyper-K's and IWCD's
-ship in the package, the repaired copies of WCSim e2dc7a4's own exports, xz-compressed with their provenance and sha256
-(`src/lumen_wc/gdml/`): see [hyperk.md](hyperk.md). Each comes from WCSim (ANNIE's from ANNIE's WCSim).
+SK's, WCTE's, Hyper-K's and IWCD's GDML ship in the package: the repaired copies (`python -m lumen.gdml.repair`:
+WCSim's exports write non-finite GROUPVEL values, which Geant4 refuses) of WCSim e2dc7a4's own exports (WCSim is
+MIT-licensed), xz-compressed with their provenance and sha256 (`src/lumen_wc/gdml/`): see [hyperk.md](hyperk.md).
+ANNIE's comes from ANNIE's WCSim, whose source states no licence, so it is not in the repository:
+`lumen_wc.DETECTORS` names its path in the reference data directory (`references.store()`: `LUMEN_DATA`, else `data`
+under lumen's cache root), `gdml-repaired/annie_v2.gdml`, and a conversion that finds it missing fetches the product
+`gdml-repaired` (64 MB, this repository's release asset) and checks its sha256.
 
 What each recipe decides, and why, is in the module docstring of `lumen_wc.wcsim`. The value sets are written by
 `tools/transcribe.py` from WCSim's sources (WCSim e2dc7a4, ANNIE's WCSim e88314b). Every number is parsed from its source and cites its file and line (`provenance.fields`); a number lumen needs that
@@ -95,5 +95,5 @@ Geant4 application). lumen's charge is 1.076 times WCSim's there; against Geant4
 
 `python -m lumen.compare charge|geometry|gradients NAME --package lumen_wc --detector-file NAME.lumen` runs lumen's
 checks (`lumen.compare`) with this package's reference manifest (`src/lumen_wc/references.json`); the records make `docs/validation-report.md`
-(`python -m lumen.compare report`); the reference products are fetched on first use (`refs/README.md` says how each was
-made). These, and the gradient gates on 64 seeds, need a GPU and run before a release, not in CI.
+(`python -m lumen.compare report`); the references are built from the manifest's recipes in lumen's lumen-sim image
+(`python -m lumen.compare reference build`; `refs/README.md` says what each recipe runs). These, and the gradient gates on 64 seeds, need a GPU and run before a release, not in CI.
