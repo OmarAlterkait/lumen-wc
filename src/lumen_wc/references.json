@@ -251,28 +251,22 @@
     "detector": "sk",
     "name": "sk",
     "photons": "sk_photons.npz",
-    "photons_per_seed": 65536,
     "record": "sk_record.npz",
-    "reference": "mc-gate-wc-3b241f1",
-    "seeds": 16
+    "reference": "mc-gate-wc-3b241f1"
    },
    {
     "detector": "wcte",
     "name": "wcte",
     "photons": "wcte_photons.npz",
-    "photons_per_seed": 65536,
     "record": "wcte_record.npz",
-    "reference": "mc-gate-wc-3b241f1",
-    "seeds": 16
+    "reference": "mc-gate-wc-3b241f1"
    },
    {
     "detector": "annie",
     "name": "annie",
     "photons": "annie_photons.npz",
-    "photons_per_seed": 65536,
     "record": "annie_record.npz",
-    "reference": "mc-gate-wc-3b241f1",
-    "seeds": 16
+    "reference": "mc-gate-wc-3b241f1"
    }
   ]
  },
