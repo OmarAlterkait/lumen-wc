@@ -125,19 +125,20 @@ def test_every_input_is_checked_by_one_rule(tmp_path):
 
 
 def test_the_engine_lumen_follows_gates_and_other_references_of_its_detector_cross_check():
-    """g4ref (Geant4 10.7.4; what g4ref changes in it: refs/README.md) on the overlap-free export gates, its run on
-    the original GDML named beside it; a detector's other simulation is reported where such a g4ref one exists (the
-    WCSim runs of WCTE, ANNIE, SK and Hyper-K), and gates where none does (IWCD's). No entry scales a parameter to
-    pass."""
+    """g4ref (Geant4 10.7.4; what g4ref changes in it: refs/README.md) on the overlap-free export gates, with its run
+    on the original GDML named beside it where the export rewrote overlaps (none where it is written as it is: IWCD);
+    every detector's other simulation, WCSim, is then a reported cross-check. No entry scales a parameter to pass."""
     from lumen.compare import references
 
     gate = testing.check_references_gate(REFERENCES)
-    g4 = ("annie_g4", "wcte_g4", "sk_g4", "hk_g4")
-    assert all(gate[n] for n in g4) and gate["iwcd"]
+    g4 = ("annie_g4", "wcte_g4", "sk_g4", "hk_g4", "iwcd_g4", "hk_id_g4", "hk_od_g4")
+    assert all(gate[n] for n in g4)
     m = (REFERENCES,)
-    for n in g4:
-        assert references.original(references.spec("charge", n, m)["reference"], m) == f"{n[:-3]}-g4ref-original"
-    assert not any(gate[n] for n in ("wcte", "annie", "sk", "hk"))  # ANNIE's WCSim: its QE from the value sets
+    originals = {n: references.original(references.spec("charge", n, m)["reference"], m) for n in g4}
+    assert originals["iwcd_g4"] is None  # IWCD's export rewrote nothing
+    assert all(originals[n] and originals[n].startswith(n[:-3].replace("_", "-") + "-g4ref-original") for n in g4
+               if n != "iwcd_g4")  # fmt: skip
+    assert not any(gate[n] for n in ("wcte", "annie", "sk", "hk", "iwcd", "hk_id", "hk_od"))  # WCSim: cross-checks
 
 
 def test_every_detector_s_mc_gate_inputs_are_in_the_manifest():

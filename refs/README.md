@@ -9,6 +9,12 @@ first use. Each product's `producer` entry in the manifest records the tool, its
 | `gdml-repaired` | `make_store.sh`: `python -m lumen.gdml.repair` on the SK, WCTE and ANNIE GDMLs of the WCSim products |
 | `sk-g4ref-original`, `hk-g4ref-original`, `wcte-g4ref-original`, `annie-g4ref-original` | g4ref on the original GDMLs: their producers' `run` blocks with lumen's `tools/g4ref` (`references.sh --runs`, `make_store.sh --runs`) |
 | `sk-g4ref-export`, `hk-g4ref-export`, `wcte-g4ref-export`, `annie-g4ref-export` | g4ref on the overlap-free exports (`python -m lumen.compare.ownership`), the same way |
+| `iwcd-g4ref-export-7c5f402a` | g4ref 7c5f402a on IWCD's overlap-free export (`python -m lumen.compare export`, written as it is: no run on the original needed), the sources of `wcsim-iwcd-e2dc7a48`, `--wcsim-hits`; its producer's `run` block with `references.sh --runs`, `make_store.sh --runs` |
+| `hk-id-g4ref-export-7c5f402a` | the same on Hyper-K ID's (hybrid mPMT) overlap-free export (`python -m lumen.compare export`: 35 overlaps cut), the sources of `wcsim-hk-id-e2dc7a48`, `--wcsim-hits` |
+| `hk-id-g4ref-original-7c5f402a` | the same on the original `hk_id.gdml` (`gdml-hk-e2dc7a48`'s, `python -m lumen.gdml.repair`ed: GROUPVEL's inf values written 1e30; the file the detector file is converted from), the export's `original` |
+| `hk-od-g4ref-export-7c5f402a` | the same on Hyper-K ID + OD's overlap-free export (35 overlaps cut), the sources of `wcsim-hk-od-e2dc7a48`, `--wcsim-hits --wls-profile exponential` (WCSim's G4OpWLS profile, the recipe's `wls_exponential`) |
+| `hk-od-g4ref-original-7c5f402a` | the same on the original `hk_od.gdml` (repaired as `hk_id.gdml`), the export's `original` |
+| `gdml-repaired-hk-e2dc7a48` | `python -m lumen.gdml.repair` on the IWCD and Hyper-K ID/OD GDMLs of the product `gdml-hk-e2dc7a48` (WCSim's exports; three non-finite GROUPVEL values each written +-1e30, the copies Geant4 loads, as the detector files record): the geometry checks' Geant4 probes |
 | `mc-gate-wc-31c349d` | lumen's `tools/g4ref/mc_store.sh STORE ID lumen_wc ...`: the MC gate's records at lumen 31c349d with tallymap 0.9.0 on an A100 (`python -m lumen.compare gate --package lumen_wc`, each record's environment inside it and in the producer) and the photon files of `mc-gate-wc-3b241f1`; the mc checks gate on it, bitwise on that GPU model |
 | `mc-gate-wc-3b241f1` | the same, at lumen 3b241f1 with tallymap 0.7.1 on an RTX 2080 Ti; superseded by `mc-gate-wc-31c349d`, kept (a record is never overwritten) |
 
