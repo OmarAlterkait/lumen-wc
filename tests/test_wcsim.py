@@ -141,16 +141,19 @@ def test_the_engine_lumen_follows_gates_and_other_references_of_its_detector_cro
     assert not any(gate[n] for n in ("wcte", "annie", "sk", "hk", "iwcd", "hk_id", "hk_od"))  # WCSim: cross-checks
 
 
-def test_every_detector_s_mc_gate_inputs_are_in_the_manifest():
-    """Each detector's MC gate photon file and reference record are files of a manifest product (sha256 pinned)."""
+def test_every_detector_s_mc_gate_entry_names_its_keys_and_sources():
+    """The MC gate (lumen's base ref against the working tree, nothing stored) covers every detector but the
+    generic `hk` cylinder: each entry names the parameter keys it differentiates, and its photons come from the
+    gradients entry of the same name."""
     import json
 
     m = json.loads(Path(REFERENCES).read_text())
     mc = {e["name"]: e for e in m["checks"]["mc"]}
-    assert set(mc) == set(DETECTORS) - {"hk"}  # the generic cylinder: a toy, no MC gate
-    for e in mc.values():
-        files = m["products"][e["reference"]]["files"]
-        assert e["photons"] in files and e["record"] in files
+    grads = {e["name"] for e in m["checks"]["gradients"]}
+    assert set(mc) == set(DETECTORS) - {"hk"}
+    for name, e in mc.items():
+        assert set(e) == {"name", "detector", "keys"} and e["keys"] and name in grads, e
+    assert not any(p.startswith("mc-gate-") and not p.endswith("3b241f1") for p in m["products"])
 
 
 HK_REFERENCE = {"hk": "wcsim-hk-e2dc7a48", "hk_id": "wcsim-hk-id-e2dc7a48", "hk_od": "wcsim-hk-od-e2dc7a48",
