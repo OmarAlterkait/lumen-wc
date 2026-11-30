@@ -313,6 +313,27 @@
     "photons": "annie_photons.npz",
     "record": "annie_record.npz",
     "reference": "mc-gate-wc-31c349d"
+   },
+   {
+    "detector": "iwcd",
+    "name": "iwcd",
+    "photons": "iwcd_photons.npz",
+    "record": "iwcd_record.npz",
+    "reference": "mc-gate-wc-4ed3a98"
+   },
+   {
+    "detector": "hk_id",
+    "name": "hk_id",
+    "photons": "hk_id_photons.npz",
+    "record": "hk_id_record.npz",
+    "reference": "mc-gate-wc-4ed3a98"
+   },
+   {
+    "detector": "hk_od",
+    "name": "hk_od",
+    "photons": "hk_od_photons.npz",
+    "record": "hk_od_record.npz",
+    "reference": "mc-gate-wc-4ed3a98"
    }
   ]
  },
@@ -1516,6 +1537,72 @@
    "reduced": "2026-11-30",
    "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.2/gdml-repaired-hk-e2dc7a48.tar.gz",
    "sha256": "sha256:1fb4a8727c40e446c87092f351c61fa0a1aeb393f34d668a20a557913d817fcd"
+  },
+  "mc-gate-wc-4ed3a98": {
+   "files": {
+    "hk_id_photons.npz": "sha256:082f894b5ee661013c1273ef22363899a4c0f40a2447d96377dbf7f8011eafa5",
+    "hk_id_record.npz": "sha256:542fd4a144bf1ee675bc799de95d7ee115ac88db76eaea36c2eed132c8c46e94",
+    "hk_od_photons.npz": "sha256:7b3d01489e73ca89a4b4c69bb9d52cf7a74e9c32694ef33d85668e3b00f3a1b7",
+    "hk_od_record.npz": "sha256:5b23d9289aeae7e2a4b687626fd8bdd8f7a610ff969d23405e53dca7b19fc752",
+    "iwcd_photons.npz": "sha256:c62d9bda1fbdc011bafd2efda74f658d9e31399ff87d9ed7cb30af2e4545f16d",
+    "iwcd_record.npz": "sha256:94758b284a16c6e452d8691401a5866dc50f8d9922d2eebcbedc0b4afd71434b"
+   },
+   "id": "mc-gate-wc-4ed3a98",
+   "inputs": {
+    "hk_id_photons.npz": "hk_id_photons.npz",
+    "hk_id_record.npz": "hk_id_record.npz",
+    "hk_od_photons.npz": "hk_od_photons.npz",
+    "hk_od_record.npz": "hk_od_record.npz",
+    "iwcd_photons.npz": "iwcd_photons.npz",
+    "iwcd_record.npz": "iwcd_record.npz"
+   },
+   "producer": {
+    "commit": "4ed3a98",
+    "lumen": "lumen 4ed3a98 (lumen-wc consol/validation; tallymap v0.9.0 cef8f49)",
+    "photons": "fixed emission rows per detector (FromArrays): tools/g4ref/mc_photons.py PACKAGE NAME DET --keys ... (65,536 isotropic photons from the gradients entry's sources, jax.random.key(0)); the keys: iwcd: surfaces/WaterBSCellSurface/REFLECTIVITY, materials/Water/ABSLENGTH, materials/Water/RAYLEIGH; hk_id: surfaces/WaterBSCellSurface/REFLECTIVITY, materials/Water/ABSLENGTH, materials/Water/RAYLEIGH; hk_od: materials/WLS_PVT/WLSABSLENGTH, materials/Water/ABSLENGTH, materials/Water/RAYLEIGH",
+    "tool": "python -m lumen.compare gate --package lumen_wc (lumen.compare.mc record: 16 seeds x 65,536 photons, the arrivals and the derivatives along each family key)",
+    "environment": {
+     "iwcd": {
+      "commits": {
+       "lumen": "0.2.2.dev108+g4ed3a98 (tree 4ed3a986551a)",
+       "tallymap": "0.9.0",
+       "jax": "0.6.2",
+       "jaxlib": "0.6.2",
+       "cuda": "PJRT C API cuda 12080",
+       "nvrtc": "12.9.86"
+      },
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "date": "2026-11-30 02:17"
+     },
+     "hk_id": {
+      "commits": {
+       "lumen": "0.2.2.dev108+g4ed3a98 (tree 4ed3a986551a)",
+       "tallymap": "0.9.0",
+       "jax": "0.6.2",
+       "jaxlib": "0.6.2",
+       "cuda": "PJRT C API cuda 12080",
+       "nvrtc": "12.9.86"
+      },
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "date": "2026-11-30 02:19"
+     },
+     "hk_od": {
+      "commits": {
+       "lumen": "0.2.2.dev108+g4ed3a98 (tree 4ed3a986551a)",
+       "tallymap": "0.9.0",
+       "jax": "0.6.2",
+       "jaxlib": "0.6.2",
+       "cuda": "PJRT C API cuda 12080",
+       "nvrtc": "12.9.86"
+      },
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "date": "2026-11-30 02:22"
+     }
+    }
+   },
+   "reduced": "2026-11-30",
+   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.2/mc-gate-wc-4ed3a98.tar.gz",
+   "sha256": "sha256:432122b8223867e07d448133aa3f46011b12599d4fead1598aa38ea8e71058d4"
   }
  }
 }

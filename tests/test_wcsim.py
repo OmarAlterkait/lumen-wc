@@ -147,7 +147,7 @@ def test_every_detector_s_mc_gate_inputs_are_in_the_manifest():
 
     m = json.loads(Path(REFERENCES).read_text())
     mc = {e["name"]: e for e in m["checks"]["mc"]}
-    assert set(mc) == set(DETECTORS) - {"hk", "hk_id", "hk_od", "iwcd"}
+    assert set(mc) == set(DETECTORS) - {"hk"}  # the generic cylinder: a toy, no MC gate
     for e in mc.values():
         files = m["products"][e["reference"]]["files"]
         assert e["photons"] in files and e["record"] in files
