@@ -15,18 +15,19 @@ from pathlib import Path
 
 from lumen import DetectorEntry
 from lumen.inputs import package
-from lumen_wc import wcsim
+from lumen_wc import wcsim, wcsim_tool
 from lumen_wc.inputs import GDML_DIR
 
 REFERENCES = Path(__file__).parent / "references.json"
+# the reference tools this package's recipes name beside lumen's g4ref (python -m lumen.compare reference build)
+REFERENCE_TOOLS = {"wcsim": wcsim_tool}
 # name: lumen.DetectorEntry (the recipe, made from its GDML at conversion: wcsim.Gated; its GDML under the data
-# directory, the recipe's inputs there). SK, WCTE and
-# ANNIE are the repaired copies Geant4 loads (python -m lumen.gdml.repair), fetched with the product gdml-repaired when
-# the directory lacks them. Hyper-K and IWCD: their GDMLs ship here (xz, gdml/SOURCES.json), ``data`` is not read for
-# them
+# directory, the recipe's inputs there). Super-K, WCTE, Hyper-K and IWCD: the repaired copies of WCSim's (MIT) exports
+# ship here (xz, gdml/SOURCES.json), ``data`` is not read for them. ANNIE: the repaired copy of ANNIEsoft's WCSim
+# export (no licence stated: not shipped), fetched with the product gdml-repaired when the directory lacks it
 DETECTORS: dict[str, DetectorEntry] = {
-    "sk": DetectorEntry(recipe=wcsim.SK, gdml="gdml-repaired/sk.gdml"),
-    "wcte": DetectorEntry(recipe=wcsim.WCTE, gdml="gdml-repaired/wcte.gdml"),
+    "sk": DetectorEntry(recipe=wcsim.SK, gdml=GDML_DIR / "sk.gdml.xz"),
+    "wcte": DetectorEntry(recipe=wcsim.WCTE, gdml=GDML_DIR / "wcte.gdml.xz"),
     "annie": DetectorEntry(recipe=wcsim.ANNIE, gdml="gdml-repaired/annie_v2.gdml"),
     "hk": DetectorEntry(recipe=wcsim.HK, gdml=GDML_DIR / "hk.gdml.xz"),
     "hk_id": DetectorEntry(recipe=wcsim.HK_ID, gdml=GDML_DIR / "hk_id.gdml.xz"),
