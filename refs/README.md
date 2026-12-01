@@ -56,7 +56,15 @@ boundary cast (a C cast that crashes on Geant4 10.7), Hyper-K's obsolete-geometr
 ROOT 6.26 needs, and g4ref's correction of Geant4 10.7's photon speed after a boundary step (above), ported unchanged
 (`wcsim_photon_velocity.patch`: without it WCSim on 10.7.4 kept the speed c after a zero-length step into a volume
 without RINDEX, and its hit times on Hyper-K's OD sources were 22 % short of g4ref's). Before 0.2.2 the WCSim references
-ran WCSim on Geant4 10.3.3 (the collaboration's image). Each macro names its tuning
+ran WCSim on Geant4 10.3.3 (the collaboration's image).
+
+WCSim and g4ref time a hit at different points: WCSim's `WCSimWCSD::ProcessHits` takes the pre-step time of the photon's
+last step in the PMT glass (where it entered the glass), g4ref (`--wcsim-hits`) and lumen the time it reaches the
+photocathode surface (the glass to InteriorWCPMT boundary). The difference is the photon's flight through the glass:
+on WCTE's 2 mm glass (group index 1.58 at 400 nm) 10 to 24 ps per hit (5-95 %; mean 14 ps, from g4ref stamping both
+points on the same photons), which is why WCSim's median times are 0.2 % short of g4ref's on WCTE (median ratio 0.9977
+to 0.9984; 0.9994 to 1.0002 with WCSim's stamp). It is a definition, not an error of either program, and it is below
+every timing check's resolution. Each macro names its tuning
 file (`# tuning:`); `tuning_parameters_iwcd.mac` and `tuning_parameters_hkfd.mac` differ only in the three OD
 reflectivities, which only a geometry with an OD reads.
 
