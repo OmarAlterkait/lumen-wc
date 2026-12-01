@@ -74,9 +74,8 @@ Geant4 10.7.4 (g4ref) reference on its overlap-free export, which gates (|z| ≤
 
 Every gated charge row passes (187 of 187, per-sensor agreement and the arrival times included). The arrival times gate
 per source: the mean time over every arrival (lumen's error from its photons' moments) and the times' distribution
-(Kolmogorov-Smirnov), each at the ratio's level. WCSim (e2dc7a48, Geant4 10.3.3) carries light faster through water than
-Geant4 10.7.4: on WCTE's sources its hit times are a uniform 0.9982 of g4ref's (KS p 0.79 once scaled; SK 0.9996), so
-its time distributions are reported, not gated. Hyper-K OD's g4ref run uses the exponential WLS time profile, as WCSim
+(Kolmogorov-Smirnov), each at the ratio's level. WCSim's entries are reported cross-checks, not gated (it times a hit
+where the photon enters the PMT glass, g4ref and lumen where it reaches the photocathode: `refs/README.md`). Hyper-K OD's g4ref run uses the exponential WLS time profile, as WCSim
 and the recipe do: its WLS light's times agree with lumen's. Gradient gates (64 seeds of 32,768 photons; the production
 comparison on 64 seeds): ANNIE 26 of 26, Super-K 8 of 8, WCTE 19 of 19, IWCD 15 of 15, Hyper-K ID 13 of 13 and Hyper-K
 OD 13 of 13 gated parameter families pass; 6, 5, 18, 6, 15 and 21 more are reported, not gated. Super-K's reverse-mode

@@ -8,7 +8,7 @@
     "name": "sk",
     "nt": 700,
     "reference": "wcsim-sk",
-    "note": "WCSim e2dc7a48 runs Geant4 10.3.3, whose photons cross water faster than Geant4 10.7.4's (on WCTE's sources WCSim's hit times are a uniform 0.9982 of g4ref's, KS p 0.79 once scaled): a reported cross-check, the detector gating on g4ref on its export"
+    "note": "WCSim e2dc7a48 (in lumen-sim, Geant4 10.7.4): a reported cross-check, the detector gating on g4ref on its export"
    },
    {
     "detector": "sk",
@@ -23,7 +23,7 @@
     "name": "wcte",
     "nt": 280,
     "reference": "wcsim-wcte",
-    "note": "WCSim e2dc7a48 runs Geant4 10.3.3, whose photons cross water faster than Geant4 10.7.4's (on WCTE's sources WCSim's hit times are a uniform 0.9982 of g4ref's, KS p 0.79 once scaled): a reported cross-check, the detector gating on g4ref on its export"
+    "note": "WCSim e2dc7a48 (in lumen-sim, Geant4 10.7.4): a reported cross-check, the detector gating on g4ref on its export"
    },
    {
     "detector": "wcte",
@@ -70,7 +70,7 @@
     "name": "iwcd",
     "nt": 400,
     "reference": "wcsim-iwcd",
-    "note": "WCSim e2dc7a48 runs Geant4 10.3.3, whose photons cross water faster than Geant4 10.7.4's (on WCTE's sources WCSim's hit times are a uniform 0.9982 of g4ref's, KS p 0.79 once scaled): a reported cross-check, the detector gating on g4ref on its export"
+    "note": "WCSim e2dc7a48 (in lumen-sim, Geant4 10.7.4): a reported cross-check, the detector gating on g4ref on its export"
    },
    {
     "detector": "hk_id",
@@ -79,14 +79,14 @@
     "name": "hk_id",
     "nt": 1000,
     "reference": "wcsim-hk-id",
-    "note": "WCSim e2dc7a48 runs Geant4 10.3.3, whose photons cross water faster than Geant4 10.7.4's (on WCTE's sources WCSim's hit times are a uniform 0.9982 of g4ref's, KS p 0.79 once scaled): a reported cross-check, the detector gating on g4ref on its export"
+    "note": "WCSim e2dc7a48 (in lumen-sim, Geant4 10.7.4): a reported cross-check, the detector gating on g4ref on its export"
    },
    {
     "detector": "hk_od",
     "dt": 1.0,
     "group_column": "collection",
     "name": "hk_od",
-    "note": "WCSim runs G4OpWLS with the exponential time profile (WCSimPhysicsListFactory.cc:154, e2dc7a48; the run macro sets it again), recorded by the recipes' decision wls_exponential; with tuning_parameters_hkfd.mac; WCSim e2dc7a48 runs Geant4 10.3.3, whose photons cross water faster than Geant4 10.7.4's (on WCTE's sources WCSim's hit times are a uniform 0.9982 of g4ref's, KS p 0.79 once scaled): a reported cross-check, the detector gating on g4ref on its export",
+    "note": "WCSim runs G4OpWLS with the exponential time profile (WCSimPhysicsListFactory.cc:154, e2dc7a48; the run macro sets it again), recorded by the recipes' decision wls_exponential; with tuning_parameters_hkfd.mac; WCSim e2dc7a48 (in lumen-sim, Geant4 10.7.4): a reported cross-check, the detector gating on g4ref on its export",
     "nt": 1000,
     "reference": "wcsim-hk-od"
    },
