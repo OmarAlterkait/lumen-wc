@@ -8,8 +8,9 @@ EMULATION_DIR receives the WCSim-emulating sets, which only the readout validati
 the repository).
 
 WCSIM_SRC: WCSim develop e2dc7a4; ANNIE_SRC: WCSim annie e88314b; SPLINE_TXT: ROOT's TGraph::Eval(Q, 0, "S") of
-PMT3inchR14374_WCTE's resolution graph at Q = 0.5, 0.55, ..., 4.0 (evaluated with the hk-software image's ROOT); the
-transcriber checks it against the graph's knots it parses. Every number is parsed from the source (comments removed)
+PMT3inchR14374_WCTE's resolution graph at Q = 0.5, 0.55, ..., 4.0 (evaluated with the lumen-sim image's ROOT 6.26,
+lumen's tools/images/lumen-sim.def, on the graph's knots in WCSim's source); the transcriber checks it against the
+graph's knots it parses. Every number is parsed from the source (comments removed)
 and every field records file:line in ``provenance.fields``; a number a set needs that no source gives is a choice of
 this package, stated with its reason in ``provenance.choices``. Nothing is typed in.
 
