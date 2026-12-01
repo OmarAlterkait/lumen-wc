@@ -16,8 +16,10 @@ python -m lumen.compare reference build sk-g4ref-export wcsim-sk --package lumen
 
 Fixed inputs, not rebuilt (each file's sha256 in the manifest):
 
-- `wcsim-annie-e88314b`: ANNIEsoft's WCSim e88314b on Geant4 10.1.3 (its own image), which lumen-sim does not hold;
-  a reported cross-check (`annie_g4` gates).
+- `wcsim-annie-e88314b`: ANNIEsoft's WCSim e88314b (with `wcsim/patches/wcsim_annie_gdml.patch`) on Geant4 10.1.3,
+  in the public image `docker.io/anniesoft/wcsim` (its digest in the manifest's producer), which lumen-sim does not
+  hold; run by this repository's `refs/wcsim/run.sh` and `macros/annie.mac` as of lumen-wc 0.2.0 (the macro is now
+  `src/lumen_wc/wcsim_run/macros/annie.mac`). A reported cross-check (`annie_g4` gates).
 - `gdml-repaired`: ANNIE's GDML as ANNIEsoft's WCSim exports it, repaired by `python -m lumen.gdml.repair` (its
   edits in the producer). ANNIEsoft's WCSim states no licence, so the file is not shipped here; it is fetched with this
   product. (It also holds the SK and WCTE files, which now ship in `src/lumen_wc/gdml/`.)

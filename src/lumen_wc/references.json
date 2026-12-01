@@ -411,11 +411,11 @@
    "producer": {
     "commit": "e88314b31266255ed02a95ce87677f92d4c2db22",
     "geant4": "10.1.3",
-    "harness": "WCSim run with its true-hits output (the harness is kept outside the repository)",
+    "harness": "lumen-wc refs/wcsim/run.sh (hits), at OmarAlterkait/lumen-wc add32ac17aea9184cdcc204961600e09b0665882: WCSim with its true-hits output, built from ANNIEsoft/WCSim e88314b with refs/wcsim/patches/wcsim_annie_gdml.patch",
     "hit": "a photon absorbed at WCSim's photocathode boundary (glass to InteriorWCPMT), true hits of trigger 0",
-    "image": "anniesoft_wcsim_latest.sif",
+    "image": "anniesoft_wcsim_latest.sif, built from docker.io/anniesoft/wcsim:latest (digest sha256:1380f3315eb981ca55d2700a783dd06bd146b88064139277b811a17bc21007ee, the image's label)",
     "image_sha256": "e9aa1b236d096ce0796724a40bddfc82e5a2f17cb88682c1922bd055e5bfe56a",
-    "macro": "WCSim macro annie.mac (kept outside the repository)",
+    "macro": "refs/wcsim/macros/annie.mac at lumen-wc add32ac17aea9184cdcc204961600e09b0665882 (now src/lumen_wc/wcsim_run/macros/annie.mac, the same bytes), the sources of sources.cfg appended (run.sh); the run predates the file's first commit, and the file has gained one comment line since; the run's log echoes its commands",
     "repository": "ANNIEsoft/WCSim",
     "response": "QE kept (Multi_Tank_Types: no DoNotApplyQE in ANNIE's WCSim), collection efficiency off",
     "tool": "WCSim"
