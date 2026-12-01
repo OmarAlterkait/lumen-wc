@@ -26,6 +26,7 @@ from lumen._env import tool_environment
 from lumen.compare.recipes import EVENT
 
 HERE = Path(__file__).parent / "wcsim_run"
+uses = ("geant4", "compiler", "root", "wcsim")  # the parts of lumen-sim's tool chain a WCSim run depends on
 SETS = ("wcsim_id", "wcsim_mpmt", "wcsim_od")
 RESPONSE = """/WCSim/PMTQEMethod DoNotApplyQE
 /WCSim/PMTCollEff off
