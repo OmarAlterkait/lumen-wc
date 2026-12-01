@@ -16,15 +16,49 @@ python -m lumen.compare reference build sk-g4ref-export wcsim-sk --package lumen
 
 Fixed inputs, not rebuilt (each file's sha256 in the manifest):
 
-- `wcsim-annie-e88314b`: ANNIEsoft's WCSim e88314b on Geant4 10.1.3 (its own image), which lumen-sim does not hold;
-  a reported cross-check (`annie_g4` gates).
+- `wcsim-annie-e88314b`: ANNIEsoft's WCSim e88314b (with `wcsim/patches/wcsim_annie_gdml.patch`) on Geant4 10.1.3,
+  in the public image `docker.io/anniesoft/wcsim` (its digest in the manifest's producer), which lumen-sim does not
+  hold; run by this repository's `refs/wcsim/run.sh` and `macros/annie.mac` as of lumen-wc 0.2.0 (the macro is now
+  `src/lumen_wc/wcsim_run/macros/annie.mac`). A reported cross-check (`annie_g4` gates). To regenerate: below.
 - `gdml-repaired`: ANNIE's GDML as ANNIEsoft's WCSim exports it, repaired by `python -m lumen.gdml.repair` (its
   edits in the producer). ANNIEsoft's WCSim states no licence, so the file is not shipped here; it is fetched with this
-  product. (It also holds the SK and WCTE files, which now ship in `src/lumen_wc/gdml/`.)
+  product. (It also holds the SK and WCTE files, which now ship in `src/lumen_wc/gdml/`.) ANNIE's file: below.
 - `g4ref-events-wc-933e631d` (two Geant4 events of Super-K, a muon and an electron of 600 MeV, the notebooks'
   examples).
 - The MC gate stores nothing: `python -m lumen.compare gate --package lumen_wc` runs lumen's latest release tag (or `--base REF`) and the working tree
   on the same GPU, photons and seeds and compares their records bit for bit (lumen's `lumen.compare.mc`).
+
+## Regenerating ANNIE's products
+
+`wcsim-annie-e88314b` and ANNIE's file of `gdml-repaired` come from ANNIEsoft/WCSim
+e88314b31266255ed02a95ce87677f92d4c2db22 with `wcsim/patches/wcsim_annie_gdml.patch` and
+`wcsim/patches/wcsim_annie_optics_dump.patch`, built and run in ANNIE's public image, pinned by digest:
+
+```bash
+apptainer build annie.sif docker://anniesoft/wcsim@sha256:1380f3315eb981ca55d2700a783dd06bd146b88064139277b811a17bc21007ee
+git clone https://github.com/ANNIEsoft/WCSim && git -C WCSim checkout e88314b31266255ed02a95ce87677f92d4c2db22
+git -C WCSim apply $LUMEN_WC/refs/wcsim/patches/wcsim_annie_gdml.patch $LUMEN_WC/refs/wcsim/patches/wcsim_annie_optics_dump.patch
+apptainer exec annie.sif bash -c 'source /home/annie/WCSim/WCSim/sourceme; cd WCSim && make rootcint && make &&
+  mkdir ../build && cd ../build && cmake ../WCSim && make -j8'   # ANNIE's own steps (its Dockerfile)
+{ cat $LUMEN_WC/src/lumen_wc/wcsim_run/macros/annie.mac; echo "/persistency/gdml/write $PWD/annie_v2_raw.gdml"; } > g.mac
+apptainer exec annie.sif bash -c "source /home/annie/WCSim/WCSim/sourceme; cd build; export WCSIM_BUILD_DIR=$PWD/build;
+  LUMEN_OPTICS_OUT=$PWD/annie_v2_optics.tsv ./WCSim $PWD/g.mac"   # exits 139 in Geant4 10.1.3's teardown, after writing
+python $LUMEN_WC/refs/wcsim/annie_v2_merge.py annie_v2_raw.gdml annie_v2_optics.tsv annie_v2.gdml
+python -m lumen.gdml.repair annie_v2.gdml annie_v2_repaired.gdml   # gdml-repaired's annie_v2.gdml
+```
+
+The hits are WCSim runs of the same build of e88314b with the GDML patch only, by lumen-wc 0.2.0's
+`refs/wcsim/run.sh annie hits src/lumen_wc/sources/annie.cfg OUT 8` (one array task per chunk), reduced by lumen
+0.2.0's `tools/g4ref/reduce.py hits OUT STORE wcsim-annie-e88314b --config annie.cfg`, with `--input`
+`annie_v2.gdml` and the build's `macros/tuning_parameters.mac`.
+
+The GDML is regenerable up to two things that change with every process, so a new file is never the same bytes:
+the object names' pointer addresses, and the RINDEX values of `WaterBSCellSurface`, which ANNIE's WCSim leaves
+uninitialised (denormals, which the repair writes 0). To compare a new file with the shipped one, mask the
+addresses (`sed -E 's/0x[0-9a-f]+/0x/g'`) and diff: only that matrix's line differs. After `python -m
+lumen.gdml.repair` on both, lumen's parse (`lumen.gdml.reader.read`, names stripped of their addresses) agrees on
+every material, optical property, surface, border surface, volume and solid, up to a `-0` against `0`. Measured for
+0.2.2: `annie_v2_merge.py` on the stored export and dump writes the shipped file byte for byte.
 
 ## The shipped GDMLs
 
