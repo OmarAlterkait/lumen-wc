@@ -387,7 +387,8 @@
      "sk.gdml": "matrix 'GROUPVEL0x557c1b341300': 3 non-finite value(s) written +-1e30",
      "wcte.gdml": "matrix 'GROUPVEL0x564f8cb590b0': 3 non-finite value(s) written +-1e30"
     },
-    "tool": "python -m lumen.gdml.repair SRC DST (lumen p3/convert): the copies of WCSim's exports Geant4 10.7.4 and 11.2.2 load; nothing but the listed values changed"
+    "tool": "python -m lumen.gdml.repair SRC DST (lumen p3/convert): the copies of WCSim's exports Geant4 10.7.4 and 11.2.2 load; nothing but the listed values changed",
+    "regenerate": "annie_v2.gdml: refs/README.md, 'Regenerating ANNIE's products': image docker.io/anniesoft/wcsim@sha256:1380f3315eb981ca55d2700a783dd06bd146b88064139277b811a17bc21007ee, ANNIEsoft/WCSim e88314b with refs/wcsim/patches/wcsim_annie_gdml.patch and wcsim_annie_optics_dump.patch, macro annie.mac, refs/wcsim/annie_v2_merge.py; regenerable up to the names' pointer addresses and WaterBSCellSurface's uninitialised RINDEX values (which the repair writes 0)"
    },
    "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/gdml-repaired.tar.gz",
    "sha256": "sha256:36ff44312e58818ca4d8de5d5de178e74d5dd0c1e11267a38c62e2c788878502"
@@ -418,7 +419,8 @@
     "macro": "refs/wcsim/macros/annie.mac at lumen-wc add32ac17aea9184cdcc204961600e09b0665882 (now src/lumen_wc/wcsim_run/macros/annie.mac, the same bytes), the sources of sources.cfg appended (run.sh); the run predates the file's first commit, and the file has gained one comment line since; the run's log echoes its commands",
     "repository": "ANNIEsoft/WCSim",
     "response": "QE kept (Multi_Tank_Types: no DoNotApplyQE in ANNIE's WCSim), collection efficiency off",
-    "tool": "WCSim"
+    "tool": "WCSim",
+    "regenerate": "refs/README.md, 'Regenerating ANNIE's products': image docker.io/anniesoft/wcsim@sha256:1380f3315eb981ca55d2700a783dd06bd146b88064139277b811a17bc21007ee, ANNIEsoft/WCSim e88314b with refs/wcsim/patches/wcsim_annie_gdml.patch and wcsim_annie_optics_dump.patch, macro annie.mac, refs/wcsim/annie_v2_merge.py; regenerable up to the names' pointer addresses and WaterBSCellSurface's uninitialised RINDEX values (which the repair writes 0)"
    },
    "reduced": "2026-11-09",
    "sensors": 132,
