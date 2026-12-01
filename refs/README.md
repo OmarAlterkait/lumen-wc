@@ -15,7 +15,6 @@ first use. Each product's `producer` entry in the manifest records the tool, its
 | `hk-od-g4ref-export-7c5f402a` | the same on Hyper-K ID + OD's overlap-free export (35 overlaps cut), the sources of `wcsim-hk-od-e2dc7a48`, `--wcsim-hits --wls-profile exponential` (WCSim's G4OpWLS profile, the recipe's `wls_exponential`) |
 | `hk-od-g4ref-original-7c5f402a` | the same on the original `hk_od.gdml` (repaired as `hk_id.gdml`), the export's `original` |
 | `gdml-repaired-hk-e2dc7a48` | `python -m lumen.gdml.repair` on the IWCD and Hyper-K ID/OD GDMLs of the product `gdml-hk-e2dc7a48` (WCSim's exports; three non-finite GROUPVEL values each written +-1e30, the copies Geant4 loads, as the detector files record): the geometry checks' Geant4 probes |
-| `mc-gate-wc-3b241f1` | the MC gate's stored records at lumen 3b241f1 with tallymap 0.7.1 on an RTX 2080 Ti, from before the gate compared a base ref with the working tree; no check reads it |
 
 The g4ref runs on the original GDMLs (`g4ref-sk`, `g4ref-wcte`, `g4ref-annie`) read the product `gdml-repaired`, which `make_store.sh`
 writes from WCSim's exports with `python -m lumen.gdml.repair` (its edits listed in the producer). The stored
@@ -25,7 +24,7 @@ writes from WCSim's exports with `python -m lumen.gdml.repair` (its edits listed
 The MC gate stores nothing: `python -m lumen.compare gate --package lumen_wc` runs lumen's latest release tag (or
 `--base REF`) and the working tree on the same GPU, photons and seeds and compares their records bit for bit (lumen's
 `lumen.compare.mc`); each `mc` entry names its detector and the parameter keys it differentiates, and its photons are
-written from the gradients entry of the same name. `mc-gate-wc-3b241f1` is an earlier stored record, read by no check.
+written from the gradients entry of the same name.
 
 Fixed inputs, kept as stored (no producer in any repository): `g4ref-events-wc-933e631d` (two Geant4 events of Super-K,
 a muon and an electron of 600 MeV, the notebooks' examples).

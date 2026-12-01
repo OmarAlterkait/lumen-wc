@@ -153,7 +153,7 @@ def test_every_detector_s_mc_gate_entry_names_its_keys_and_sources():
     assert set(mc) == set(DETECTORS) - {"hk"}
     for name, e in mc.items():
         assert set(e) == {"name", "detector", "keys"} and e["keys"] and name in grads, e
-    assert not any(p.startswith("mc-gate-") and not p.endswith("3b241f1") for p in m["products"])
+    assert not any(p.startswith("mc-gate-") for p in m["products"])  # nothing stored
 
 
 HK_REFERENCE = {"hk": "wcsim-hk-e2dc7a48", "hk_id": "wcsim-hk-id-e2dc7a48", "hk_od": "wcsim-hk-od-e2dc7a48",
