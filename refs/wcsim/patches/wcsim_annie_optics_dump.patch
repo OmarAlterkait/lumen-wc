@@ -1,0 +1,138 @@
+diff --git a/WCSim.cc b/WCSim.cc
+index 12a5164..8d9b03a 100644
+--- a/WCSim.cc
++++ b/WCSim.cc
+@@ -2,6 +2,8 @@
+ #include "G4RunManager.hh"
+ #include "G4UImanager.hh"
+ #include "G4GDMLParser.hh"   // lumen refs: /persistency/gdml/write (the geometry with its optics)
++#include <cstdlib>
++#include "lumen_optics_dump.hh"   // lumen refs annie_v2: the optics 10.1.3 GDML loses
+ #include "G4UIterminal.hh"
+ #include "G4UItcsh.hh"
+ #include "WCSimDetectorConstruction.hh"
+@@ -105,6 +107,7 @@ int main(int argc,char** argv)
+   G4cout<<"Initialising G4 kernel"<<G4endl;
+   // Initialize G4 kernel
+   runManager->Initialize();
++  if (const char* lumen_out = std::getenv("LUMEN_OPTICS_OUT")) lumen_dump::dump(lumen_out);
+ 
+   // lumen refs: its messenger provides /persistency/gdml/* -- made after the construction, whose own GDML reader
+   // (PHASE2_INNER_STRUCTURE.gdml), once deleted, removes the /persistency/gdml/ directory with every command in it
+diff --git a/include/lumen_optics_dump.hh b/include/lumen_optics_dump.hh
+new file mode 100644
+index 0000000..8e44e0e
+--- /dev/null
++++ b/include/lumen_optics_dump.hh
+@@ -0,0 +1,111 @@
++// lumen refs (annie_v2): every optical property ANNIE's WCSim holds after its construction, in full precision, under
++// the object names Geant4 10.1.3's G4GDMLWrite gives them (name + pointer, spaces removed), so annie_v2_merge.py can
++// complete the GDML that same process writes. Needed because 10.1.3's GDML writer
++//   * cuts every attribute value at 99 characters (G4GDMLWrite::NewAttribute: XMLString::transcode(value, tempStr, 99)),
++//     so every <matrix values> longer than that is truncated (all 18 in annie.gdml);
++//   * writes no optical-surface properties and no constant properties (no G4GDMLWriteSolids::PropertyWrite,
++//     no G4GDMLWriteMaterials::PropertyConstWrite in 10.1);
++//   * writes at most one border surface per physical volume (G4GDMLWriteStructure::GetBorderSurface stops at the first
++//     whose Volume1 is the volume): of WCBarrel's, only WaterBSBarrelCellSurface survives; the liner, inner-structure
++//     and holder surfaces are lost.
++// Called from WCSim.cc after runManager->Initialize() when LUMEN_OPTICS_OUT is set. Read only: nothing is changed.
++// Format (tab separated, one record per line; values as %.17g, Geant4 internal units: MeV, mm):
++//   M  gdmlname  name                                         a material, then its V / C lines
++//   S  gdmlname  name  type  model  finish  polish  sigma_alpha  an optical surface, then its V / C lines
++//   V  key  matrixname  n  "E0 v0 E1 v1 ..."                    a property vector
++//   C  key  value                                               a constant property
++//   B  gdmlname  name  pv1  pv2  surface                         a G4LogicalBorderSurface
++//   K  gdmlname  name  lv  surface                               a G4LogicalSkinSurface
++//   X  gdmlname  name  class                                     a surface property that is not a G4OpticalSurface
++#ifndef LUMEN_OPTICS_DUMP_HH
++#define LUMEN_OPTICS_DUMP_HH
++#include <algorithm>
++#include <fstream>
++#include <iomanip>
++#include <set>
++#include <sstream>
++#include <string>
++#include "G4Material.hh"
++#include "G4MaterialPropertiesTable.hh"
++#include "G4LogicalBorderSurface.hh"
++#include "G4LogicalSkinSurface.hh"
++#include "G4OpticalSurface.hh"
++#include "G4SurfaceProperty.hh"
++#include "G4VPhysicalVolume.hh"
++#include "G4LogicalVolume.hh"
++#include "G4ios.hh"
++
++namespace lumen_dump {
++
++inline std::string gname(const std::string& n, const void* p) {   // G4GDMLWrite::GenerateName
++  std::stringstream s; s << n << p;
++  std::string o = s.str();
++  o.erase(std::remove(o.begin(), o.end(), ' '), o.end());
++  return o;
++}
++
++inline void mpt(std::ostream& o, const G4MaterialPropertiesTable* t) {
++  if (!t) return;
++  const std::map<G4String, G4MaterialPropertyVector*, std::less<G4String> >* vm = t->GetPropertiesMap();
++  for (std::map<G4String, G4MaterialPropertyVector*, std::less<G4String> >::const_iterator it = vm->begin();
++       it != vm->end(); ++it) {
++    const G4MaterialPropertyVector* v = it->second;
++    if (!v) continue;
++    o << "V\t" << it->first << "\t" << gname(it->first, v) << "\t" << v->GetVectorLength() << "\t";
++    for (size_t i = 0; i < v->GetVectorLength(); ++i)
++      o << (i ? " " : "") << v->Energy(i) << " " << (*v)[i];
++    o << "\n";
++  }
++  const std::map<G4String, G4double, std::less<G4String> >* cm = t->GetPropertiesCMap();
++  for (std::map<G4String, G4double, std::less<G4String> >::const_iterator it = cm->begin(); it != cm->end(); ++it)
++    o << "C\t" << it->first << "\t" << it->second << "\n";
++}
++
++inline std::string surface(std::ostream& o, const G4SurfaceProperty* sp, std::set<const void*>& seen) {
++  if (!sp) return "-";
++  const std::string n = gname(sp->GetName(), sp);
++  if (seen.count(sp)) return n;
++  seen.insert(sp);
++  const G4OpticalSurface* s = dynamic_cast<const G4OpticalSurface*>(sp);
++  if (!s) { o << "X\t" << n << "\t" << sp->GetName() << "\t" << sp->GetType() << "\n"; return n; }
++  o << "S\t" << n << "\t" << s->GetName() << "\t" << int(s->GetType()) << "\t" << int(s->GetModel()) << "\t"
++    << int(s->GetFinish()) << "\t" << s->GetPolish() << "\t" << s->GetSigmaAlpha() << "\n";
++  mpt(o, s->GetMaterialPropertiesTable());
++  return n;
++}
++
++inline void dump(const char* path) {
++  std::ofstream o(path);
++  o << std::setprecision(17);
++  const G4MaterialTable* mt = G4Material::GetMaterialTable();
++  for (size_t i = 0; i < mt->size(); ++i) {
++    const G4Material* m = (*mt)[i];
++    o << "M\t" << gname(m->GetName(), m) << "\t" << m->GetName() << "\n";
++    mpt(o, m->GetMaterialPropertiesTable());
++  }
++  std::set<const void*> seen;
++  std::stringstream links; links << std::setprecision(17);
++  const G4LogicalBorderSurfaceTable* bt = G4LogicalBorderSurface::GetSurfaceTable();
++  for (size_t i = 0; bt && i < bt->size(); ++i) {
++    const G4LogicalBorderSurface* b = (*bt)[i];
++    const std::string sn = surface(o, b->GetSurfaceProperty(), seen);
++    const G4VPhysicalVolume* p1 = b->GetVolume1();
++    const G4VPhysicalVolume* p2 = b->GetVolume2();
++    links << "B\t" << gname(b->GetName(), b) << "\t" << b->GetName() << "\t"
++          << (p1 ? gname(p1->GetName(), p1) : "-") << "\t" << (p2 ? gname(p2->GetName(), p2) : "-") << "\t" << sn << "\n";
++  }
++  const G4LogicalSkinSurfaceTable* kt = G4LogicalSkinSurface::GetSurfaceTable();
++  for (size_t i = 0; kt && i < kt->size(); ++i) {
++    const G4LogicalSkinSurface* k = (*kt)[i];
++    const std::string sn = surface(o, k->GetSurfaceProperty(), seen);
++    const G4LogicalVolume* lv = k->GetLogicalVolume();
++    links << "K\t" << gname(k->GetName(), k) << "\t" << k->GetName() << "\t"
++          << (lv ? gname(lv->GetName(), lv) : "-") << "\t" << sn << "\n";
++  }
++  o << links.str();
++  G4cout << "lumen_dump: " << mt->size() << " materials, " << (bt ? bt->size() : 0) << " border and "
++         << (kt ? kt->size() : 0) << " skin surfaces -> " << path << G4endl;
++}
++
++}  // namespace lumen_dump
++#endif

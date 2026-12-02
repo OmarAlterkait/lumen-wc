@@ -1,47 +1,105 @@
-# How each reference product was made
+# How lumen-wc's references are made
 
-The products of `src/lumen_wc/references.json`, each published as a release asset (`<id>.tar.gz`) and fetched on
-first use. Each product's `producer` entry in the manifest records the tool, its commit, image and settings.
+lumen-wc's Geant4 and WCSim references are built by whoever runs the checks, from the recipes in
+`src/lumen_wc/references.json`, in the lumen-sim image (lumen's `docs/howto/references.md`, `docs/howto/images.md`):
 
-| Product | Producer |
-|---|---|
-| `wcsim-sk-e2dc7a48`, `wcsim-wcte-e2dc7a48`, `wcsim-annie-e88314b`, `wcsim-hk-e2dc7a48`, `wcsim-hk-id-e2dc7a48`, `wcsim-hk-od-e2dc7a48`, `wcsim-iwcd-e2dc7a48` | WCSim runs: `wcsim/build.sh`, `wcsim/run.sh` (hits), the sources in `wcsim/cfg`, reduced by `make_store.sh` |
-| `gdml-repaired` | `make_store.sh`: `python -m lumen.gdml.repair` on the SK, WCTE and ANNIE GDMLs of the WCSim products |
-| `sk-g4ref-original`, `hk-g4ref-original`, `wcte-g4ref-original`, `annie-g4ref-original` | g4ref on the original GDMLs: their producers' `run` blocks with lumen's `tools/g4ref` (`references.sh --runs`, `make_store.sh --runs`) |
-| `sk-g4ref-export`, `hk-g4ref-export`, `wcte-g4ref-export`, `annie-g4ref-export` | g4ref on the overlap-free exports (`python -m lumen.compare.ownership`), the same way |
-| `mc-gate-wc-3b241f1` | lumen's `tools/g4ref/mc_store.sh STORE ID lumen_wc ...`: the MC gate's records at lumen 3b241f1 (`python -m lumen.compare gate --package lumen_wc`, each record's environment inside it and in the producer) and the same photon files; the mc checks gate on it |
-| `mc-gate-wc-de9e145` | lumen's `tools/g4ref/mc_store.sh STORE ID lumen_wc ...`: the MC gate's records (`python -m lumen.compare.mc gate --package lumen_wc`) and its photon files; superseded by mc-gate-wc-3b241f1 (records before lumen's deposit convention, decision 11: arrivals over A_n) |
+```bash
+python -m lumen.compare reference list --package lumen_wc
+python -m lumen.compare reference build sk-g4ref-export wcsim-sk --package lumen_wc --jobs 32
+```
 
-The g4ref runs on the original GDMLs (`g4ref-sk`, `g4ref-wcte`, `g4ref-annie`) read the product `gdml-repaired`, which `make_store.sh`
-writes from WCSim's exports with `python -m lumen.gdml.repair` (its edits listed in the producer). The stored
-`wcte-g4ref-original` and `annie-g4ref-original` carry the same files under earlier names (`wcte_probe.gdml`,
-`annie_v2_g4clean.gdml`), byte for byte (sha256 3fb95657... and 4aba633f...).
+| Recipes | Tool | Geometry | Sources |
+|---|---|---|---|
+| `sk-`, `wcte-`, `hk-`, `iwcd-g4ref-export` | g4ref (lumen's `src/lumen/compare/g4ref.cc`, Geant4 10.7.4), `--wcsim-hits`, sensors `^InteriorWCPMT` | the detector's overlap-free export (`python -m lumen.compare export`); written as it is, so no run on the original | `src/lumen_wc/sources/<det>.cfg` |
+| `annie-`, `hk-id-`, `hk-od-g4ref-export` and their `-original` | the same (`hk-od`: `--wls-profile exponential`, WCSim's G4OpWLS profile) | the export, which cut overlaps; and the original GDML the detector is converted from, its run reported beside the export's (the same seed: paired photon for photon) | the same |
+| `wcsim-sk`, `wcsim-wcte`, `wcsim-hk`, `wcsim-iwcd`, `wcsim-hk-id`, `wcsim-hk-od` | WCSim e2dc7a48 in lumen-sim (Geant4 10.7.4; `lumen_wc.wcsim_tool`): `src/lumen_wc/wcsim_run/macros/<macro>.mac`, no QE, no collection efficiency, no dark noise, true hits of trigger 0 read by `wcsim_run/dump_hits.C` | WCSim's own | the same |
 
-Fixed inputs, kept as stored (no producer in any repository): the MC gate's photon files (fixed emission rows sampled
-once), and `g4ref-events-wc-933e631d` (two Geant4 events of Super-K, a muon and an electron of 600 MeV, the notebooks'
-examples).
+Fixed inputs, not rebuilt (each file's sha256 in the manifest):
+
+- `wcsim-annie-e88314b`: ANNIEsoft's WCSim e88314b (with `wcsim/patches/wcsim_annie_gdml.patch`) on Geant4 10.1.3,
+  in the public image `docker.io/anniesoft/wcsim` (its digest in the manifest's producer), which lumen-sim does not
+  hold; run by this repository's `refs/wcsim/run.sh` and `macros/annie.mac` as of lumen-wc 0.2.0 (the macro is now
+  `src/lumen_wc/wcsim_run/macros/annie.mac`). A reported cross-check (`annie_g4` gates). To regenerate: below.
+- `gdml-repaired`: ANNIE's GDML as ANNIEsoft's WCSim exports it, repaired by `python -m lumen.gdml.repair` (its
+  edits in the producer). ANNIEsoft's WCSim states no licence, so the file is not shipped here; it is fetched with this
+  product. (It also holds the SK and WCTE files, which now ship in `src/lumen_wc/gdml/`.) ANNIE's file: below.
+- `g4ref-events-wc-933e631d` (two Geant4 events of Super-K, a muon and an electron of 600 MeV, the notebooks'
+  examples).
+- The MC gate stores nothing: `python -m lumen.compare gate --package lumen_wc` runs lumen's latest release tag (or `--base REF`) and the working tree
+  on the same GPU, photons and seeds and compares their records bit for bit (lumen's `lumen.compare.mc`).
+
+## Regenerating ANNIE's products
+
+`wcsim-annie-e88314b` and ANNIE's file of `gdml-repaired` come from ANNIEsoft/WCSim
+e88314b31266255ed02a95ce87677f92d4c2db22 with `wcsim/patches/wcsim_annie_gdml.patch` and
+`wcsim/patches/wcsim_annie_optics_dump.patch`, built and run in ANNIE's public image, pinned by digest:
+
+```bash
+apptainer build annie.sif docker://anniesoft/wcsim@sha256:1380f3315eb981ca55d2700a783dd06bd146b88064139277b811a17bc21007ee
+git clone https://github.com/ANNIEsoft/WCSim && git -C WCSim checkout e88314b31266255ed02a95ce87677f92d4c2db22
+git -C WCSim apply $LUMEN_WC/refs/wcsim/patches/wcsim_annie_gdml.patch $LUMEN_WC/refs/wcsim/patches/wcsim_annie_optics_dump.patch
+apptainer exec annie.sif bash -c 'source /home/annie/WCSim/WCSim/sourceme; cd WCSim && make rootcint && make &&
+  mkdir ../build && cd ../build && cmake ../WCSim && make -j8'   # ANNIE's own steps (its Dockerfile)
+{ cat $LUMEN_WC/src/lumen_wc/wcsim_run/macros/annie.mac; echo "/persistency/gdml/write $PWD/annie_v2_raw.gdml"; } > g.mac
+apptainer exec annie.sif bash -c "source /home/annie/WCSim/WCSim/sourceme; cd build; export WCSIM_BUILD_DIR=$PWD/build;
+  LUMEN_OPTICS_OUT=$PWD/annie_v2_optics.tsv ./WCSim $PWD/g.mac"   # exits 139 in Geant4 10.1.3's teardown, after writing
+python $LUMEN_WC/refs/wcsim/annie_v2_merge.py annie_v2_raw.gdml annie_v2_optics.tsv annie_v2.gdml
+python -m lumen.gdml.repair annie_v2.gdml annie_v2_repaired.gdml   # gdml-repaired's annie_v2.gdml
+```
+
+The hits are WCSim runs of the same build of e88314b with the GDML patch only, by lumen-wc 0.2.0's
+`refs/wcsim/run.sh annie hits src/lumen_wc/sources/annie.cfg OUT 8` (one array task per chunk), reduced by lumen
+0.2.0's `tools/g4ref/reduce.py hits OUT STORE wcsim-annie-e88314b --config annie.cfg`, with `--input`
+`annie_v2.gdml` and the build's `macros/tuning_parameters.mac`.
+
+The GDML is regenerable up to two things that change with every process, so a new file is never the same bytes:
+the object names' pointer addresses, and the RINDEX values of `WaterBSCellSurface`, which ANNIE's WCSim leaves
+uninitialised (denormals, which the repair writes 0). To compare a new file with the shipped one, mask the
+addresses (`sed -E 's/0x[0-9a-f]+/0x/g'`) and diff: only that matrix's line differs. After `python -m
+lumen.gdml.repair` on both, lumen's parse (`lumen.gdml.reader.read`, names stripped of their addresses) agrees on
+every material, optical property, surface, border surface, volume and solid, up to a `-0` against `0`. Measured for
+0.2.2: `annie_v2_merge.py` on the stored export and dump writes the shipped file byte for byte.
+
+## The shipped GDMLs
+
+`src/lumen_wc/gdml/*.gdml.xz`: Super-K's, WCTE's, Hyper-K's (`hk`, `hk_id`, `hk_od`) and IWCD's geometry as WCSim
+e2dc7a48 builds it (MIT-licensed), exported by WCSim's `/persistency/gdml/write` (WCSim built with
+`wcsim/patches/wcsim_main_gdml.patch`, and for Hyper-K and IWCD `wcsim_hk_export.patch`, against Geant4 10.7.4), each
+repaired by `python -m lumen.gdml.repair` (three non-finite GROUPVEL values written +-1e30); `gdml/SOURCES.json`
+records each export's and each shipped file's sha256. The export names carry pointer addresses, so a new export is
+never the same bytes: the files ship, they are not rebuilt.
 
 ## What g4ref changes in Geant4
 
-g4ref (lumen's `tools/g4ref/g4ref.cc`) links Geant4 10.7.4 unmodified (`G4OpticalPhysics`, photons as primaries). Its
-stepping action changes two Geant4 10.7 behaviours, both on by default and used by every g4ref product here:
+g4ref links Geant4 10.7.4 unmodified (`G4OpticalPhysics`, photons as primaries). Its stepping action changes two
+Geant4 10.7 behaviours, both on by default:
 
 - the photon's speed after a boundary step (`--no-fix-velocity` turns it off): Geant4 10.7 keeps the speed c a photon
   takes on a zero-length step into a volume without RINDEX (and the old medium's speed after a reflection); g4ref sets
-  the GROUPVEL of the medium the photon continues in. `tools/g4ref/velocity_after_relocation.patch` (already in
-  `g4ref.cc`) extends it to a reflection after which Geant4 relocated the photon into an overlapping sibling that
-  contains the point: the photon continues in that sibling's medium. It moves arrival times, not counts;
+  the GROUPVEL of the medium the photon continues in, also after a reflection at which Geant4 relocated the photon
+  into an overlapping sibling that contains the point. It moves arrival times, not counts;
 - a NoRINDEX kill on a step shorter than 1 um out of a volume without RINDEX into one with RINDEX (`--no-revive`):
   g4ref keeps the photon alive in the medium it re-enters. Geant4 10.7 leaves a photon reflected off a
   dielectric_metal surface inside the volume behind it, and its step back is StepTooSmall only within 1e-9 mm (1.4 %
   of WCTE's photons were killed 1e-7 - 2e-4 mm inside a cathode). It moves counts.
 
-## WCSim's tuning file
+## WCSim's build and tuning file
 
-Each macro names its tuning file (`# tuning:`, read by `wcsim/run.sh`): IWCD its own
-(`tuning_parameters_iwcd.mac`), the rest Hyper-K FD's (`tuning_parameters_hkfd.mac`, whose values are
-WCSimTuningParameters' defaults); ANNIE's WCSim reads its own. The two files differ only in the three OD
-reflectivities, which only a geometry with an OD reads (WCSim e2dc7a48 builds one only in its *WithOD* geometries).
-The stored SK, WCTE, Hyper-K (`hk`, `hk_id`) and IWCD products and exports ran with `tuning_parameters_iwcd.mac`
-(run.sh's earlier default): none of those geometries has an OD and their exports carry no OD surface, so their
-optics are the same under either file. `hk_od` ran with `tuning_parameters_hkfd.mac`.
+lumen-sim builds WCSim e2dc7a48 with lumen's `tools/images/wcsim/` patches: a GDML writer, the stepping action's
+boundary cast (a C cast that crashes on Geant4 10.7), Hyper-K's obsolete-geometry exit removed, and the C++ standard
+ROOT 6.26 needs, and g4ref's correction of Geant4 10.7's photon speed after a boundary step (above), ported unchanged
+(`wcsim_photon_velocity.patch`: without it WCSim on 10.7.4 kept the speed c after a zero-length step into a volume
+without RINDEX, and its hit times on Hyper-K's OD sources were 22 % short of g4ref's). Before 0.2.2 the WCSim references
+ran WCSim on Geant4 10.3.3 (the collaboration's image).
+
+WCSim and g4ref time a hit at different points: WCSim's `WCSimWCSD::ProcessHits` takes the pre-step time of the photon's
+last step in the PMT glass (where it entered the glass), g4ref (`--wcsim-hits`) and lumen the time it reaches the
+photocathode surface (the glass to InteriorWCPMT boundary). The difference is the photon's flight through the glass:
+on WCTE's 2 mm glass (group index 1.58 at 400 nm) 10 to 24 ps per hit (5-95 %; mean 14 ps, from g4ref stamping both
+points on the same photons), which is why WCSim's median times are 0.2 % short of g4ref's on WCTE (median ratio 0.9977
+to 0.9984; 0.9994 to 1.0002 with WCSim's stamp). It is a definition, not an error of either program, and it is below
+every timing check's resolution. Each macro names its tuning
+file (`# tuning:`); `tuning_parameters_iwcd.mac` and `tuning_parameters_hkfd.mac` differ only in the three OD
+reflectivities, which only a geometry with an OD reads.
+
+`wcsim/patches/` keeps the patches the shipped GDMLs were exported with (`wcsim_annie_gdml.patch`: ANNIE's export).

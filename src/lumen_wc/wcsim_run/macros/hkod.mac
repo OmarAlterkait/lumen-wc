@@ -8,3 +8,9 @@
 /WCSim/WCgeom HyperK_HybridmPMT_WithOD_Realistic
 /WCSim/Construct
 /process/optical/wls/setTimeProfile exponential
+/DarkRate/SetDetectorElement tank
+/DarkRate/SetDarkRate 0 kHz
+/DarkRate/SetDetectorElement tankPMT2
+/DarkRate/SetDarkRate 0 kHz
+/DarkRate/SetDetectorElement OD
+/DarkRate/SetDarkRate 0 kHz
