@@ -1,7 +1,7 @@
 # tuning: macros/tuning_parameters_hkfd.mac
 # Super-Kamiokande as WCSim builds it (WCSim/WCSim develop: /WCSim/WCgeom SuperK, its default PMT object), for
 # photon-transport references: no QE, no collection efficiency, no dark noise. PMTs placed individually (no replicas:
-# a GDML export of replicas is not read by lumen). Sources follow (run.sh).
+# a GDML export of replicas is not read by lumen). lumen_wc.wcsim_tool appends the sources.
 /run/verbose 0
 /tracking/verbose 0
 /hits/verbose 0

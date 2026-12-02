@@ -1,11 +1,11 @@
-// WCSim's standard ROOT output -> plain text for to_hits.py: every true photon hit (WCSimRootCherenkovHit /
+// WCSim's standard ROOT output -> plain text for lumen_wc.wcsim_tool: every true photon hit (WCSimRootCherenkovHit /
 // WCSimRootCherenkovHitTime of trigger 0, as sample-root-scripts/sample_readfile.C reads them) and the tube tables.
 // HK copy: every PMT collection the file holds, each with its own tube-id space (WCSimRootGeom):
 //   set 0  wcsimrootevent      the ID's first collection     geo->GetPMT(i)
 //   set 1  wcsimrootevent2     the hybrid's second (mPMTs)   geo->GetPMT(i, true)
 //   set 2  wcsimrootevent_OD   the OD                        geo->GetODPMT(i)
 //   root -l -b -q 'dump_hits.C("in.root", "out")'   ->  out_hits.csv (set, evt, tube, t_ns), out_tubes.csv (set, tube,
-//   x, y, z [cm], dx, dy, dz, mpmt, mpmt_pmt)        (libWCSimRoot loaded and WCSim's include/ on the include path: run.sh)
+//   x, y, z [cm], dx, dy, dz, mpmt, mpmt_pmt)        (libWCSimRoot loaded and WCSim's include/ on the include path: wcsim_tool)
 #include <fstream>
 #include "TFile.h"
 #include "TTree.h"

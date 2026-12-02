@@ -1,7 +1,7 @@
 # tuning: macros/tuning_parameters_hkfd.mac
 # WCTE as WCSim builds it (WCSim/WCSim develop macros/WCTE.mac: the nominal geometry, its PMT object and placement
 # file), for photon-transport references: no QE, no collection efficiency, no dark noise (the hit is the photon
-# absorbed at WCSim's photocathode boundary, glass -> InteriorWCPMT). Sources follow (run.sh).
+# absorbed at WCSim's photocathode boundary, glass -> InteriorWCPMT). lumen_wc.wcsim_tool appends the sources.
 /run/verbose 0
 /tracking/verbose 0
 /hits/verbose 0
