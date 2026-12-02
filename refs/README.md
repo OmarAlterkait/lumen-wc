@@ -45,7 +45,8 @@ python -m lumen.gdml.repair annie_v2.gdml annie_v2_repaired.gdml   # the shipped
 ```
 
 The hits are WCSim runs of the same build of e88314b with the GDML patch only, by lumen-wc 0.2.0's
-`refs/wcsim/run.sh annie hits src/lumen_wc/sources/annie.cfg OUT 8` (one array task per chunk), reduced by lumen
+`refs/wcsim/run.sh annie hits src/lumen_wc/sources/annie.cfg OUT 8` (one array task per chunk; the script is at tag
+`v0.2.0`, replaced since by `lumen_wc.wcsim_tool`), reduced by lumen
 0.2.0's `tools/g4ref/reduce.py hits OUT STORE wcsim-annie-e88314b --config annie.cfg`, with `--input`
 `annie_v2.gdml` and the build's `macros/tuning_parameters.mac`.
 
@@ -88,11 +89,16 @@ Geant4 10.7 behaviours, both on by default:
 - the photon's speed after a boundary step (`--no-fix-velocity` turns it off): Geant4 10.7 keeps the speed c a photon
   takes on a zero-length step into a volume without RINDEX (and the old medium's speed after a reflection); g4ref sets
   the GROUPVEL of the medium the photon continues in, also after a reflection at which Geant4 relocated the photon
-  into an overlapping sibling that contains the point. It moves arrival times, not counts;
+  into an overlapping sibling that contains the point, or when a ground (glisur) dielectric_dielectric facet loop
+  that refracted, swapped the media and then reflected left it beyond the surface (from 0.2.3). It moves arrival
+  times, not counts;
 - a NoRINDEX kill on a step shorter than 1 um out of a volume without RINDEX into one with RINDEX (`--no-revive`):
   g4ref keeps the photon alive in the medium it re-enters. Geant4 10.7 leaves a photon reflected off a
   dielectric_metal surface inside the volume behind it, and its step back is StepTooSmall only within 1e-9 mm (1.4 %
   of WCTE's photons were killed 1e-7 - 2e-4 mm inside a cathode). It moves counts.
+
+Its other defaults (the Cherenkov photon count, the scintillation split, a hit's reflection count) and the flags that
+restore Geant4's own are listed in lumen's docs/howto/references.md.
 
 ## WCSim's build and tuning file
 
@@ -100,7 +106,8 @@ lumen-sim builds WCSim e2dc7a48 with lumen's `tools/images/wcsim/` patches: a GD
 boundary cast (a C cast that crashes on Geant4 10.7), Hyper-K's obsolete-geometry exit removed, and the C++ standard
 ROOT 6.26 needs, and g4ref's correction of Geant4 10.7's photon speed after a boundary step (above), ported unchanged
 (`wcsim_photon_velocity.patch`: without it WCSim on 10.7.4 kept the speed c after a zero-length step into a volume
-without RINDEX, and its hit times on Hyper-K's OD sources were 22 % short of g4ref's). Before 0.2.2 the WCSim references
+without RINDEX, and its hit times on Hyper-K's OD sources were 22 % short of g4ref's). Since lumen 0.2.3 it carries
+g4ref's rule after a glisur reflection that ends beyond the surface; the six WCSim references' hits did not change. Before 0.2.2 the WCSim references
 ran WCSim on Geant4 10.3.3 (the collaboration's image).
 
 WCSim and g4ref time a hit at different points: WCSim's `WCSimWCSD::ProcessHits` takes the pre-step time of the photon's
@@ -111,7 +118,9 @@ points on the same photons), which is why WCSim's median times are 0.2 % short o
 to 0.9984; 0.9994 to 1.0002 with WCSim's stamp). It is a definition, not an error of either program, and it is below
 every timing check's resolution. Each macro names its tuning
 file (`# tuning:`); `tuning_parameters_iwcd.mac` and `tuning_parameters_hkfd.mac` differ only in the three OD
-reflectivities. A geometry without OD Tyvek (SK, WCTE, `hk`) is the same with either; `hk_id`'s holds the OD Tyvek
-tables although it simulates no OD, and its shipped export has IWCD's values (`gdml/SOURCES.json`).
+reflectivities, which only a geometry with an OD reads (SK, WCTE and `hk` are the same with either): Hyper-K's ID
+(`hk_id`, its OD Tyvek at 0.90, exported with the IWCD tuning: `gdml/SOURCES.json`) and OD (`hk_od`, 0.95 and 0.87,
+the Hyper-K FD tuning). `hkid.mac` named the FD tuning before 0.2.3, so WCSim's `wcsim-hk-id` ran other OD
+reflectivities than the GDML; `tests/test_wcsim.py` checks each macro against its GDML.
 
 `wcsim/patches/` keeps the patches the shipped GDMLs were exported with (`wcsim_annie_gdml.patch`: ANNIE's export).
