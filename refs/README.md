@@ -48,7 +48,8 @@ python -m lumen.gdml.repair annie_v2.gdml annie_v2_repaired.gdml   # gdml-repair
 ```
 
 The hits are WCSim runs of the same build of e88314b with the GDML patch only, by lumen-wc 0.2.0's
-`refs/wcsim/run.sh annie hits src/lumen_wc/sources/annie.cfg OUT 8` (one array task per chunk), reduced by lumen
+`refs/wcsim/run.sh annie hits src/lumen_wc/sources/annie.cfg OUT 8` (one array task per chunk; the script is at tag
+`v0.2.0`, replaced since by `lumen_wc.wcsim_tool`), reduced by lumen
 0.2.0's `tools/g4ref/reduce.py hits OUT STORE wcsim-annie-e88314b --config annie.cfg`, with `--input`
 `annie_v2.gdml` and the build's `macros/tuning_parameters.mac`.
 
