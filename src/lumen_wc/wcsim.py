@@ -34,7 +34,7 @@ WCSim semantics these recipes follow (WCSim e2dc7a48 source):
 The GDML exports have defects Geant4 refuses: SK, WCTE, Hyper-K and IWCD write inf in one GROUPVEL table (3 values, on
 surfaces, which no Geant4 process reads), ANNIE 40 denormal RINDEX values (in one table). Their sources (``DETECTORS``)
 are the copies ``python -m lumen.gdml.repair`` writes (inf -> 1e30, denormal -> 0, nothing else changed), the ones their
-g4ref references loaded too; Hyper-K's and IWCD's ship in this package (``gdml/``, xz, with ``gdml/SOURCES.json``).
+g4ref references loaded too; all of them ship in this package (``gdml/``, xz, with ``gdml/SOURCES.json``).
 """
 
 from __future__ import annotations

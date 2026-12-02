@@ -8,11 +8,9 @@ import os
 from pathlib import Path
 
 import lumen
-from lumen.compare import references
 
-data = references.store()             # the reference data directory: LUMEN_DATA, else lumen's cache (below)
 out = Path(os.environ.get("LUMEN_EXAMPLES_OUT", "lumen-examples"))
-path = lumen.convert("lumen_wc:iwcd", out=out / "iwcd.lumen", data=data, overwrite=True)   # once
+path = lumen.convert("lumen_wc:iwcd", out=out / "iwcd.lumen", overwrite=True)   # once
 det = lumen.load(path)
 print(len(det.params()), "parameters;", len(det.sensor_table().name), "sensors")
 ```
@@ -41,13 +39,11 @@ it. The gradient check reports this parameter as "zero"; this is correct for thi
 
 ## Where the GDML comes from
 
-SK's, WCTE's, Hyper-K's and IWCD's GDML ship in the package: the repaired copies (`python -m lumen.gdml.repair`:
-WCSim's exports write non-finite GROUPVEL values, which Geant4 refuses) of WCSim e2dc7a4's own exports (WCSim is
-MIT-licensed), xz-compressed with their provenance and sha256 (`src/lumen_wc/gdml/`): see [hyperk.md](hyperk.md).
-ANNIE's comes from ANNIE's WCSim, whose source states no licence, so it is not in the repository:
-`lumen_wc.DETECTORS` names its path in the reference data directory (`references.store()`: `LUMEN_DATA`, else `data`
-under lumen's cache root), `gdml-repaired/annie_v2.gdml`, and a conversion that finds it missing fetches the product
-`gdml-repaired` (64 MB, this repository's release asset) and checks its sha256.
+Every detector's GDML ships in the package, so a conversion reads nothing else: the repaired copies (`python -m
+lumen.gdml.repair`: WCSim's exports write non-finite GROUPVEL values, ANNIE's denormal RINDEX values, which Geant4
+refuses) of WCSim e2dc7a4's own exports (ANNIE's: ANNIE's WCSim e88314b), xz-compressed (`src/lumen_wc/gdml/`).
+`gdml/SOURCES.json` gives each file's source repository, commit and path, its sha256 (checked when it is converted) and
+how to rebuild it (`refs/README.md`, "The shipped GDMLs"); see [hyperk.md](hyperk.md).
 
 What each recipe decides, and why, is in the module docstring of `lumen_wc.wcsim`. The value sets are written by
 `tools/transcribe.py` from WCSim's sources (WCSim e2dc7a4, ANNIE's WCSim e88314b). Every number is parsed from its source and cites its file and line (`provenance.fields`); a number lumen needs that
