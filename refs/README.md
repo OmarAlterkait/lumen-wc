@@ -20,9 +20,6 @@ Fixed inputs, not rebuilt (each file's sha256 in the manifest):
   in the public image `docker.io/anniesoft/wcsim` (its digest in the manifest's producer), which lumen-sim does not
   hold; run by this repository's `refs/wcsim/run.sh` and `macros/annie.mac` as of lumen-wc 0.2.0 (the macro is now
   `src/lumen_wc/wcsim_run/macros/annie.mac`). A reported cross-check (`annie_g4` gates). To regenerate: below.
-- `gdml-repaired`: ANNIE's GDML as ANNIEsoft's WCSim exports it, repaired by `python -m lumen.gdml.repair` (its
-  edits in the producer). ANNIEsoft's WCSim states no licence, so the file is not shipped here; it is fetched with this
-  product. (It also holds the SK and WCTE files, which now ship in `src/lumen_wc/gdml/`.) ANNIE's file: below.
 - `g4ref-events-wc-933e631d` (two Geant4 events of Super-K, a muon and an electron of 600 MeV, the notebooks'
   examples).
 - The MC gate stores nothing: `python -m lumen.compare gate --package lumen_wc` runs lumen's latest release tag (or `--base REF`) and the working tree
@@ -30,7 +27,7 @@ Fixed inputs, not rebuilt (each file's sha256 in the manifest):
 
 ## Regenerating ANNIE's products
 
-`wcsim-annie-e88314b` and ANNIE's file of `gdml-repaired` come from ANNIEsoft/WCSim
+`wcsim-annie-e88314b` and ANNIE's shipped GDML (`src/lumen_wc/gdml/annie_v2.gdml.xz`) come from ANNIEsoft/WCSim
 e88314b31266255ed02a95ce87677f92d4c2db22 with `wcsim/patches/wcsim_annie_gdml.patch` and
 `wcsim/patches/wcsim_annie_optics_dump.patch`, built and run in ANNIE's public image, pinned by digest:
 
@@ -44,7 +41,7 @@ apptainer exec annie.sif bash -c 'source /home/annie/WCSim/WCSim/sourceme; cd WC
 apptainer exec annie.sif bash -c "source /home/annie/WCSim/WCSim/sourceme; cd build; export WCSIM_BUILD_DIR=$PWD/build;
   LUMEN_OPTICS_OUT=$PWD/annie_v2_optics.tsv ./WCSim $PWD/g.mac"   # exits 139 in Geant4 10.1.3's teardown, after writing
 python $LUMEN_WC/refs/wcsim/annie_v2_merge.py annie_v2_raw.gdml annie_v2_optics.tsv annie_v2.gdml
-python -m lumen.gdml.repair annie_v2.gdml annie_v2_repaired.gdml   # gdml-repaired's annie_v2.gdml
+python -m lumen.gdml.repair annie_v2.gdml annie_v2_repaired.gdml   # the shipped annie_v2.gdml, xz-compressed
 ```
 
 The hits are WCSim runs of the same build of e88314b with the GDML patch only, by lumen-wc 0.2.0's
@@ -63,11 +60,25 @@ every material, optical property, surface, border surface, volume and solid, up 
 ## The shipped GDMLs
 
 `src/lumen_wc/gdml/*.gdml.xz`: Super-K's, WCTE's, Hyper-K's (`hk`, `hk_id`, `hk_od`) and IWCD's geometry as WCSim
-e2dc7a48 builds it (MIT-licensed), exported by WCSim's `/persistency/gdml/write` (WCSim built with
-`wcsim/patches/wcsim_main_gdml.patch`, and for Hyper-K and IWCD `wcsim_hk_export.patch`, against Geant4 10.7.4), each
-repaired by `python -m lumen.gdml.repair` (three non-finite GROUPVEL values written +-1e30); `gdml/SOURCES.json`
-records each export's and each shipped file's sha256. The export names carry pointer addresses, so a new export is
-never the same bytes: the files ship, they are not rebuilt.
+e2dc7a48 builds it, exported by WCSim's `/persistency/gdml/write` and repaired by `python -m lumen.gdml.repair` (three
+non-finite GROUPVEL values written +-1e30); ANNIE's: above. `gdml/SOURCES.json` records each file's source, export,
+export sha256 and shipped sha256. To rebuild one (`DET` = `sk`, `wcte`, `hk`, `hkid`, `hkod` or `iwcd`):
+
+```bash
+git clone https://github.com/WCSim/WCSim && git -C WCSim checkout e2dc7a48b1f83c74a541123542606a90d7b67a6f
+git -C WCSim apply $LUMEN_WC/refs/wcsim/patches/wcsim_main_gdml.patch   # sk, wcte
+git -C WCSim apply $LUMEN_WC/refs/wcsim/patches/wcsim_hk_export.patch   # hk, hkid, hkod, iwcd: this one alone
+# build WCSim against Geant4 10.7.4 (lumen-sim's /opt/geant4); in a directory holding WCSim's macros/ and data/:
+{ cat $LUMEN_WC/src/lumen_wc/wcsim_run/macros/DET.mac; echo "/persistency/gdml/write $PWD/DET_raw.gdml"; } > g.mac
+WCSim g.mac macros/tuning_parameters_TUNE.mac   # TUNE: the one SOURCES.json names for DET (iwcd for hkid)
+python -m lumen.gdml.repair DET_raw.gdml DET.gdml && xz -k DET.gdml
+```
+
+`wcsim_hk_export.patch` holds `wcsim_main_gdml.patch`'s GDML writer and adds the three export-time changes (the mPMTs'
+parameterised tubes and the realistic placement's assemblies written as placements, `HyperK`'s obsolete-geometry exit
+commented out); the two do not apply together, in either order. The export names carry pointer addresses, so a new
+export differs from the shipped one in those names only: compare them with the addresses masked (`sed -E
+'s/0x[0-9a-f]+/0x/g'`).
 
 ## What g4ref changes in Geant4
 
@@ -100,6 +111,7 @@ points on the same photons), which is why WCSim's median times are 0.2 % short o
 to 0.9984; 0.9994 to 1.0002 with WCSim's stamp). It is a definition, not an error of either program, and it is below
 every timing check's resolution. Each macro names its tuning
 file (`# tuning:`); `tuning_parameters_iwcd.mac` and `tuning_parameters_hkfd.mac` differ only in the three OD
-reflectivities, which only a geometry with an OD reads.
+reflectivities. A geometry without OD Tyvek (SK, WCTE, `hk`) is the same with either; `hk_id`'s holds the OD Tyvek
+tables although it simulates no OD, and its shipped export has IWCD's values (`gdml/SOURCES.json`).
 
 `wcsim/patches/` keeps the patches the shipped GDMLs were exported with (`wcsim_annie_gdml.patch`: ANNIE's export).

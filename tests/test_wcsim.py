@@ -115,12 +115,11 @@ def test_every_input_is_checked_by_one_rule(tmp_path):
     import lumen_wc
     from lumen_wc import inputs
 
-    d = tmp_path / "gdml-repaired"
-    d.mkdir()
-    (d / "annie_v2.gdml").write_text("<gdml/>")
-    with pytest.raises(inputs.InputError, match="not the expected"), lumen_wc.prepare(wcsim.ANNIE, d / "annie_v2.gdml",
-                                                                                     {}):  # fmt: skip
+    stray = tmp_path / "annie_v2.gdml"  # a shipped file's name, not where it ships
+    stray.write_text("<gdml/>")
+    with pytest.raises(inputs.InputError, match="records no sha256"), lumen_wc.prepare(wcsim.ANNIE, stray, {}):
         pass
+    assert lumen_wc.DETECTORS["annie"].gdml == inputs.GDML_DIR / "annie_v2.gdml.xz"  # every GDML ships (SOURCES.json)
     with pytest.raises(inputs.InputError, match="records no sha256"):
         lumen_wc.expected(tmp_path / "other.gdml")
 
