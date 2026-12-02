@@ -77,11 +77,16 @@ Geant4 10.7 behaviours, both on by default:
 - the photon's speed after a boundary step (`--no-fix-velocity` turns it off): Geant4 10.7 keeps the speed c a photon
   takes on a zero-length step into a volume without RINDEX (and the old medium's speed after a reflection); g4ref sets
   the GROUPVEL of the medium the photon continues in, also after a reflection at which Geant4 relocated the photon
-  into an overlapping sibling that contains the point. It moves arrival times, not counts;
+  into an overlapping sibling that contains the point, or when a ground (glisur) dielectric_dielectric facet loop
+  that refracted, swapped the media and then reflected left it beyond the surface (from 0.2.3). It moves arrival
+  times, not counts;
 - a NoRINDEX kill on a step shorter than 1 um out of a volume without RINDEX into one with RINDEX (`--no-revive`):
   g4ref keeps the photon alive in the medium it re-enters. Geant4 10.7 leaves a photon reflected off a
   dielectric_metal surface inside the volume behind it, and its step back is StepTooSmall only within 1e-9 mm (1.4 %
   of WCTE's photons were killed 1e-7 - 2e-4 mm inside a cathode). It moves counts.
+
+Its other defaults (the Cherenkov photon count, the scintillation split, a hit's reflection count) and the flags that
+restore Geant4's own are listed in lumen's docs/howto/references.md.
 
 ## WCSim's build and tuning file
 
