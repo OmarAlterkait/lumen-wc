@@ -95,7 +95,8 @@ lumen-sim builds WCSim e2dc7a48 with lumen's `tools/images/wcsim/` patches: a GD
 boundary cast (a C cast that crashes on Geant4 10.7), Hyper-K's obsolete-geometry exit removed, and the C++ standard
 ROOT 6.26 needs, and g4ref's correction of Geant4 10.7's photon speed after a boundary step (above), ported unchanged
 (`wcsim_photon_velocity.patch`: without it WCSim on 10.7.4 kept the speed c after a zero-length step into a volume
-without RINDEX, and its hit times on Hyper-K's OD sources were 22 % short of g4ref's). Before 0.2.2 the WCSim references
+without RINDEX, and its hit times on Hyper-K's OD sources were 22 % short of g4ref's). Since lumen 0.2.3 it carries
+g4ref's rule after a glisur reflection that ends beyond the surface; the six WCSim references' hits did not change. Before 0.2.2 the WCSim references
 ran WCSim on Geant4 10.3.3 (the collaboration's image).
 
 WCSim and g4ref time a hit at different points: WCSim's `WCSimWCSD::ProcessHits` takes the pre-step time of the photon's
