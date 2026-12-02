@@ -100,6 +100,9 @@ points on the same photons), which is why WCSim's median times are 0.2 % short o
 to 0.9984; 0.9994 to 1.0002 with WCSim's stamp). It is a definition, not an error of either program, and it is below
 every timing check's resolution. Each macro names its tuning
 file (`# tuning:`); `tuning_parameters_iwcd.mac` and `tuning_parameters_hkfd.mac` differ only in the three OD
-reflectivities, which only a geometry with an OD reads.
+reflectivities, which only a geometry with an OD reads: Hyper-K's ID (`hk_id`, its OD Tyvek at 0.90, exported with
+the IWCD tuning) and OD (`hk_od`, 0.95 and 0.87, the Hyper-K FD tuning). `hkid.mac` named the FD tuning before 0.2.3,
+so WCSim's `wcsim-hk-id` ran other OD reflectivities than the GDML; `tests/test_wcsim.py` checks each macro against
+its GDML.
 
 `wcsim/patches/` keeps the patches the shipped GDMLs were exported with (`wcsim_annie_gdml.patch`: ANNIE's export).
