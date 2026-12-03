@@ -126,9 +126,7 @@
    },
    {
     "detector": "annie",
-    "gdml": "annie_v2.gdml",
-    "name": "annie",
-    "reference": "gdml-repaired"
+    "name": "annie"
    },
    {
     "detector": "iwcd",
@@ -356,42 +354,6 @@
    "reduced": "2026-11-19",
    "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/g4ref-events-wc-933e631d.tar.gz",
    "sha256": "sha256:a7c91eab6ac7ec1c24518cfed33cbedea9d714742d94e8db574e36e4ef0eeb08"
-  },
-  "gdml-repaired": {
-   "files": {
-    "annie_v2.gdml": "sha256:4aba633fd61a55889f654ecf323cf28586034b5c11222f1940822b3d4838ad92",
-    "sk.gdml": "sha256:05fea92f31049aa910441af2bf990f96b7f5186897fe833c9f3e8c1ffe73b38b",
-    "wcte.gdml": "sha256:3fb956572fa9e7a939b4c9d69bfcb910ecf05c1cb7c047282025611844b1adba"
-   },
-   "id": "gdml-repaired",
-   "inputs": {
-    "annie_v2.gdml": {
-     "dataset": "wcsim-annie-e88314b",
-     "file": "annie_v2.gdml",
-     "sha256": "sha256:d7c5eb142b1b7a61e6397ed4b96a581da4bae997f77c205d3f118ace0cb3b138"
-    },
-    "sk.gdml": {
-     "dataset": "wcsim-sk-e2dc7a48",
-     "file": "sk.gdml",
-     "sha256": "sha256:1f58c50127110e168e6546d2bfbf993104b3dd9f09a9d0e1b335bbc048d7e169"
-    },
-    "wcte.gdml": {
-     "dataset": "wcsim-wcte-e2dc7a48",
-     "file": "wcte.gdml",
-     "sha256": "sha256:ce6123ed68da113896981e55d6c864c330aaf98f8aee71a212c3d9fe595fc3da"
-    }
-   },
-   "producer": {
-    "edits": {
-     "annie_v2.gdml": "matrix 'RINDEX0x2b2c4a0': 40 denormal literal(s) written 0",
-     "sk.gdml": "matrix 'GROUPVEL0x557c1b341300': 3 non-finite value(s) written +-1e30",
-     "wcte.gdml": "matrix 'GROUPVEL0x564f8cb590b0': 3 non-finite value(s) written +-1e30"
-    },
-    "tool": "python -m lumen.gdml.repair SRC DST (lumen p3/convert): the copies of WCSim's exports Geant4 10.7.4 and 11.2.2 load; nothing but the listed values changed",
-    "regenerate": "annie_v2.gdml: refs/README.md, 'Regenerating ANNIE's products': image docker.io/anniesoft/wcsim@sha256:1380f3315eb981ca55d2700a783dd06bd146b88064139277b811a17bc21007ee, ANNIEsoft/WCSim e88314b with refs/wcsim/patches/wcsim_annie_gdml.patch and wcsim_annie_optics_dump.patch, macro annie.mac, refs/wcsim/annie_v2_merge.py; regenerable up to the names' pointer addresses and WaterBSCellSurface's uninitialised RINDEX values (which the repair writes 0)"
-   },
-   "url": "https://github.com/OmarAlterkait/lumen-wc/releases/download/v0.2.0/gdml-repaired.tar.gz",
-   "sha256": "sha256:36ff44312e58818ca4d8de5d5de178e74d5dd0c1e11267a38c62e2c788878502"
   },
   "wcsim-annie-e88314b": {
    "chunks": 8,

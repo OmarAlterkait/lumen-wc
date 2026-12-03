@@ -2,6 +2,8 @@
 numbers; each timed group has its readout gate; the reference engine gates. (Moved from lumen's unit tests.)"""
 
 import json
+import lzma
+import re
 from importlib import resources
 from pathlib import Path
 
@@ -115,12 +117,11 @@ def test_every_input_is_checked_by_one_rule(tmp_path):
     import lumen_wc
     from lumen_wc import inputs
 
-    d = tmp_path / "gdml-repaired"
-    d.mkdir()
-    (d / "annie_v2.gdml").write_text("<gdml/>")
-    with pytest.raises(inputs.InputError, match="not the expected"), lumen_wc.prepare(wcsim.ANNIE, d / "annie_v2.gdml",
-                                                                                     {}):  # fmt: skip
+    stray = tmp_path / "annie_v2.gdml"  # a shipped file's name, not where it ships
+    stray.write_text("<gdml/>")
+    with pytest.raises(inputs.InputError, match="records no sha256"), lumen_wc.prepare(wcsim.ANNIE, stray, {}):
         pass
+    assert lumen_wc.DETECTORS["annie"].gdml == inputs.GDML_DIR / "annie_v2.gdml.xz"  # every GDML ships (SOURCES.json)
     with pytest.raises(inputs.InputError, match="records no sha256"):
         lumen_wc.expected(tmp_path / "other.gdml")
 
@@ -220,3 +221,27 @@ def test_iwcd_converts_from_its_shipped_gdml(tmp_path):
     det = lumen.load(lumen.convert("lumen_wc:iwcd", out=tmp_path / "iwcd.lumen", data=tmp_path / "unused"))
     want = WCSIM_TUBES["iwcd"]
     assert len(det.sensor_table().name) == want
+
+
+# WCSim e2dc7a48 macros/tuning_parameters_*.mac: WCODTyvekInwallReflectivity, WCODTyvekOutwallReflectivity
+OD_TYVEK = {"tuning_parameters_iwcd.mac": (0.90, 0.90), "tuning_parameters_hkfd.mac": (0.95, 0.87)}
+
+
+@pytest.mark.parametrize("recipe", ["wcsim-sk", "wcsim-wcte", "wcsim-hk", "wcsim-iwcd", "wcsim-hk-id", "wcsim-hk-od"])
+def test_wcsim_runs_the_od_tyvek_its_gdml_was_exported_with(recipe):
+    """A WCSim reference runs the detector its GDML holds: the tuning file its macro names gives the OD Tyvek the
+    reflectivity the GDML's OD Tyvek surfaces peak at (the tuning files differ only there). A GDML without an OD reads
+    no OD value."""
+    r = json.loads(Path(REFERENCES).read_text())["recipes"][recipe]
+    macro = (Path(REFERENCES).parent / "wcsim_run" / "macros" / f"{r['macro']}.mac").read_text()
+    tuning = re.search(r"^# tuning: macros/(\S+)", macro, re.M)[1]
+    with lzma.open(Path(REFERENCES).parent / "gdml" / f"{r['detector']}.gdml.xz", "rt") as f:
+        gdml = f.read()
+    if "WaterTyInwallCellSurface" not in gdml:
+        assert "WaterTyOutwallCellSurface" not in gdml
+        return
+    peaks = []
+    for wall in ("Inwall", "Outwall"):
+        ref = re.search(rf'name="WaterTy{wall}CellSurface[^"]*".*?name="REFLECTIVITY" ref="([^"]+)"', gdml, re.S)[1]
+        peaks.append(max(float(v) for v in re.search(rf'name="{ref}" values="([^"]+)"', gdml)[1].split()[1::2]))
+    assert tuple(peaks) == OD_TYVEK[tuning], (recipe, tuning, peaks)

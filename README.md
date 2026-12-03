@@ -2,31 +2,38 @@
 
 lumen for water Cherenkov detectors (WCSim: Super-K, WCTE, ANNIE, Hyper-K, IWCD).
 
-Owns: WCSim recipes (sensor groups, detector volume, inputs), WCSim PMT sensor data with provenance, repaired-GDML manifests, reference numbers and the comparisons with WCSim and Geant4, built on lumen.compare.
+Owns: WCSim recipes (sensor groups, detector volume, inputs), WCSim PMT sensor data with provenance, repaired GDMLs with provenance, reference numbers and the comparisons with WCSim and Geant4, built on lumen.compare.
 
 ## Install
 
 ```bash
-pip install "lumen-wc[notebooks] @ git+https://github.com/OmarAlterkait/lumen-wc.git@v0.2.2"
+# without a GPU
+pip install "lumen-wc[notebooks] @ git+https://github.com/OmarAlterkait/lumen-wc.git@v0.2.3"
+# with an NVIDIA GPU (CUDA 12 driver): lumen's cuda extra too, in the same call
+pip install "lumen[cuda] @ git+https://github.com/OmarAlterkait/lumen.git@v0.2.3" \
+    "lumen-wc[notebooks] @ git+https://github.com/OmarAlterkait/lumen-wc.git@v0.2.3"
+# the notebooks, the tests and refs/ are in the repository, not the package: clone the same release
+git clone --branch v0.2.3 https://github.com/OmarAlterkait/lumen-wc.git
 ```
 
-This installs lumen 0.2.2 from its repository (lumen is not on PyPI; `pip install lumen` installs an unrelated
-package). For a GPU, install lumen's `cuda` extra too and follow [Installing
-lumen](https://github.com/OmarAlterkait/lumen/blob/v0.2.2/docs/howto/install.md) (the CUDA 12 driver, the caches).
-The Geant4 and WCSim references the checks compare against are built by you, from this package's recipes, in
-lumen's lumen-sim image (`python -m lumen.compare reference build NAME --package lumen_wc`; lumen's
-[references how-to](https://github.com/OmarAlterkait/lumen/blob/v0.2.2/docs/howto/references.md)), into `LUMEN_DATA`,
-or `data` under lumen's cache root (`LUMEN_CACHE`) when it is unset. The few fixed inputs (the GDMLs this package
-does not ship, the references no recipe can rebuild: `refs/README.md`) are fetched on first use from this
-repository's release assets and checked by sha256; `LUMEN_ASSETS` names a mirror of them (a base URL, `file://` too).
+This installs lumen 0.2.3 from its repository (lumen is not on PyPI; `pip install lumen` installs an unrelated
+package). [Installing lumen](https://github.com/OmarAlterkait/lumen/blob/v0.2.3/docs/howto/install.md) covers the GPU
+and the caches. The detectors' inputs ship in this package, each with its source, sha256 and the command that rebuilds
+it (`src/lumen_wc/gdml/SOURCES.json`). The Geant4 and WCSim references the checks compare against are built by you,
+from this package's recipes, in lumen's lumen-sim image (`python -m lumen.compare reference build NAME --package
+lumen_wc`; lumen's [references how-to](https://github.com/OmarAlterkait/lumen/blob/v0.2.3/docs/howto/references.md)),
+into `LUMEN_DATA`, or `data` under lumen's cache root (`LUMEN_CACHE`) when it is unset. Fetched on first use from this
+repository's release assets and checked by sha256: the notebooks' two Geant4 events (1.3 MB) and ANNIE's WCSim
+reference (5.3 MB, the one reference no recipe in lumen-sim rebuilds: `refs/README.md`); `LUMEN_ASSETS` names a mirror
+of them (a base URL, `file://` too).
 
 ## Start here
 
-Five notebooks in `notebooks/`, with Super-K as the running example. They need a GPU (3 to 13 minutes each on an
-RTX 2080 Ti) and the `notebooks` extra (above). They fetch the reference data they read on first use: the repaired GDMLs
-of Super-K, WCTE and ANNIE (3 MB download) and two Geant4 events (1 MB); notebook 02 also the WCSim and Geant4
-references of Super-K and WCTE (about 100 MB). All of this repository's reference products together are 240 MB.
-`LUMEN_NOTEBOOKS` names where the notebooks put the converted detector (default `./lumen-notebooks`).
+Five notebooks in `notebooks/` of the clone, with Super-K as the running example. They need a GPU and the `notebooks`
+extra (above). On an A100-40GB with empty caches the five take about 37 minutes, most of it 03 (8
+minutes) and 04 (25 minutes). Section 2 of notebook 02 compares against Geant4 and WCSim references you build in the
+lumen-sim image, on CPUs; until they are built its cells print the commands (`sk-g4ref-export wcsim-sk --chunks 0-9`
+and `wcte-g4ref-export wcsim-wcte --chunks 0-13`, a tenth of each: 4 minutes on 28 cores, then notebook 02 takes 3.5 minutes). `LUMEN_NOTEBOOKS` names where the notebooks put the converted detector (default `./lumen-notebooks`).
 
 | Notebook | What it shows |
 |---|---|
@@ -40,8 +47,8 @@ references of Super-K and WCTE (about 100 MB). All of this repository's referenc
 
 | Path | What |
 |---|---|
-| `src/lumen_wc/wcsim.py` | the recipes; `lumen_wc.DETECTORS` names each one's GDML, `lumen.convert("lumen_wc:NAME", out=..., data=...)` converts it |
-| `src/lumen_wc/gdml/`, `inputs.py` | Hyper-K's and IWCD's GDML from WCSim, xz with provenance and sha256 (`docs/hyperk.md`), decompressed and checked at conversion (`lumen_wc.prepare`: lumen's one input pipeline, `lumen.inputs.package`) |
+| `src/lumen_wc/wcsim.py` | the recipes; `lumen_wc.DETECTORS` names each one's GDML, `lumen.convert("lumen_wc:NAME", out=...)` converts it |
+| `src/lumen_wc/gdml/`, `inputs.py` | every detector's GDML (Super-K, WCTE, ANNIE, Hyper-K, IWCD), the repaired copy of WCSim's export, xz with its source, sha256 and rebuild (`SOURCES.json`; `docs/hyperk.md`), decompressed and checked at conversion (`lumen_wc.prepare`: lumen's one input pipeline, `lumen.inputs.package`) |
 | `src/lumen_wc/sensor_values/` | the PMT value sets, `lumen_wc:<set>` (written by `tools/transcribe.py`) |
 | `src/lumen_wc/references.json` | the reference manifest of the comparisons (`python -m lumen.compare charge|geometry|gradients NAME --package lumen_wc`) |
 | `docs/detectors.md`, `docs/hyperk.md`, `docs/validation-report.md` | the detectors; Hyper-K and IWCD; the comparisons' report |

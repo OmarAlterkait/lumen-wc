@@ -28,13 +28,13 @@ WCSim semantics these recipes follow (WCSim e2dc7a48 source):
   (``lumen_wc:wcsim_bl20_hqe``, BoxandLine20inchHQE), ``mpmt`` (``lumen_wc:wcsim_r14374``, the HK mPMT's
   PMT3inchR14374), ``od`` (``lumen_wc:wcsim_r14374_fdod``, the OD's PMT3inchR14374_FDOD). IWCD:
   ``lumen_wc:wcsim_r12199_02`` (PMT3inchR12199_02).
-- ANNIE's StainlessSteel mesh (ABSLENGTH 1e-11 m) is bound opaque by the general absorbed-at-entry rule
-  (``lumen.build.import_rules``).
+- ANNIE's StainlessSteel mesh (ABSLENGTH 1e-11 m) is read as Geant4 reads it: a photon entering it is absorbed
+  within 1e-11 m, so it is dark without a rule of its own.
 
 The GDML exports have defects Geant4 refuses: SK, WCTE, Hyper-K and IWCD write inf in one GROUPVEL table (3 values, on
 surfaces, which no Geant4 process reads), ANNIE 40 denormal RINDEX values (in one table). Their sources (``DETECTORS``)
 are the copies ``python -m lumen.gdml.repair`` writes (inf -> 1e30, denormal -> 0, nothing else changed), the ones their
-g4ref references loaded too; Hyper-K's and IWCD's ship in this package (``gdml/``, xz, with ``gdml/SOURCES.json``).
+g4ref references loaded too; all of them ship in this package (``gdml/``, xz, with ``gdml/SOURCES.json``).
 """
 
 from __future__ import annotations

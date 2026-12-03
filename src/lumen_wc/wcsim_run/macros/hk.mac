@@ -1,7 +1,7 @@
 # tuning: macros/tuning_parameters_hkfd.mac
 # HK generic FD cylinder (WCSim/WCSim develop e2dc7a48 /WCSim/WCgeom HyperK, BoxandLine20inchHQE) at 20 % coverage; the
 # obsolete-geometry exit commented out (src/wcsim_hk_hits.patch). PMTs placed individually, no position variation. No QE,
-# no collection efficiency, no dark noise (run.sh). Sources follow.
+# no collection efficiency, no dark noise. lumen_wc.wcsim_tool appends the sources.
 /run/verbose 0
 /tracking/verbose 0
 /hits/verbose 0
