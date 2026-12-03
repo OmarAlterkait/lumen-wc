@@ -56,6 +56,11 @@ regenerated after a change to the value sets or the recipes.
 Every gated row of the 0.2.3 checks (charge, geometry and gradients; lumen 0.2.3, lumen-sim 0.2.3) passes, 292 of
 292: the numbers are in [validation-report.md](validation-report.md).
 
+**ANNIE against WCSim.** ANNIE's WCSim runs on Geant4 10.1.3, which loses 7 to 8 % of the light reflected off the
+inner-structure frame where g4ref and lumen agree (a navigation difference of that Geant4 build, measured with a minimal
+Geant4 application). lumen's charge is 1.0761 ± 0.0015 times WCSim's there; against Geant4 10.7.4 on the same GDML it is
+0.99958 ± 0.00086. No reference is scaled to agree, so the WCSim row is reported, not gated.
+
 ## Comparisons
 
 `python -m lumen.compare charge|geometry|gradients NAME --package lumen_wc --detector-file NAME.lumen` runs lumen's
