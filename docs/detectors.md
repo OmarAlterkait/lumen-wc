@@ -51,40 +51,10 @@ no source gives (fit ranges, the charge histogram's grid, an efficiency or gain 
 reason (`provenance.choices`), and the tests check that every field is one or the other. The validation report is
 regenerated after a change to the value sets or the recipes.
 
-## Validation summary (0.2.2)
+## Validation summary (0.2.3)
 
-From the records in [validation-report.md](validation-report.md) (`python -m lumen.compare charge|geometry|gradients`;
-charge at lumen 4ed3a98, the rest at 31c349d or later trees with the same simulation code; tallymap 0.9.0, jax 0.6.2,
-NVIDIA A100, 2026-11-29/30). Total charge, lumen over the reference, with both Monte Carlo errors. Every detector has a
-Geant4 10.7.4 (g4ref) reference on its overlap-free export, which gates (|z| ≤ 3); WCSim is a reported cross-check.
-
-| detector | against Geant4 10.7.4 (g4ref, export) | against WCSim | Geant4 export / original |
-|---|---|---|---|
-| Super-K | 1.0001 ± 0.0006 | 0.9991 ± 0.0006 | 0.9994 ± 0.0008 |
-| WCTE | 0.9997 ± 0.0007 | 0.9999 ± 0.0007 | 1.0008 ± 0.0009 |
-| ANNIE | 0.9991 ± 0.0008 | 1.0760 ± 0.0014 (below) | 1.0008 ± 0.0010 |
-| Hyper-K | 0.9994 ± 0.0006 | 0.9989 ± 0.0006 | 1.0000 ± 0.0007 |
-| Hyper-K ID | 0.9999 ± 0.0005 | 1.0003 ± 0.0005 | 1.0003 ± 0.0007 |
-| Hyper-K OD | 0.9985 ± 0.0015 | 0.9996 ± 0.0015 | 1.0003 ± 0.0020 |
-| IWCD | 0.9991 ± 0.0007 | 0.9998 ± 0.0007 | (export written as it is) |
-
-Every gated charge row passes (187 of 187, per-sensor agreement and the arrival times included). The arrival times gate
-per source: the mean time over every arrival (lumen's error from its photons' moments) and the times' distribution
-(Kolmogorov-Smirnov), each at the ratio's level. WCSim's entries are reported cross-checks, not gated (it times a hit
-where the photon enters the PMT glass, g4ref and lumen where it reaches the photocathode: `refs/README.md`). Hyper-K OD's g4ref run uses the exponential WLS time profile, as WCSim
-and the recipe do: its WLS light's times agree with lumen's. Gradient gates (64 seeds of 32,768 photons; the production
-comparison on 64 seeds): ANNIE 26 of 26, Super-K 8 of 8, WCTE 19 of 19, IWCD 15 of 15, Hyper-K ID 13 of 13 and Hyper-K
-OD 13 of 13 gated parameter families pass; 6, 5, 18, 6, 15 and 21 more are reported, not gated. Super-K's reverse-mode
-row (jax.grad of a fixed weighting of the arrivals against fixed-reference finite differences): largest ratio 0.057, 9
-of 9 tested families agree; the other detectors have no reverse-mode row. The geometry check (points located as Geant4
-locates them on the overlap-free export) passes on Super-K, WCTE, ANNIE, IWCD and the Hyper-K ID and OD. The MC gate
-(the working tree against a lumen release, bit for bit on the same photons) covers every detector but the generic `hk`
-cylinder.
-
-**ANNIE against WCSim.** ANNIE's WCSim runs on Geant4 10.1.3, which loses 7 to 8 % of the light reflected off the
-inner-structure frame where g4ref and lumen agree (a navigation difference of that Geant4 build, measured with a minimal
-Geant4 application). lumen's charge is 1.076 times WCSim's there; against Geant4 10.7.4 on the same GDML it is 0.9991 ±
-0.0008. No reference is scaled to agree, so the WCSim row is reported, not gated.
+Every gated row of the 0.2.3 checks (charge, geometry and gradients; lumen 0.2.3, lumen-sim 0.2.3) passes, 292 of
+292: the numbers are in [validation-report.md](validation-report.md).
 
 ## Comparisons
 
