@@ -115,6 +115,32 @@
     "note": "g4ref with the exponential WLS time profile (--wls-profile exponential), as WCSim and the recipes' decision wls_exponential"
    }
   ],
+  "events": [
+   {
+    "name": "sk_events",
+    "detector": "sk",
+    "reference": "sk-g4ref-events-export",
+    "lights": [
+     "cherenkov"
+    ],
+    "samples": 1048576,
+    "dt": 2.0,
+    "nt": 5500,
+    "note": "arrival times on 5500 nodes of 2 ns: 11 us, five muon lifetimes (2.197 us), so a mu-'s decay electron's light is in the histogram"
+   },
+   {
+    "name": "wcte_events",
+    "detector": "wcte",
+    "reference": "wcte-g4ref-events-export",
+    "lights": [
+     "cherenkov"
+    ],
+    "samples": 1048576,
+    "dt": 2.0,
+    "nt": 5500,
+    "note": "arrival times on 5500 nodes of 2 ns: 11 us, five muon lifetimes (2.197 us), so a mu-'s decay electron's light is in the histogram"
+   }
+  ],
   "geometry": [
    {
     "detector": "sk",
@@ -516,6 +542,26 @@
    "detector": "hk_od",
    "macro": "hkod",
    "sources": "sources/hkod.cfg"
+  },
+  "sk-g4ref-events-export": {
+   "tool": "g4ref",
+   "detector": "sk",
+   "geometry": "export",
+   "events": "sources/sk_events.json",
+   "flags": [
+    "--wcsim-hits",
+    "--cherenkov"
+   ]
+  },
+  "wcte-g4ref-events-export": {
+   "tool": "g4ref",
+   "detector": "wcte",
+   "geometry": "export",
+   "events": "sources/wcte_events.json",
+   "flags": [
+    "--wcsim-hits",
+    "--cherenkov"
+   ]
   }
  }
 }

@@ -261,3 +261,29 @@ def test_wcsim_runs_the_od_tyvek_its_gdml_was_exported_with(recipe):
         ref = re.search(rf'name="WaterTy{wall}CellSurface[^"]*".*?name="REFLECTIVITY" ref="([^"]+)"', gdml, re.S)[1]
         peaks.append(max(float(v) for v in re.search(rf'name="{ref}" values="([^"]+)"', gdml)[1].split()[1::2]))
     assert tuple(peaks) == OD_TYVEK[tuning], (recipe, tuning, peaks)
+
+
+def test_the_events_checks_gate_on_g4ref_gun_events_of_muons_and_electrons():
+    """Super-K's and WCTE's events checks read Geant4 events of a table run on the export (g4ref, Cherenkov light,
+    WCSim's hit), which gate; each table holds 100 mu- and 100 e- (Super-K 600 MeV, WCTE 300 MeV), each row a gun
+    event."""
+    from lumen.compare import event, recipes, references
+
+    m = (REFERENCES,)
+    entries = {e["name"]: e for e in json.loads(Path(REFERENCES).read_text())["checks"]["events"]}
+    assert set(entries) == {"sk_events", "wcte_events"}
+    mev = {"sk": 600.0, "wcte": 300.0}
+    for n, e in entries.items():
+        assert references.gated("events", references.spec("events", n, m), m), n
+        assert e["lights"] == ["cherenkov"] and set(e["lights"]) <= set(event.LIGHTS) and e["samples"] > 0, n
+        r = recipes.recipe(e["reference"], m)
+        assert r["tool"] == "g4ref" and r["detector"] == e["detector"] and r["geometry"] == "export"
+        assert "sources" not in r and {"--cherenkov", "--wcsim-hits"} <= set(r["flags"]), n
+        rows = json.loads((Path(REFERENCES).parent / r["events"]).read_text())["rows"]
+        kinds = {}
+        for row in rows:
+            kinds[(row["particle"], row["mev"])] = kinds.get((row["particle"], row["mev"]), 0) + 1
+            assert set(row) == {"name", "particle", "mev", "vertex_m", "direction", "seed"}
+            assert abs(np.linalg.norm(row["direction"]) - 1) < 1e-6
+        d = e["detector"]
+        assert kinds == {("mu-", mev[d]): 100, ("e-", mev[d]): 100} and len({row["name"] for row in rows}) == 200
