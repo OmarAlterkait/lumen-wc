@@ -60,7 +60,7 @@ def test_a_transcribed_sets_note_is_its_provenance_not_a_warning():
 def test_sk_spe_and_threshold_reproduce_wcsim():
     """The SK set's SPE table is WCSim's rn1pe (mean 0.9993 pe) and its threshold gives WCSim's A_1 = 0.7390."""
     m = _load("sk_r3600")
-    mean, _ = m.charge.moments({"pdf": jnp.asarray(m.values["charge/pdf"])})
+    mean, _ = m.charge.moments({f: jnp.asarray(m.values[f"charge/{f}"]) for f in m.charge.fields()})
     np.testing.assert_allclose(float(mean), 0.99935, atol=2e-5)  # the SPE mean of WCSim's SK charge table
     v = m.split(m.defaults("pmt", 1), "pmt")
     v = {

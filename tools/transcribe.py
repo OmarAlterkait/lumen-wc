@@ -119,7 +119,8 @@ def choices(spe_scale):
         "frontend/charge_scale": "1: WCSim's 0.985 charge factor is its tuning convention, not a physical value",
         "frontend/charge_step_pe": f"1 / (2 x {spe_scale}): two steps per bin of WCSim's charge table (rn1pe's 1 / "
         f"{spe_scale} pe)",
-        "frontend/charge_max_pe": "64: the charge histogram's top",
+        "frontend/charge_max_pe": "128: the charge lattice's range (lumen's hit likelihood reads each hit's charge "
+        "on it, modulo its length; lumen's hits_charge_error bounds each hit's error from it)",
         "ranges": RANGES_CHOICE,
         "qe/cutoff_knots": f"the knots WCSim's cutoffs add are written {KNOT_STEP} nm past the end knots (a "
         "representation of the "
@@ -225,7 +226,7 @@ def frontend(window, charge_noise, step):
         charge_noise_pe=charge_noise,
         charge_scale=1.0,
         charge_step_pe=step,
-        charge_max_pe=64.0,
+        charge_max_pe=128.0,
     )
 
 
