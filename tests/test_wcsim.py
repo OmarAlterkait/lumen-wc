@@ -46,11 +46,15 @@ def test_shipped_set_loads_with_provenance(name):
     testing.check_value_set(f"lumen_wc:{name}")
 
 
-def test_unverified_timing_warns():
-    with pytest.warns(UserWarning, match="timing unverified"):
-        sensors.model_from_dict(
-            json.loads((Path(str(resources.files("lumen_wc"))) / "sensor_values/sk_r3600.json").read_text())
-        )
+def test_a_transcribed_sets_note_is_its_provenance_not_a_warning():
+    """A transcribed set loads without a warning (one at every lumen.load); its note stays in its provenance."""
+    import warnings
+
+    d = json.loads((Path(str(resources.files("lumen_wc"))) / "sensor_values/sk_r3600.json").read_text())
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        m = sensors.model_from_dict(d)
+    assert "timing unverified" in m.provenance["warning"]
 
 
 def test_sk_spe_and_threshold_reproduce_wcsim():

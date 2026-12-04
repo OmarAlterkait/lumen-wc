@@ -51,6 +51,11 @@ no source gives (fit ranges, the charge histogram's grid, an efficiency or gain 
 reason (`provenance.choices`), and the tests check that every field is one or the other. The validation report is
 regenerated after a change to the value sets or the recipes.
 
+The timing of `sk_r3600`, `wcsim_r12199_02`, `wcsim_bl20_hqe` and ANNIE's four sets is not verified against
+measurements: their per-photoelectron time spread is WCSim's smear of a digit at 1 pe, applied per photoelectron. Each
+says so in its note (`provenance["warning"]`, read with `lumen.sensors.load_model("lumen_wc:sk_r3600").provenance`; a
+transcribed set's note is not warned at load).
+
 ## Validation summary (0.2.3)
 
 Every gated row of the 0.2.3 checks (charge, geometry and gradients; lumen 0.2.3, lumen-sim 0.2.3) passes, 292 of
