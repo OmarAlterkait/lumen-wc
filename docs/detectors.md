@@ -47,7 +47,7 @@ how to rebuild it (`refs/README.md`, "The shipped GDMLs"); see [hyperk.md](hyper
 
 What each recipe decides, and why, is in the module docstring of `lumen_wc.wcsim`. The value sets are written by
 `tools/transcribe.py` from WCSim's sources (WCSim e2dc7a4, ANNIE's WCSim e88314b). Every number is parsed from its source and cites its file and line (`provenance.fields`); a number lumen needs that
-no source gives (fit ranges, the charge histogram's grid, an efficiency or gain of 1) is a stated choice with its
+no source gives (fit ranges, the charge lattice's range, an efficiency or gain of 1) is a stated choice with its
 reason (`provenance.choices`), and the tests check that every field is one or the other. The validation report is
 regenerated after a change to the value sets or the recipes.
 

@@ -25,7 +25,7 @@
    "frontend/noise": "0: hits have no waveform noise",
    "frontend/charge_scale": "1: WCSim's 0.985 charge factor is its tuning convention, not a physical value",
    "frontend/charge_step_pe": "1 / (2 x 22.83): two steps per bin of WCSim's charge table (rn1pe's 1 / 22.83 pe)",
-   "frontend/charge_max_pe": "64: the charge histogram's top",
+   "frontend/charge_max_pe": "128: the charge lattice's range (lumen's hit likelihood reads each hit's charge on it, modulo its length; lumen's hits_charge_error bounds each hit's error from it)",
    "ranges": "the bounds of each timing value a fit may reach: lumen:sensor builds its static time grid for them (a value outside is refused); not experiment data. A time spread's width has none here: its range is lumen's derived one (lumen.rules.choices.TIME_SPREAD_REACH)",
    "qe/cutoff_knots": "the knots WCSim's cutoffs add are written 0.01 nm past the end knots (a representation of the cutoff, not a WCSim number)"
   },
@@ -1150,7 +1150,7 @@
   "charge_noise_pe": 0.03,
   "charge_scale": 1.0,
   "charge_step_pe": 0.021901007446342532,
-  "charge_max_pe": 64.0
+  "charge_max_pe": 128.0
  },
  "ranges": {
   "t_offset": [
