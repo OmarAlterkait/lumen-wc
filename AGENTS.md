@@ -11,7 +11,7 @@ at `README.md`.
 |---|---|
 | `src/lumen_wc/__init__.py` | `DETECTORS` (name: recipe, GDML, inputs), `REFERENCES`, `prepare` |
 | `src/lumen_wc/wcsim.py` | the recipes (`lumen.convert("lumen_wc:NAME")`) and the readout-gate rule |
-| `src/lumen_wc/gdml/`, `inputs.py` | each detector's GDML (xz) with its source, sha256 and rebuild (`gdml/SOURCES.json`) |
+| `src/lumen_wc/gdml/` | each detector's GDML (xz) with its source, sha256 and rebuild (`gdml/SOURCES.json`) |
 | `src/lumen_wc/sensor_values/` | the PMT value sets, `lumen_wc:<set>`, written by `tools/transcribe.py` |
 | `src/lumen_wc/references.json`, `sources/` | the reference manifest of the checks (`python -m lumen.compare ... --package lumen_wc`) and their source configs |
 | `src/lumen_wc/wcsim_run/`, `wcsim_tool.py` | WCSim's macros and reader, for the `wcsim-*` references built in lumen-sim |
