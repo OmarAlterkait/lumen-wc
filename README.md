@@ -50,9 +50,9 @@ apptainer exec --nv lumen_0.2.3.sif env PYTHONPATH=$PWD/lumen/src:$PWD/lumen-wc/
 
 Five notebooks in `notebooks/` of the clone, with Super-K as the running example. They need the `notebooks` extra (above).
 00 to 03 also run on a CPU: on 48 cores (AMD EPYC 7713) with empty caches, 00 took 2 minutes, 01 half a minute, 02 2
-minutes and 03 45 minutes; 04, a fit with 20 toys, is for a GPU (25 minutes on an A100; not timed on a CPU). On an A100-40GB
-with empty caches the five take about 37 minutes, most of it 03 (8
-minutes) and 04 (25 minutes). Section 2 of notebook 02 compares against Geant4 and WCSim references you build in the
+minutes and 03 45 minutes; 04, a fit with 20 toys, is for a GPU (26 minutes on an A100; not timed on a CPU). On an A100-40GB
+with empty caches the five take about 38 minutes, most of it 03 (8
+minutes) and 04 (26 minutes). Section 2 of notebook 02 compares against Geant4 and WCSim references you build in the
 lumen-sim image, on CPUs; until they are built its cells print the commands (`sk-g4ref-export wcsim-sk --chunks 0-9`
 and `wcte-g4ref-export wcsim-wcte --chunks 0-13`, a tenth of each: 4 minutes on 28 cores, then notebook 02 takes 3.5 minutes). `LUMEN_NOTEBOOKS` names where the notebooks put the converted detector (default `./lumen-notebooks`).
 
