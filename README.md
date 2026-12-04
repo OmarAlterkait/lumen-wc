@@ -56,7 +56,7 @@ python -c 'import lumen; lumen.convert("lumen_wc:wcte", out="wcte.lumen", overwr
 apptainer pull docker://ghcr.io/omaralterkait/lumen-sim:0.2.4      # 4.9 GB, once
 git clone --branch v0.2.4 https://github.com/OmarAlterkait/lumen.git
 git clone --branch v0.2.4 https://github.com/OmarAlterkait/lumen-wc.git
-apptainer exec lumen-sim_0.2.4.sif env PYTHONPATH=lumen/src:lumen-wc/src \
+apptainer exec -B $LUMEN_CACHE lumen-sim_0.2.4.sif env PYTHONPATH=lumen/src:lumen-wc/src \
     python -m lumen.compare reference build wcte-g4ref-export --package lumen_wc --chunks 0-13 --jobs $(nproc)
 python -m lumen.compare charge wcte_g4 --package lumen_wc --detector-file wcte.lumen --photons-factor 0.1   # a GPU
 ```
