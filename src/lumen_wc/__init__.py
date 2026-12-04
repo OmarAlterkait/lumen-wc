@@ -17,6 +17,8 @@ from lumen.inputs import package
 from lumen_wc import wcsim, wcsim_tool
 from lumen_wc.inputs import GDML_DIR
 
+# the release (pyproject.toml reads it): known without the installed metadata, as with a checkout on PYTHONPATH
+__version__ = "0.2.3"
 REFERENCES = Path(__file__).parent / "references.json"
 # the reference tools this package's recipes name beside lumen's g4ref (python -m lumen.compare reference build)
 REFERENCE_TOOLS = {"wcsim": wcsim_tool}
