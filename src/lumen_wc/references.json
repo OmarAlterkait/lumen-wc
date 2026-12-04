@@ -261,19 +261,24 @@
     "name": "hk_od",
     "sources": [
      [
-      0.0,
+      33.5,
       0.0,
       0.0
      ],
      [
-      8.0,
-      3.0,
-      -5.0
+      0.0,
+      5.0,
+      34.5
      ],
      [
-      12.0,
+      -23.7,
+      23.7,
+      -20.0
+     ],
+     [
       0.0,
-      12.0
+      -5.0,
+      -34.5
      ]
     ],
     "volume": "WCBarrel",
@@ -329,7 +334,9 @@
    {
     "detector": "hk_od",
     "keys": [
-     "surfaces/WaterBSCellSurface/REFLECTIVITY",
+     "surfaces/WaterTyInwallCellSurface/REFLECTIVITY",
+     "surfaces/WaterTyOutwallCellSurface/REFLECTIVITY",
+     "materials/WLS_PVT/WLSABSLENGTH",
      "materials/Water/ABSLENGTH",
      "materials/Water/RAYLEIGH"
     ],

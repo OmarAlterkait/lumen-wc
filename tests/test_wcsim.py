@@ -159,6 +159,22 @@ def test_every_detector_s_mc_gate_entry_names_its_keys_and_sources():
     assert not any(p.startswith("mc-gate-") for p in m["products"])  # nothing stored
 
 
+def test_hk_od_s_gate_and_gradient_entries_trace_the_outer_detector():
+    """hk_od's inner detector is hk_id's, which hk_id's entries test: hk_od's gradients entry (the MC gate's photons
+    too) starts every photon in the OD water (sources/hkod.cfg: r 33.021-34.021 m and |z| < 33.497 m, or |z|
+    33.497-35.497 m; about WCBarrel's centre, the tank's), and its MC gate entry differentiates the OD's Tyvek and WLS
+    plates."""
+    m = json.loads(Path(REFERENCES).read_text())["checks"]
+    g = next(e for e in m["gradients"] if e["name"] == "hk_od")
+    assert g["volume"] == "WCBarrel"
+    for x, y, z in g["sources"]:
+        r = np.hypot(x, y)
+        assert (33.021 < r < 34.021 and abs(z) < 33.497) or (33.497 < abs(z) < 35.497 and r < 34.021), (x, y, z)
+    keys = next(e for e in m["mc"] if e["name"] == "hk_od")["keys"]
+    assert {"surfaces/WaterTyInwallCellSurface/REFLECTIVITY", "surfaces/WaterTyOutwallCellSurface/REFLECTIVITY",
+            "materials/WLS_PVT/WLSABSLENGTH"} <= set(keys)  # fmt: skip
+
+
 # the tubes of each detector's WCSim e2dc7a48 run (lumen-wc 0.2.0's products: their sensors), and the sha256 of the GDML
 # each held: WCSim's export, which the shipped file is the repaired copy of
 WCSIM_TUBES = {"hk": 19620, "iwcd": 6992}
