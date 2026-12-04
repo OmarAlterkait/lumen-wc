@@ -15,14 +15,14 @@ from pathlib import Path
 from lumen import DetectorEntry
 from lumen.inputs import package
 from lumen_wc import wcsim, wcsim_tool
-from lumen_wc.inputs import GDML_DIR
 
 # the release (pyproject.toml reads it): known without the installed metadata, as with a checkout on PYTHONPATH
 __version__ = "0.2.4"
 REFERENCES = Path(__file__).parent / "references.json"
+GDML_DIR = Path(__file__).parent / "gdml"  # the shipped GDMLs, with their sources (SOURCES.json)
 # the reference tools this package's recipes name beside lumen's g4ref (python -m lumen.compare reference build)
 REFERENCE_TOOLS = {"wcsim": wcsim_tool}
-# name: lumen.DetectorEntry (the recipe, made from its GDML at conversion: wcsim.Gated; its GDML). Every GDML is the
+# name: lumen.DetectorEntry (the recipe, made from its GDML at conversion: wcsim.gated; its GDML). Every GDML is the
 # repaired copy of WCSim's (ANNIE: ANNIEsoft's WCSim's) export and ships here (xz, gdml/SOURCES.json: its source,
 # sha256 and rebuild); ``data`` is not read
 DETECTORS: dict[str, DetectorEntry] = {
@@ -37,6 +37,6 @@ DETECTORS: dict[str, DetectorEntry] = {
 
 
 # the package's prepare (lumen.convert("lumen_wc:NAME")) and the sha256 of each file a conversion reads: lumen's one
-# input pipeline (lumen.inputs.package); a recipe made from its GDML (wcsim.Gated: its readout gate from the detector
-# volume) is made from the GDML as converted
+# input pipeline (lumen.inputs.package); each recipe (a lumen.MadeRecipe: its readout gate from the detector volume)
+# is made from the GDML as converted
 prepare, expected = package(REFERENCES, GDML_DIR)

@@ -69,7 +69,7 @@ With the `test` extra, `pytest tests/test_notebooks.py` runs them all end to end
 | Path | What |
 |---|---|
 | `src/lumen_wc/wcsim.py` | the recipes; `lumen_wc.DETECTORS` names each one's GDML, `lumen.convert("lumen_wc:NAME", out=...)` converts it |
-| `src/lumen_wc/gdml/`, `inputs.py` | every detector's GDML (Super-K, WCTE, ANNIE, Hyper-K, IWCD), the repaired copy of WCSim's export, xz with its source, sha256 and rebuild (`SOURCES.json`; `docs/hyperk.md`), decompressed and checked at conversion (`lumen_wc.prepare`: lumen's one input pipeline, `lumen.inputs.package`) |
+| `src/lumen_wc/gdml/` | every detector's GDML (Super-K, WCTE, ANNIE, Hyper-K, IWCD), the repaired copy of WCSim's export, xz with its source, sha256 and rebuild (`SOURCES.json`; `docs/hyperk.md`), decompressed and checked at conversion (`lumen_wc.prepare`: lumen's one input pipeline, `lumen.inputs.package`) |
 | `src/lumen_wc/sensor_values/` | the PMT value sets, `lumen_wc:<set>` (written by `tools/transcribe.py`) |
 | `src/lumen_wc/references.json` | the reference manifest of the comparisons (`python -m lumen.compare charge|geometry|gradients NAME --package lumen_wc`) |
 | `docs/detectors.md`, `docs/hyperk.md`, `docs/validation-report.md` | the detectors; Hyper-K and IWCD; the comparisons' report |

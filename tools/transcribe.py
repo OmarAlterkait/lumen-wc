@@ -36,6 +36,8 @@ from pathlib import Path
 import numpy as np
 from cpp_source import Source
 
+from lumen.sensors.value_sets import skeleton
+
 
 class Wcsim:
     """A WCSim source tree: its PMT objects, the SKI digitizer, rn1pe and the QE rule, read once."""
@@ -206,16 +208,6 @@ def wcsim_sigma_knots(c, f, a, floor, q_lo):
     return q.round(6).tolist(), np.maximum(floor, f * (a + np.sqrt(c / q))).round(6).tolist()
 
 
-def base(name, source, status, readout="hits"):
-    return dict(
-        schema="lumen-sensor-values/1",
-        model="lumen:sensor",
-        name=name,
-        readout=readout,
-        provenance=dict(source=source, status=status, fields={}, choices={}),
-    )
-
-
 def frontend(window, charge_noise, step):
     return dict(
         sampling_ns=1.0,
@@ -269,7 +261,7 @@ def sk_sets(w, d_ski, rule):
                                                                              "factor")  # fmt: skip
     jit = w.jitter("PMT20inch")
     s1 = jitter_at(*jit[:4])
-    d = base(
+    d = skeleton(
         "sk_r3600",
         f"{WCSIM_REF}: PMT20inch (src/WCSimPMTObject.cc) and the SKI digitizer " "(include/WCSimWCDigitizer.hh)",
         "transcribed",
@@ -332,8 +324,8 @@ def wcte_sets(w, d_ski, rule, spline):
     qmax = src.match(r"if\s*\(Q\s*>\s*([0-9.]+)\)", sig)[0].group(1)
     _, qmin = Source(src.path.parents[1], "src/WCSimWCDigitizer.cc", w.tag).match(
         r"double Q = \(peSmeared > ([0-9.]+)\) \? peSmeared : [0-9.]+;", SKI_DIGITIZE, same=True)  # fmt: skip
-    d = base("wcte_r14374", f"{WCSIM_REF}: PMT3inchR14374_WCTE (src/WCSimPMTObject.cc) and the SKI "
-             "digitizer", "transcribed")  # fmt: skip
+    d = skeleton("wcte_r14374", f"{WCSIM_REF}: PMT3inchR14374_WCTE (src/WCSimPMTObject.cc) and the SKI "
+                 "digitizer", "transcribed")  # fmt: skip
     d.update(qe=dict(wavelength_nm=kn, values=qv), ce=dict(theta_deg=angles, values=[float(x) / 100 for x in ce]),
              efficiency=1.0, t_offset_ns=0.0, tts=dict(form="gaussian", sigma_ns=round(tts_fwhm / fwhm_sigma, 8)),
              time_walk=tw, charge=charge, gain=1.0, threshold=d_ski["threshold"],
@@ -369,8 +361,8 @@ def hk_set(w, d_ski, rule, cls, name, tts, tts_note, tts_range, warning=None):
     rate = src.scalar(f"{cls}::GetDarkRate()", "rate")
     conv = src.scalar(f"{cls}::GetDarkRateConversionFactor()", "factor")
     unit = 1e-3 if "CLHEP::hertz" in src.function(f"{cls}::GetDarkRate()")[2] else 1.0  # kHz unless in hertz
-    d = base(name, f"{WCSIM_REF}: {cls} (src/WCSimPMTObject.cc) and the SKI digitizer (include/WCSimWCDigitizer.hh)",
-             "transcribed")  # fmt: skip
+    d = skeleton(name, f"{WCSIM_REF}: {cls} (src/WCSimPMTObject.cc) and the SKI digitizer "
+                 "(include/WCSimWCDigitizer.hh)", "transcribed")  # fmt: skip
     d.update(qe=dict(wavelength_nm=kn, values=qv), ce=dict(theta_deg=angles, values=[float(x) / 100 for x in ce]),
              efficiency=1.0, t_offset_ns=0.0, tts=tts, charge=charge, gain=1.0, threshold=d_ski["threshold"],
              dark_rate_hz=round(rate * unit * conv * 1e3, 6),
@@ -472,8 +464,8 @@ def annie_set(w, ty, run):
     conv = src.scalar(f"{cls}::GetDarkRateConversionFactor()", "factor")
     jit = w.jitter(cls)
     s1 = jitter_at(*jit[:4])
-    d = base(f"wcsim_annie_{ty}", f"{ANNIE_REF}: {cls} (src/WCSimPMTObject.cc); the SKI digitizer without "
-             "photon integration or threshold (src/WCSimWCDigitizer.cc)", "transcribed")  # fmt: skip
+    d = skeleton(f"wcsim_annie_{ty}", f"{ANNIE_REF}: {cls} (src/WCSimPMTObject.cc); the SKI digitizer without "
+                 "photon integration or threshold (src/WCSimWCDigitizer.cc)", "transcribed")  # fmt: skip
     d.update(
         qe=dict(
             zip(

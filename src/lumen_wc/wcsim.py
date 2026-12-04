@@ -42,7 +42,7 @@ from __future__ import annotations
 import dataclasses
 import re
 
-from lumen import Recipe, SensorGroup
+from lumen import MadeRecipe, Recipe, SensorGroup
 from lumen.format import schema
 
 DETECTOR = "WCBarrel"  # WCSim's water volume (WC is air, expHall vacuum)
@@ -104,43 +104,26 @@ def readout_gate(gdml, volume: str = DETECTOR) -> tuple[float, float]:
 
 def pmt_group(name: str, values: str, collection: str | None = None) -> SensorGroup:
     """Return a ``border_into`` group of WCSim tubes read by ``lumen:sensor`` with value set ``values``; its readout
-    gate is set at conversion (``Gated``). ``collection``: only the tubes of that WCSim collection (the id map's column
+    gate is set at conversion (``gated``). ``collection``: only the tubes of that WCSim collection (the id map's column
     ``collection``); None: every tube."""  # noqa: D205, D209
     return SensorGroup(name, rule="border_into", lv_pattern=f"^{SENSOR_LV}", values=values,
                        where=None if collection is None else {"collection": collection})  # fmt: skip
 
 
-@dataclasses.dataclass(frozen=True)
-class Gated:
-    """A WCSim detector's recipe as its package entry holds it: called with its GDML at conversion (the package's
-    ``prepare``), it returns ``recipe`` with every group's readout gate ``readout_gate(gdml)``."""  # noqa: D205, D209
-
-    recipe: Recipe
-
-    @property
-    def name(self) -> str:
-        """The recipe's name."""
-        return self.recipe.name
-
-    @property
-    def detector_volume(self) -> str:
-        """The recipe's detector volume."""
-        return self.recipe.detector_volume
-
-    def __call__(self, gdml, inputs=None) -> Recipe:
-        """Return the recipe with its groups' readout gate computed from the GDML's detector volume."""
-        gate = readout_gate(gdml, self.recipe.detector_volume)
-        groups = tuple(dataclasses.replace(g, readout={**(g.readout or {}), "gate": gate}) for g in self.recipe.groups)
-        return dataclasses.replace(self.recipe, groups=groups)
+def gated(recipe: Recipe, gdml, inputs) -> Recipe:
+    """Return the recipe with every group's readout gate ``readout_gate(gdml)``, from the GDML's detector volume."""
+    gate = readout_gate(gdml, recipe.detector_volume)
+    groups = tuple(dataclasses.replace(g, readout={**(g.readout or {}), "gate": gate}) for g in recipe.groups)
+    return dataclasses.replace(recipe, groups=groups)
 
 
-def recipe(name: str, values, detector_volume: str = DETECTOR, decisions=(), inputs=(), **kw) -> Gated:
-    """Return a WCSim detector's recipe (``Gated``: its readout gate set from its GDML at conversion); ``values`` is
+def recipe(name: str, values, detector_volume: str = DETECTOR, decisions=(), inputs=(), **kw) -> MadeRecipe:
+    """Return a WCSim detector's recipe, its readout gate set from its GDML at conversion (``gated``); ``values`` is
     its PMTs' value set (``lumen:sensor``) read in one group (``pmt_group``), or its sensor groups. Every recipe
     records G4OpWLS's profile as WCSim runs it (``wls_exponential``)."""  # noqa: D205, D209
     groups = (pmt_group("pmt", values),) if isinstance(values, str) else tuple(values)
-    return Gated(Recipe(name=name, detector_volume=detector_volume, groups=groups,
-                        decisions=(wls_exponential, *decisions), inputs=tuple(inputs), **kw))  # fmt: skip
+    return MadeRecipe(Recipe(name=name, detector_volume=detector_volume, groups=groups,
+                             decisions=(wls_exponential, *decisions), inputs=tuple(inputs), **kw), gated)  # fmt: skip
 
 
 def collection_columns(df, paths, inputs) -> dict:
