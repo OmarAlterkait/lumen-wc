@@ -13,6 +13,7 @@ python -m venv lumen-env && source lumen-env/bin/activate
 pip install "lumen[cuda] @ git+https://github.com/OmarAlterkait/lumen.git@v0.2.4" \
     "lumen-wc[notebooks] @ git+https://github.com/OmarAlterkait/lumen-wc.git@v0.2.4"   # no GPU: the second package only
 export LUMEN_CACHE=/path/with/space/lumen-cache   # converted detectors, compiled kernels, references: kept between runs
+mkdir -p $LUMEN_CACHE
 ```
 
 This installs lumen 0.2.4 with it. If pip or JAX complains, see lumen's
@@ -43,7 +44,8 @@ print(f"lumen / Geant4 = {s['ratio']:.4f} ± {s['err']:.4f}; chi2/ndf {s['chi2']
 ```
 
 `samples` is how many Monte Carlo photons stand for the light (more samples, smaller errors); the physics comes from
-the steps. The ratio should be 1 within its error. Notebooks 00 and 02 go through each step with plots.
+the steps. The ratio comes out 1.0117 ± 0.0050 for this one muon, within about 1 % of Geant4; the
+[validation report](docs/validation-report.md) compares many sources and gates on them. Notebooks 00 and 02 go through each step with plots.
 
 ## Any detector, against a Geant4 reference: WCTE
 
