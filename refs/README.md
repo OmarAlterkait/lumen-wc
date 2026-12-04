@@ -12,6 +12,7 @@ python -m lumen.compare reference build sk-g4ref-export wcsim-sk --package lumen
 |---|---|---|---|
 | `sk-`, `wcte-`, `hk-`, `iwcd-g4ref-export` | g4ref (lumen's `src/lumen/compare/g4ref.cc`, Geant4 10.7.4), `--wcsim-hits`, sensors `^InteriorWCPMT` | the detector's overlap-free export (`python -m lumen.compare export`); written as it is, so no run on the original | `src/lumen_wc/sources/<det>.cfg` |
 | `annie-`, `hk-id-`, `hk-od-g4ref-export` and their `-original` | the same (`hk-od`: `--wls-profile exponential`, WCSim's G4OpWLS profile) | the export, which cut overlaps; and the original GDML the detector is converted from, its run reported beside the export's (the same seed: paired photon for photon) | the same |
+| `sk-`, `wcte-g4ref-events-export` (the `events` checks `sk_events`, `wcte_events`) | g4ref, `--wcsim-hits --cherenkov`, one particle-gun event per row | the export | `src/lumen_wc/sources/<det>_events.json` (lumen's `tools/g4ref/events.py table`): 100 mu- and 100 e- each, Super-K 600 MeV in r < 14.9 m, \|z\| < 16.1 m (seeds 31, 32), WCTE 300 MeV in r < 1.0 m, \|y\| < 0.85 m (seeds 41, 42), isotropic |
 | `wcsim-sk`, `wcsim-wcte`, `wcsim-hk`, `wcsim-iwcd`, `wcsim-hk-id`, `wcsim-hk-od` | WCSim e2dc7a48 in lumen-sim (Geant4 10.7.4; `lumen_wc.wcsim_tool`): `src/lumen_wc/wcsim_run/macros/<macro>.mac`, no QE, no collection efficiency, no dark noise, true hits of trigger 0 read by `wcsim_run/dump_hits.C` | WCSim's own | the same |
 
 Fixed inputs, not rebuilt (each file's sha256 in the manifest):

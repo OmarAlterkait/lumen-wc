@@ -163,6 +163,22 @@ def test_every_detector_s_mc_gate_entry_names_its_keys_and_sources():
     assert not any(p.startswith("mc-gate-") for p in m["products"])  # nothing stored
 
 
+def test_hk_od_s_gate_and_gradient_entries_trace_the_outer_detector():
+    """hk_od's inner detector is hk_id's, which hk_id's entries test: hk_od's gradients entry (the MC gate's photons
+    too) starts every photon in the OD water (sources/hkod.cfg: r 33.021-34.021 m and |z| < 33.497 m, or |z|
+    33.497-35.497 m; about WCBarrel's centre, the tank's), and its MC gate entry differentiates the OD's Tyvek and WLS
+    plates."""
+    m = json.loads(Path(REFERENCES).read_text())["checks"]
+    g = next(e for e in m["gradients"] if e["name"] == "hk_od")
+    assert g["volume"] == "WCBarrel"
+    for x, y, z in g["sources"]:
+        r = np.hypot(x, y)
+        assert (33.021 < r < 34.021 and abs(z) < 33.497) or (33.497 < abs(z) < 35.497 and r < 34.021), (x, y, z)
+    keys = next(e for e in m["mc"] if e["name"] == "hk_od")["keys"]
+    assert {"surfaces/WaterTyInwallCellSurface/REFLECTIVITY", "surfaces/WaterTyOutwallCellSurface/REFLECTIVITY",
+            "materials/WLS_PVT/WLSABSLENGTH"} <= set(keys)  # fmt: skip
+
+
 # the tubes of each detector's WCSim e2dc7a48 run (lumen-wc 0.2.0's products: their sensors), and the sha256 of the GDML
 # each held: WCSim's export, which the shipped file is the repaired copy of
 WCSIM_TUBES = {"hk": 19620, "iwcd": 6992}
@@ -249,3 +265,29 @@ def test_wcsim_runs_the_od_tyvek_its_gdml_was_exported_with(recipe):
         ref = re.search(rf'name="WaterTy{wall}CellSurface[^"]*".*?name="REFLECTIVITY" ref="([^"]+)"', gdml, re.S)[1]
         peaks.append(max(float(v) for v in re.search(rf'name="{ref}" values="([^"]+)"', gdml)[1].split()[1::2]))
     assert tuple(peaks) == OD_TYVEK[tuning], (recipe, tuning, peaks)
+
+
+def test_the_events_checks_gate_on_g4ref_gun_events_of_muons_and_electrons():
+    """Super-K's and WCTE's events checks read Geant4 events of a table run on the export (g4ref, Cherenkov light,
+    WCSim's hit), which gate; each table holds 100 mu- and 100 e- (Super-K 600 MeV, WCTE 300 MeV), each row a gun
+    event."""
+    from lumen.compare import event, recipes, references
+
+    m = (REFERENCES,)
+    entries = {e["name"]: e for e in json.loads(Path(REFERENCES).read_text())["checks"]["events"]}
+    assert set(entries) == {"sk_events", "wcte_events"}
+    mev = {"sk": 600.0, "wcte": 300.0}
+    for n, e in entries.items():
+        assert references.gated("events", references.spec("events", n, m), m), n
+        assert e["lights"] == ["cherenkov"] and set(e["lights"]) <= set(event.LIGHTS) and e["samples"] > 0, n
+        r = recipes.recipe(e["reference"], m)
+        assert r["tool"] == "g4ref" and r["detector"] == e["detector"] and r["geometry"] == "export"
+        assert "sources" not in r and {"--cherenkov", "--wcsim-hits"} <= set(r["flags"]), n
+        rows = json.loads((Path(REFERENCES).parent / r["events"]).read_text())["rows"]
+        kinds = {}
+        for row in rows:
+            kinds[(row["particle"], row["mev"])] = kinds.get((row["particle"], row["mev"]), 0) + 1
+            assert set(row) == {"name", "particle", "mev", "vertex_m", "direction", "seed"}
+            assert abs(np.linalg.norm(row["direction"]) - 1) < 1e-6
+        d = e["detector"]
+        assert kinds == {("mu-", mev[d]): 100, ("e-", mev[d]): 100} and len({row["name"] for row in rows}) == 200
