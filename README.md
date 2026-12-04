@@ -1,85 +1,95 @@
 # lumen-wc
 
-lumen for water Cherenkov detectors (WCSim: Super-K, WCTE, ANNIE, Hyper-K, IWCD).
-
-Owns: WCSim recipes (sensor groups, detector volume, inputs), WCSim PMT sensor data with provenance, repaired GDMLs with provenance, reference numbers and the comparisons with WCSim and Geant4, built on lumen.compare.
+[lumen](https://github.com/OmarAlterkait/lumen) for water Cherenkov detectors: Super-Kamiokande, WCTE, ANNIE,
+Hyper-K and IWCD, as WCSim builds them. It holds each detector's recipe and GDML, WCSim's PMT values (each with its
+source) and the comparisons with Geant4 and WCSim.
 
 ## Install
 
-lumen-wc needs Linux and Python 3.10 to 3.13 (`python3 --version`; where the system's is older, `uv python install
-3.12` or a conda environment gives one). In a fresh virtual environment:
+Linux, Python 3.10 to 3.13 and, for full speed, an NVIDIA GPU with a CUDA 12 driver. In a fresh environment:
 
 ```bash
-# without a GPU
-pip install "lumen-wc[notebooks] @ git+https://github.com/OmarAlterkait/lumen-wc.git@v0.2.4"
-# with an NVIDIA GPU (CUDA 12 driver): lumen's cuda extra too, in the same call
+python -m venv lumen-env && source lumen-env/bin/activate
 pip install "lumen[cuda] @ git+https://github.com/OmarAlterkait/lumen.git@v0.2.4" \
-    "lumen-wc[notebooks] @ git+https://github.com/OmarAlterkait/lumen-wc.git@v0.2.4"
-# the notebooks, the tests and refs/ are in the repository, not the package: clone the same release
-git clone --branch v0.2.4 https://github.com/OmarAlterkait/lumen-wc.git
-export LUMEN_CACHE=/path/with/space/lumen-cache   # converted detectors, compiled kernels, references: kept between jobs
+    "lumen-wc[notebooks] @ git+https://github.com/OmarAlterkait/lumen-wc.git@v0.2.4"   # no GPU: the second package only
+export LUMEN_CACHE=/path/with/space/lumen-cache   # converted detectors, compiled kernels, references: kept between runs
 ```
 
-This installs lumen 0.2.4 from its repository (lumen is not on PyPI; `pip install lumen` installs an unrelated
-package). lumen's cache defaults to the system's temporary directory, which on a cluster is often emptied after each
-job; pip's own cache goes to HOME (about 3 GB with `[cuda]`: set `PIP_CACHE_DIR`). The tests need the `test` extra
-too: `lumen-wc[notebooks,test]`. [Installing lumen](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/howto/install.md)
-covers the GPU and every cache. The detectors' inputs ship in this package, each with its source, sha256 and the command that rebuilds
-it (`src/lumen_wc/gdml/SOURCES.json`). The Geant4 and WCSim references the checks compare against are built by you,
-from this package's recipes, in lumen's lumen-sim image (`python -m lumen.compare reference build NAME --package
-lumen_wc`; lumen's [references how-to](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/howto/references.md)),
-into `LUMEN_DATA`, or `data` under lumen's cache root (`LUMEN_CACHE`) when it is unset. Fetched on first use from this
-repository's release assets and checked by sha256: the notebooks' two Geant4 events (1.3 MB) and ANNIE's WCSim
-reference (5.3 MB, the one reference no recipe in lumen-sim rebuilds: `refs/README.md`); `LUMEN_ASSETS` names a mirror
-of them (a base URL, `file://` too).
+This installs lumen 0.2.4 with it. If pip or JAX complains, see lumen's
+[install page](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/howto/install.md#when-it-fails).
 
-### With the container
+## Quick start: a muon in Super-K, against Geant4
 
-lumen's image holds everything lumen needs (JAX, tallymap, a compiler, jupyter) but not lumen: the two clones are the
-code ([images.md](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/howto/images.md)).
+Geant4 tracked a 600 MeV muon through Super-K and saved its charged steps and the photon hits it recorded (a 1.3 MB
+file from this repository's release, fetched and checked on first use). lumen makes Cherenkov light from the same
+steps and compares its expected hits with Geant4's, PMT by PMT:
+
+```python
+import lumen
+import lumen_wc
+from lumen.compare import event, references
+
+det = lumen.load(lumen.convert("lumen_wc:sk", out="sk.lumen", overwrite=True))   # the detector file, once
+files = references.product("g4ref-events-wc-933e631d", extra=[lumen_wc.REFERENCES])  # the Geant4 events
+muon = event.read(files / "sk_mu600.npz")
+
+light = event.simulate(det, muon, samples=2**18, seed=0)           # the Cherenkov light of every step
+pe = lumen.readout.pe(light, det.params())
+print(f"{float(pe.sum()):.0f} photoelectrons on {pe.shape[0]} PMTs")
+
+res = event.compare(det, muon, samples=2**18, seed=0)               # lumen's expected hits against Geant4's
+s = res["summary"]
+print(f"lumen / Geant4 = {s['ratio']:.4f} ± {s['err']:.4f}; chi2/ndf {s['chi2'] / s['ndf']:.2f} over {s['ndf']} PMTs")
+```
+
+`samples` is how many Monte Carlo photons stand for the light (more samples, smaller errors); the physics comes from
+the steps. The ratio should be 1 within its error. Notebooks 00 and 02 go through each step with plots.
+
+## Any detector, against a Geant4 reference: WCTE
+
+WCTE (and ANNIE, Hyper-K, IWCD) have no shipped Geant4 events. Their comparison reads a Geant4 reference that you
+build, on CPUs, in lumen's `lumen-sim` image (Geant4 10.7.4, g4ref and WCSim,
+[images](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/howto/images.md)):
 
 ```bash
-apptainer pull docker://ghcr.io/omaralterkait/lumen:0.2.4          # writes lumen_0.2.4.sif (3.6 GB)
+python -c 'import lumen; lumen.convert("lumen_wc:wcte", out="wcte.lumen", overwrite=True)'
+apptainer pull docker://ghcr.io/omaralterkait/lumen-sim:0.2.4      # 4.9 GB, once
 git clone --branch v0.2.4 https://github.com/OmarAlterkait/lumen.git
 git clone --branch v0.2.4 https://github.com/OmarAlterkait/lumen-wc.git
-apptainer exec --nv lumen_0.2.4.sif env PYTHONPATH=$PWD/lumen/src:$PWD/lumen-wc/src LUMEN_CACHE=$LUMEN_CACHE \
-    jupyter nbconvert --to notebook --execute --output-dir out lumen-wc/notebooks/00_quickstart.ipynb
+apptainer exec lumen-sim_0.2.4.sif env PYTHONPATH=lumen/src:lumen-wc/src \
+    python -m lumen.compare reference build wcte-g4ref-export --package lumen_wc --chunks 0-13 --jobs $(nproc)
+python -m lumen.compare charge wcte_g4 --package lumen_wc --detector-file wcte.lumen --photons-factor 0.1   # a GPU
 ```
 
-## Start here
+The check prints one row per quantity (the total light ratio, per-sensor agreement, timing) with pass, fail or
+reported, and writes its record to `./validation`. The reference goes into `$LUMEN_CACHE/data` (`LUMEN_DATA`), where
+the check finds it. `python -m lumen.compare list --package lumen_wc` lists every check (`wcte` compares with WCSim:
+build `wcsim-wcte` too); [the CLI page](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/reference/cli.md)
+lists every command.
 
-Five notebooks in `notebooks/` of the clone, with Super-K as the running example. They need the `notebooks` extra (above).
-00 to 03 also run on a CPU: on 48 cores (AMD EPYC 7713) with empty caches, 00 took 2 minutes, 01 half a minute, 02 2
-minutes and 03 45 minutes; 04, a fit with 20 toys, is for a GPU (26 minutes on an A100; not timed on a CPU). On an A100-40GB
-with empty caches the five take about 38 minutes, most of it 03 (8
-minutes) and 04 (26 minutes). Section 2 of notebook 02 compares against Geant4 and WCSim references you build in the
-lumen-sim image, on CPUs; until they are built its cells print the commands (`sk-g4ref-export wcsim-sk --chunks 0-9`
-and `wcte-g4ref-export wcsim-wcte --chunks 0-13`, a tenth of each: 4 minutes on 28 cores, then notebook 02 takes 3.5 minutes). `LUMEN_NOTEBOOKS` names where the notebooks put the converted detector (default `./lumen-notebooks`).
+## Notebooks
 
-| Notebook | What it shows |
-|---|---|
-| [`00_quickstart`](notebooks/00_quickstart.ipynb) | a muon and an electron from Geant4 steps, simulated: charge and time per sensor, event displays |
-| [`01_convert`](notebooks/01_convert.ipynb) | the GDML and the recipe to a detector file; the geometry and overlap checks; what the file holds |
-| [`02_compare_geant4`](notebooks/02_compare_geant4.ipynb) | the same steps through lumen and Geant4 and WCSim; the family's charge check |
-| [`03_gradients`](notebooks/03_gradients.ipynb) | what a derivative of a run is; forward mode against finite differences; the Cramér-Rao bound; a 2D loss landscape |
-| [`04_calibrate`](notebooks/04_calibrate.ipynb) | three optical parameters fitted by gradient steps and by Fisher scoring; their uncertainty, a profile scan, coverage over toys |
+Five notebooks in `notebooks/` of the repository (clone it as above), Super-K as the running example.
+`LUMEN_NOTEBOOKS` names where they put the converted detector (default `./lumen-notebooks`).
 
-With the `test` extra, `pytest tests/test_notebooks.py` runs them all end to end (skipped without a GPU).
+| Notebook | What it shows | Time: 48 CPU cores (A100) |
+|---|---|---|
+| [`00_quickstart`](notebooks/00_quickstart.ipynb) | a muon and an electron from Geant4 steps: charge and time per PMT, event displays | 2 min |
+| [`01_convert`](notebooks/01_convert.ipynb) | the GDML and the recipe to a detector file; the geometry and overlap checks | 0.5 min |
+| [`02_compare_geant4`](notebooks/02_compare_geant4.ipynb) | the same steps through lumen, Geant4 and WCSim; the charge checks of Super-K and WCTE | 2 min |
+| [`03_gradients`](notebooks/03_gradients.ipynb) | derivatives of a run against finite differences; the Cramér-Rao bound; a loss landscape | 45 min (8 min) |
+| [`04_calibrate`](notebooks/04_calibrate.ipynb) | three optical parameters fitted; their uncertainty, a profile scan, coverage over toys | GPU only (26 min) |
 
-| Path | What |
-|---|---|
-| `src/lumen_wc/wcsim.py` | the recipes; `lumen_wc.DETECTORS` names each one's GDML, `lumen.convert("lumen_wc:NAME", out=...)` converts it |
-| `src/lumen_wc/gdml/`, `inputs.py` | every detector's GDML (Super-K, WCTE, ANNIE, Hyper-K, IWCD), the repaired copy of WCSim's export, xz with its source, sha256 and rebuild (`SOURCES.json`; `docs/hyperk.md`), decompressed and checked at conversion (`lumen_wc.prepare`: lumen's one input pipeline, `lumen.inputs.package`) |
-| `src/lumen_wc/sensor_values/` | the PMT value sets, `lumen_wc:<set>` (written by `tools/transcribe.py`) |
-| `src/lumen_wc/references.json` | the reference manifest of the comparisons (`python -m lumen.compare charge|geometry|gradients NAME --package lumen_wc`) |
-| `docs/detectors.md`, `docs/hyperk.md`, `docs/validation-report.md` | the detectors; Hyper-K and IWCD; the comparisons' report |
-| `refs/` | how every reference is made (`README.md`: the recipes, built with `python -m lumen.compare reference build` in lumen-sim) and the WCSim patches the shipped GDMLs were exported with |
-| `notebooks/` | the user notebooks (Start here, above) |
-| `tests/` | the recipes', value sets' and references' tests (`pytest`) |
+Section 2 of notebook 02 needs a tenth of Super-K's and WCTE's references; until they are built its cells print the
+commands (`sk-g4ref-export wcsim-sk --chunks 0-9` and `wcte-g4ref-export wcsim-wcte --chunks 0-13`, 4 minutes on 28
+cores).
 
-What runs where: `pytest` here needs no GPU except the notebooks. The MC gate (`python -m lumen.compare gate --package
-lumen_wc [NAME ...] [--base REF]`: lumen's latest release tag, or REF, installed with its own pinned dependencies in an
-isolated environment, and the working tree, each converting the detectors with the recipes and running the same photons
-and seeds on the same GPU, compared bit for bit; a change meant to alter outputs fails it by design and is validated by
-the charge and gradient checks), the gradient gates on 64 seeds and the comparisons with WCSim and Geant4 need a GPU;
-they run on a GPU host before a release, not on GitHub.
+## More
+
+- [The detectors](docs/detectors.md): every recipe, its GDML and its PMT values; [Hyper-K and IWCD](docs/hyperk.md).
+- [The validation report](docs/validation-report.md): every comparison with Geant4 and WCSim.
+- [How each reference is made](refs/README.md), and the WCSim patches the GDMLs were exported with.
+- Without pip, in lumen's container image: [images](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/howto/images.md#use-them).
+- lumen's [documentation](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/index.md): the API, errors,
+  parameters, the container images.
+- Working on this repository: [AGENTS.md](AGENTS.md).
