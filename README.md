@@ -11,23 +11,23 @@ lumen-wc needs Linux and Python 3.10 to 3.13 (`python3 --version`; where the sys
 
 ```bash
 # without a GPU
-pip install "lumen-wc[notebooks] @ git+https://github.com/OmarAlterkait/lumen-wc.git@v0.2.3"
+pip install "lumen-wc[notebooks] @ git+https://github.com/OmarAlterkait/lumen-wc.git@v0.2.4"
 # with an NVIDIA GPU (CUDA 12 driver): lumen's cuda extra too, in the same call
-pip install "lumen[cuda] @ git+https://github.com/OmarAlterkait/lumen.git@v0.2.3" \
-    "lumen-wc[notebooks] @ git+https://github.com/OmarAlterkait/lumen-wc.git@v0.2.3"
+pip install "lumen[cuda] @ git+https://github.com/OmarAlterkait/lumen.git@v0.2.4" \
+    "lumen-wc[notebooks] @ git+https://github.com/OmarAlterkait/lumen-wc.git@v0.2.4"
 # the notebooks, the tests and refs/ are in the repository, not the package: clone the same release
-git clone --branch v0.2.3 https://github.com/OmarAlterkait/lumen-wc.git
+git clone --branch v0.2.4 https://github.com/OmarAlterkait/lumen-wc.git
 export LUMEN_CACHE=/path/with/space/lumen-cache   # converted detectors, compiled kernels, references: kept between jobs
 ```
 
-This installs lumen 0.2.3 from its repository (lumen is not on PyPI; `pip install lumen` installs an unrelated
+This installs lumen 0.2.4 from its repository (lumen is not on PyPI; `pip install lumen` installs an unrelated
 package). lumen's cache defaults to the system's temporary directory, which on a cluster is often emptied after each
 job; pip's own cache goes to HOME (about 3 GB with `[cuda]`: set `PIP_CACHE_DIR`). The tests need the `test` extra
-too: `lumen-wc[notebooks,test]`. [Installing lumen](https://github.com/OmarAlterkait/lumen/blob/v0.2.3/docs/howto/install.md)
+too: `lumen-wc[notebooks,test]`. [Installing lumen](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/howto/install.md)
 covers the GPU and every cache. The detectors' inputs ship in this package, each with its source, sha256 and the command that rebuilds
 it (`src/lumen_wc/gdml/SOURCES.json`). The Geant4 and WCSim references the checks compare against are built by you,
 from this package's recipes, in lumen's lumen-sim image (`python -m lumen.compare reference build NAME --package
-lumen_wc`; lumen's [references how-to](https://github.com/OmarAlterkait/lumen/blob/v0.2.3/docs/howto/references.md)),
+lumen_wc`; lumen's [references how-to](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/howto/references.md)),
 into `LUMEN_DATA`, or `data` under lumen's cache root (`LUMEN_CACHE`) when it is unset. Fetched on first use from this
 repository's release assets and checked by sha256: the notebooks' two Geant4 events (1.3 MB) and ANNIE's WCSim
 reference (5.3 MB, the one reference no recipe in lumen-sim rebuilds: `refs/README.md`); `LUMEN_ASSETS` names a mirror
@@ -36,13 +36,13 @@ of them (a base URL, `file://` too).
 ### With the container
 
 lumen's image holds everything lumen needs (JAX, tallymap, a compiler, jupyter) but not lumen: the two clones are the
-code ([images.md](https://github.com/OmarAlterkait/lumen/blob/v0.2.3/docs/howto/images.md)).
+code ([images.md](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/howto/images.md)).
 
 ```bash
-apptainer pull docker://ghcr.io/omaralterkait/lumen:0.2.3          # writes lumen_0.2.3.sif (3.6 GB)
-git clone --branch v0.2.3 https://github.com/OmarAlterkait/lumen.git
-git clone --branch v0.2.3 https://github.com/OmarAlterkait/lumen-wc.git
-apptainer exec --nv lumen_0.2.3.sif env PYTHONPATH=$PWD/lumen/src:$PWD/lumen-wc/src LUMEN_CACHE=$LUMEN_CACHE \
+apptainer pull docker://ghcr.io/omaralterkait/lumen:0.2.4          # writes lumen_0.2.4.sif (3.6 GB)
+git clone --branch v0.2.4 https://github.com/OmarAlterkait/lumen.git
+git clone --branch v0.2.4 https://github.com/OmarAlterkait/lumen-wc.git
+apptainer exec --nv lumen_0.2.4.sif env PYTHONPATH=$PWD/lumen/src:$PWD/lumen-wc/src LUMEN_CACHE=$LUMEN_CACHE \
     jupyter nbconvert --to notebook --execute --output-dir out lumen-wc/notebooks/00_quickstart.ipynb
 ```
 
