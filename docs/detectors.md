@@ -68,7 +68,6 @@ Geant4 application). lumen's charge is 1.0761 ± 0.0015 times WCSim's there; aga
 
 ## Comparisons
 
-`python -m lumen.compare charge|geometry|gradients NAME --package lumen_wc --detector-file NAME.lumen` runs lumen's
-checks (`lumen.compare`) with this package's reference manifest (`src/lumen_wc/references.json`); the records make `docs/validation-report.md`
-(`python -m lumen.compare report`); the references are built from the manifest's recipes in lumen's lumen-sim image
-(`python -m lumen.compare reference build`; `refs/README.md` says what each recipe runs). These, and the gradient gates on 64 seeds, need a GPU and run before a release, not in CI.
+The README shows a comparison end to end; lumen's [CLI page](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/reference/cli.md)
+lists every check (`python -m lumen.compare ... --package lumen_wc`), and [refs/README.md](../refs/README.md) what each
+reference runs and how to build it.

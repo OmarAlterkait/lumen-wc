@@ -8,6 +8,14 @@ python -m lumen.compare reference list --package lumen_wc
 python -m lumen.compare reference build sk-g4ref-export wcsim-sk --package lumen_wc --jobs 32
 ```
 
+The `events` checks' references are built the same way, not downloaded. Each chunk of an events recipe is one
+Geant4 event (a row of its events table), so `--chunks` picks how many events; the check runs on the events built:
+
+```bash
+python -m lumen.compare reference build sk-g4ref-events-export --package lumen_wc --chunks 0-9 --jobs 32   # lumen-sim
+python -m lumen.compare events sk_events --package lumen_wc --detector-file sk.lumen                       # a GPU
+```
+
 | Recipes | Tool | Geometry | Sources |
 |---|---|---|---|
 | `sk-`, `wcte-`, `hk-`, `iwcd-g4ref-export` | g4ref (lumen's `src/lumen/compare/g4ref.cc`, Geant4 10.7.4), `--wcsim-hits`, sensors `^InteriorWCPMT` | the detector's overlap-free export (`python -m lumen.compare export`); written as it is, so no run on the original | `src/lumen_wc/sources/<det>.cfg` |
