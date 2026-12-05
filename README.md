@@ -78,15 +78,18 @@ lists every command.
 Five notebooks in `notebooks/` of the repository (clone it as above), Super-K as the running example.
 `LUMEN_NOTEBOOKS` names where they put the converted detector (default `./lumen-notebooks`).
 
-| Notebook | What it shows | 48 CPU cores | RTX 2080 Ti (11 GB) | A100 |
-|---|---|---|---|---|
-| [`00_quickstart`](notebooks/00_quickstart.ipynb) | a muon and an electron from Geant4 steps: charge and time per PMT, event displays | 2 min | 2.5 min | |
-| [`01_convert`](notebooks/01_convert.ipynb) | the GDML and the recipe to a detector file; the geometry and overlap checks | 0.5 min | 0.5 min | |
-| [`02_compare_geant4`](notebooks/02_compare_geant4.ipynb) | the same steps through lumen, Geant4 and WCSim; the charge checks of Super-K and WCTE | 5 min | 4 min | |
-| [`03_gradients`](notebooks/03_gradients.ipynb) | derivatives of a run against finite differences; the Cramér-Rao bound; a loss landscape | 43 min | 17 min | 8 min |
-| [`04_calibrate`](notebooks/04_calibrate.ipynb) | three optical parameters fitted; their uncertainty, a profile scan, coverage over toys | GPU only | 59 min | 26 min |
+| Notebook | What it shows | Minutes: 48 CPU cores | RTX 2080 Ti | A100 | H200 |
+|---|---|---|---|---|---|
+| [`00_quickstart`](notebooks/00_quickstart.ipynb) | a muon and an electron from Geant4 steps: charge and time per PMT, event displays | 2 | 2.8 | 1.9 | 1.0 |
+| [`01_convert`](notebooks/01_convert.ipynb) | the GDML and the recipe to a detector file; the geometry and overlap checks | 0.5 | 0.6 | 0.4 | 0.2 |
+| [`02_compare_geant4`](notebooks/02_compare_geant4.ipynb) | the same steps through lumen, Geant4 and WCSim; the charge checks of Super-K and WCTE | 2 | 2.1 | 1.3 | 1.0 |
+| [`03_gradients`](notebooks/03_gradients.ipynb) | derivatives of a run against finite differences; the Cramér-Rao bound; a loss landscape | 45 | 18 | 8.9 | 6.5 |
+| [`04_calibrate`](notebooks/04_calibrate.ipynb) | three optical parameters fitted; their uncertainty, a profile scan, coverage over toys | GPU only | 37 | 18 | 14 |
 
-Times with empty caches and notebook 02's references built (blank: not measured). Section 2 of notebook 02 needs a tenth of Super-K's and WCTE's references; until they are built its cells print the
+The GPU columns are measured with lumen 0.2.4, the notebooks in order from empty caches (compilation included);
+the CPU column was not measured again for this release.
+
+Section 2 of notebook 02 needs a tenth of Super-K's and WCTE's references; until they are built its cells print the
 commands (`sk-g4ref-export wcsim-sk --chunks 0-9` and `wcte-g4ref-export wcsim-wcte --chunks 0-13`, 4 minutes on 28
 cores).
 
