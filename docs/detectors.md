@@ -37,6 +37,11 @@ that enters an LAPPD is never detected, and the derivative with respect to the L
 (`surfaces/GlassCathodeSurface/TRANSMITTANCE`) is exactly 0: more transmission only sends light where nothing counts
 it. The gradient check reports this parameter as "zero"; this is correct for this sensor set, not a bug.
 
+ANNIE's front end records each photoelectron as its own hit (`frontend/window_ns` 0, WCSim's `DoPhotonIntegration`
+false), so its readout handles many more hits than the other detectors': for a flash of 1e7 photons, about a million.
+Sampling an event and the derivative of `hits_nll` over its four groups took 600 s on an RTX 2080 Ti and 37 min on
+32 CPU cores, against 1.5 to 4 min for the other detectors.
+
 ## Where the GDML comes from
 
 Every detector's GDML ships in the package, so a conversion reads nothing else: the repaired copies (`python -m

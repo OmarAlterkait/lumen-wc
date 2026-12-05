@@ -26,11 +26,14 @@ file from this repository's release, fetched and checked on first use). lumen ma
 steps and compares its expected hits with Geant4's, PMT by PMT:
 
 ```python
+from pathlib import Path
+
 import lumen
 import lumen_wc
 from lumen.compare import event, references
 
-det = lumen.load(lumen.convert("lumen_wc:sk", out="sk.lumen", overwrite=True))   # the detector file, once
+path = Path("sk.lumen")                                              # the detector file, converted once
+det = lumen.load(path if path.exists() else lumen.convert("lumen_wc:sk", out=path))
 files = references.product("g4ref-events-wc-933e631d", extra=[lumen_wc.REFERENCES])  # the Geant4 events
 muon = event.read(files / "sk_mu600.npz")
 
@@ -75,15 +78,15 @@ lists every command.
 Five notebooks in `notebooks/` of the repository (clone it as above), Super-K as the running example.
 `LUMEN_NOTEBOOKS` names where they put the converted detector (default `./lumen-notebooks`).
 
-| Notebook | What it shows | Time: 48 CPU cores (A100) |
-|---|---|---|
-| [`00_quickstart`](notebooks/00_quickstart.ipynb) | a muon and an electron from Geant4 steps: charge and time per PMT, event displays | 2 min |
-| [`01_convert`](notebooks/01_convert.ipynb) | the GDML and the recipe to a detector file; the geometry and overlap checks | 0.5 min |
-| [`02_compare_geant4`](notebooks/02_compare_geant4.ipynb) | the same steps through lumen, Geant4 and WCSim; the charge checks of Super-K and WCTE | 2 min |
-| [`03_gradients`](notebooks/03_gradients.ipynb) | derivatives of a run against finite differences; the Cramér-Rao bound; a loss landscape | 45 min (8 min) |
-| [`04_calibrate`](notebooks/04_calibrate.ipynb) | three optical parameters fitted; their uncertainty, a profile scan, coverage over toys | GPU only (26 min) |
+| Notebook | What it shows | 48 CPU cores | RTX 2080 Ti (11 GB) | A100 |
+|---|---|---|---|---|
+| [`00_quickstart`](notebooks/00_quickstart.ipynb) | a muon and an electron from Geant4 steps: charge and time per PMT, event displays | 2 min | 2.5 min | |
+| [`01_convert`](notebooks/01_convert.ipynb) | the GDML and the recipe to a detector file; the geometry and overlap checks | 0.5 min | 0.5 min | |
+| [`02_compare_geant4`](notebooks/02_compare_geant4.ipynb) | the same steps through lumen, Geant4 and WCSim; the charge checks of Super-K and WCTE | 5 min | 4 min | |
+| [`03_gradients`](notebooks/03_gradients.ipynb) | derivatives of a run against finite differences; the Cramér-Rao bound; a loss landscape | 43 min | 17 min | 8 min |
+| [`04_calibrate`](notebooks/04_calibrate.ipynb) | three optical parameters fitted; their uncertainty, a profile scan, coverage over toys | GPU only | 59 min | 26 min |
 
-Section 2 of notebook 02 needs a tenth of Super-K's and WCTE's references; until they are built its cells print the
+Times with empty caches and notebook 02's references built (blank: not measured). Section 2 of notebook 02 needs a tenth of Super-K's and WCTE's references; until they are built its cells print the
 commands (`sk-g4ref-export wcsim-sk --chunks 0-9` and `wcte-g4ref-export wcsim-wcte --chunks 0-13`, 4 minutes on 28
 cores).
 
