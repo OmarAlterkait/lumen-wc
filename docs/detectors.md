@@ -66,10 +66,10 @@ transcribed set's note is not warned at load).
 Every gated row of the 0.2.4 checks (charge, Geant4 events, geometry and gradients; lumen 0.2.4, lumen-sim 0.2.4)
 passes, 308 of 308: the numbers are in [validation-report.md](validation-report.md).
 
-**ANNIE against WCSim.** ANNIE's WCSim runs on Geant4 10.1.3, which loses 7 to 8 % of the light reflected off the
-inner-structure frame where g4ref and lumen agree (a navigation difference of that Geant4 build, measured with a minimal
-Geant4 application). lumen's charge is 1.0761 ± 0.0015 times WCSim's there; against Geant4 10.7.4 on the same GDML it is
-0.99958 ± 0.00086. No reference is scaled to agree, so the WCSim row is reported, not gated.
+**ANNIE.** ANNIE is validated against Geant4 10.7.4 on the same GDML (`annie_g4`, lumen 0.99958 ± 0.00086 times
+g4ref in 0.2.4) and by its gradients check. It has no WCSim cross-check: ANNIE's WCSim runs on Geant4 10.1.3, which
+lumen-sim does not hold, and that build loses 7 to 8 % of the light reflected off the inner-structure frame where
+g4ref and lumen agree (a navigation difference of that Geant4 build, measured with a minimal Geant4 application).
 
 ## Comparisons
 
