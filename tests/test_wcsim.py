@@ -23,40 +23,28 @@ def _load(name):
     return testing.load_value_set(f"lumen_wc:{name}")
 
 
-def _numbered(d):
-    """The value set's fields a source or a choice must account for: every non-null top-level field, and each
-    numeric field of the front end."""
-    skip = {"schema", "model", "name", "readout", "provenance", "frontend"}
-    out = {k for k, v in d.items() if k not in skip and v is not None}
-    return out | {f"frontend/{k}" for k, v in d["frontend"].items() if not isinstance(v, str)}
-
-
 @pytest.mark.parametrize("name", SETS)
-def test_every_number_has_a_source_or_is_a_stated_choice(name):
-    """Each field is either transcribed (provenance.fields: file:line) or a stated choice of this package
-    (provenance.choices: the value and its reason), never both and never neither."""
-    d = json.loads((Path(str(resources.files("lumen_wc"))) / "sensor_values" / f"{name}.json").read_text())
-    fields, choices = d["provenance"]["fields"], d["provenance"]["choices"]
-    assert not set(fields) & set(choices)
-    assert _numbered(d) <= set(fields) | set(choices), _numbered(d) - set(fields) - set(choices)
-
-
-@pytest.mark.parametrize("name", SETS)
-def test_shipped_set_loads_with_provenance(name):
+def test_shipped_set_loads_each_number_sourced(name):
+    """Each set loads with its provenance; each number is transcribed (provenance.fields) or a stated choice
+    (provenance.choices), never both and never neither (lumen.testing.check_value_set)."""
     testing.check_value_set(f"lumen_wc:{name}")
 
 
-def test_unverified_timing_warns():
-    with pytest.warns(UserWarning, match="timing unverified"):
-        sensors.model_from_dict(
-            json.loads((Path(str(resources.files("lumen_wc"))) / "sensor_values/sk_r3600.json").read_text())
-        )
+def test_a_transcribed_sets_note_is_its_provenance_not_a_warning():
+    """A transcribed set loads without a warning (one at every lumen.load); its note stays in its provenance."""
+    import warnings
+
+    d = json.loads((Path(str(resources.files("lumen_wc"))) / "sensor_values/sk_r3600.json").read_text())
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        m = sensors.model_from_dict(d)
+    assert "timing unverified" in m.provenance["warning"]
 
 
 def test_sk_spe_and_threshold_reproduce_wcsim():
     """The SK set's SPE table is WCSim's rn1pe (mean 0.9993 pe) and its threshold gives WCSim's A_1 = 0.7390."""
     m = _load("sk_r3600")
-    mean, _ = m.charge.moments({"pdf": jnp.asarray(m.values["charge/pdf"])})
+    mean, _ = m.charge.moments({f: jnp.asarray(m.values[f"charge/{f}"]) for f in m.charge.fields()})
     np.testing.assert_allclose(float(mean), 0.99935, atol=2e-5)  # the SPE mean of WCSim's SK charge table
     v = m.split(m.defaults("pmt", 1), "pmt")
     v = {
@@ -91,11 +79,11 @@ def test_the_readout_gate_is_the_rule_on_the_detector_volume(name):
     """Each WCSim recipe's gate is computed at conversion from its GDML (wcsim.readout_gate: 950 ns after the trigger
     plus the detector volume's longest chord at the water's group speed, rounded up to 50 ns), on every timed group;
     the shipped GDMLs give HK 1400 ns (94 m), the realistic HK FD 1450 ns (98 m) and IWCD 1050 ns (12 m)."""
-    from lumen import DetectorEntry
-    from lumen_wc import inputs
+    from lumen import DetectorEntry, inputs
+    from lumen_wc import GDML_DIR
 
     entry = DETECTORS[name]
-    with inputs.gdml_file(entry.gdml) as gdml:
+    with inputs.gdml_file(entry.gdml, GDML_DIR) as gdml:
         made = entry.recipe(gdml, {})
     assert {name} == testing.check_readout_gates({name: DetectorEntry(recipe=made, gdml=entry.gdml)})
     assert {g.readout["gate"] for g in made.groups} == {(0.0, HK_GATES[name])}
@@ -115,13 +103,14 @@ def test_every_input_is_checked_by_one_rule(tmp_path):
     """Every file a conversion reads has a sha256 this package records; another file, or one with another sha256, is
     refused before anything reads it."""
     import lumen_wc
-    from lumen_wc import inputs
+    from lumen import inputs
+    from lumen_wc import GDML_DIR
 
     stray = tmp_path / "annie_v2.gdml"  # a shipped file's name, not where it ships
     stray.write_text("<gdml/>")
     with pytest.raises(inputs.InputError, match="records no sha256"), lumen_wc.prepare(wcsim.ANNIE, stray, {}):
         pass
-    assert lumen_wc.DETECTORS["annie"].gdml == inputs.GDML_DIR / "annie_v2.gdml.xz"  # every GDML ships (SOURCES.json)
+    assert lumen_wc.DETECTORS["annie"].gdml == GDML_DIR / "annie_v2.gdml.xz"  # every GDML ships (SOURCES.json)
     with pytest.raises(inputs.InputError, match="records no sha256"):
         lumen_wc.expected(tmp_path / "other.gdml")
 
@@ -159,6 +148,22 @@ def test_every_detector_s_mc_gate_entry_names_its_keys_and_sources():
     assert not any(p.startswith("mc-gate-") for p in m["products"])  # nothing stored
 
 
+def test_hk_od_s_gate_and_gradient_entries_trace_the_outer_detector():
+    """hk_od's inner detector is hk_id's, which hk_id's entries test: hk_od's gradients entry (the MC gate's photons
+    too) starts every photon in the OD water (sources/hkod.cfg: r 33.021-34.021 m and |z| < 33.497 m, or |z|
+    33.497-35.497 m; about WCBarrel's centre, the tank's), and its MC gate entry differentiates the OD's Tyvek and WLS
+    plates."""
+    m = json.loads(Path(REFERENCES).read_text())["checks"]
+    g = next(e for e in m["gradients"] if e["name"] == "hk_od")
+    assert g["volume"] == "WCBarrel"
+    for x, y, z in g["sources"]:
+        r = np.hypot(x, y)
+        assert (33.021 < r < 34.021 and abs(z) < 33.497) or (33.497 < abs(z) < 35.497 and r < 34.021), (x, y, z)
+    keys = next(e for e in m["mc"] if e["name"] == "hk_od")["keys"]
+    assert {"surfaces/WaterTyInwallCellSurface/REFLECTIVITY", "surfaces/WaterTyOutwallCellSurface/REFLECTIVITY",
+            "materials/WLS_PVT/WLSABSLENGTH"} <= set(keys)  # fmt: skip
+
+
 # the tubes of each detector's WCSim e2dc7a48 run (lumen-wc 0.2.0's products: their sensors), and the sha256 of the GDML
 # each held: WCSim's export, which the shipped file is the repaired copy of
 WCSIM_TUBES = {"hk": 19620, "iwcd": 6992}
@@ -180,27 +185,29 @@ def test_shipped_gdml_is_the_one_its_wcsim_reference_ran(name):
     import hashlib
     import lzma
 
-    from lumen_wc import inputs
+    from lumen import inputs
+    from lumen_wc import GDML_DIR
 
     gdml = DETECTORS[name].gdml
-    src = inputs.shipped()[gdml.name[: -len(".xz")]]
+    src = inputs.shipped(GDML_DIR)[gdml.name[: -len(".xz")]]
     data = lzma.open(gdml).read()
     assert len(data) == src["bytes"] and hashlib.sha256(data).hexdigest() == src["sha256"]
     assert src["commit"] == "e2dc7a48b1f83c74a541123542606a90d7b67a6f" and src["url"].endswith(src["commit"])
     assert src["export_sha256"] == WCSIM_EXPORT[name]
     assert "GROUPVEL" in src["repair"] and src["bytes"] - src["export_bytes"] == 3  # 3 inf -> 1e30
-    with inputs.gdml_file(gdml) as path:
+    with inputs.gdml_file(gdml, GDML_DIR) as path:
         assert path.name == f"{name}.gdml" and inputs.sha256(path) == src["sha256"]
 
 
 def test_a_changed_shipped_gdml_is_refused(tmp_path):
     import lzma
 
-    from lumen_wc import inputs
+    from lumen import inputs
+    from lumen_wc import GDML_DIR
 
     bad = tmp_path / "iwcd.gdml.xz"
     bad.write_bytes(lzma.compress(b"<gdml/>"))
-    with pytest.raises(inputs.InputError, match="sha256"), inputs.gdml_file(bad):
+    with pytest.raises(inputs.InputError, match="sha256"), inputs.gdml_file(bad, GDML_DIR):
         pass
 
 
@@ -245,3 +252,29 @@ def test_wcsim_runs_the_od_tyvek_its_gdml_was_exported_with(recipe):
         ref = re.search(rf'name="WaterTy{wall}CellSurface[^"]*".*?name="REFLECTIVITY" ref="([^"]+)"', gdml, re.S)[1]
         peaks.append(max(float(v) for v in re.search(rf'name="{ref}" values="([^"]+)"', gdml)[1].split()[1::2]))
     assert tuple(peaks) == OD_TYVEK[tuning], (recipe, tuning, peaks)
+
+
+def test_the_events_checks_gate_on_g4ref_gun_events_of_muons_and_electrons():
+    """Super-K's and WCTE's events checks read Geant4 events of a table run on the export (g4ref, Cherenkov light,
+    WCSim's hit), which gate; each table holds 100 mu- and 100 e- (Super-K 600 MeV, WCTE 300 MeV), each row a gun
+    event."""
+    from lumen.compare import event, recipes, references
+
+    m = (REFERENCES,)
+    entries = {e["name"]: e for e in json.loads(Path(REFERENCES).read_text())["checks"]["events"]}
+    assert set(entries) == {"sk_events", "wcte_events"}
+    mev = {"sk": 600.0, "wcte": 300.0}
+    for n, e in entries.items():
+        assert references.gated("events", references.spec("events", n, m), m), n
+        assert e["lights"] == ["cherenkov"] and set(e["lights"]) <= set(event.LIGHTS) and e["samples"] > 0, n
+        r = recipes.recipe(e["reference"], m)
+        assert r["tool"] == "g4ref" and r["detector"] == e["detector"] and r["geometry"] == "export"
+        assert "sources" not in r and {"--cherenkov", "--wcsim-hits"} <= set(r["flags"]), n
+        rows = json.loads((Path(REFERENCES).parent / r["events"]).read_text())["rows"]
+        kinds = {}
+        for row in rows:
+            kinds[(row["particle"], row["mev"])] = kinds.get((row["particle"], row["mev"]), 0) + 1
+            assert set(row) == {"name", "particle", "mev", "vertex_m", "direction", "seed"}
+            assert abs(np.linalg.norm(row["direction"]) - 1) < 1e-6
+        d = e["detector"]
+        assert kinds == {("mu-", mev[d]): 100, ("e-", mev[d]): 100} and len({row["name"] for row in rows}) == 200

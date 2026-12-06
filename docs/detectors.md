@@ -37,6 +37,11 @@ that enters an LAPPD is never detected, and the derivative with respect to the L
 (`surfaces/GlassCathodeSurface/TRANSMITTANCE`) is exactly 0: more transmission only sends light where nothing counts
 it. The gradient check reports this parameter as "zero"; this is correct for this sensor set, not a bug.
 
+ANNIE's front end records each photoelectron as its own hit (`frontend/window_ns` 0, WCSim's `DoPhotonIntegration`
+false), so its readout handles many more hits than the other detectors': for a flash of 1e7 photons, about a million.
+Sampling an event and the derivative of `hits_nll` over its four groups took 600 s on an RTX 2080 Ti and 37 min on
+32 CPU cores, against 1.5 to 4 min for the other detectors.
+
 ## Where the GDML comes from
 
 Every detector's GDML ships in the package, so a conversion reads nothing else: the repaired copies (`python -m
@@ -47,14 +52,19 @@ how to rebuild it (`refs/README.md`, "The shipped GDMLs"); see [hyperk.md](hyper
 
 What each recipe decides, and why, is in the module docstring of `lumen_wc.wcsim`. The value sets are written by
 `tools/transcribe.py` from WCSim's sources (WCSim e2dc7a4, ANNIE's WCSim e88314b). Every number is parsed from its source and cites its file and line (`provenance.fields`); a number lumen needs that
-no source gives (fit ranges, the charge histogram's grid, an efficiency or gain of 1) is a stated choice with its
+no source gives (fit ranges, the charge lattice's range, an efficiency or gain of 1) is a stated choice with its
 reason (`provenance.choices`), and the tests check that every field is one or the other. The validation report is
 regenerated after a change to the value sets or the recipes.
 
-## Validation summary (0.2.3)
+The timing of `sk_r3600`, `wcsim_r12199_02`, `wcsim_bl20_hqe` and ANNIE's four sets is not verified against
+measurements: their per-photoelectron time spread is WCSim's smear of a digit at 1 pe, applied per photoelectron. Each
+says so in its note (`provenance["warning"]`, read with `lumen.sensors.load_model("lumen_wc:sk_r3600").provenance`; a
+transcribed set's note is not warned at load).
 
-Every gated row of the 0.2.3 checks (charge, geometry and gradients; lumen 0.2.3, lumen-sim 0.2.3) passes, 292 of
-292: the numbers are in [validation-report.md](validation-report.md).
+## Validation summary (0.2.4)
+
+Every gated row of the 0.2.4 checks (charge, Geant4 events, geometry and gradients; lumen 0.2.4, lumen-sim 0.2.4)
+passes, 308 of 308: the numbers are in [validation-report.md](validation-report.md).
 
 **ANNIE against WCSim.** ANNIE's WCSim runs on Geant4 10.1.3, which loses 7 to 8 % of the light reflected off the
 inner-structure frame where g4ref and lumen agree (a navigation difference of that Geant4 build, measured with a minimal
@@ -63,7 +73,6 @@ Geant4 application). lumen's charge is 1.0761 ± 0.0015 times WCSim's there; aga
 
 ## Comparisons
 
-`python -m lumen.compare charge|geometry|gradients NAME --package lumen_wc --detector-file NAME.lumen` runs lumen's
-checks (`lumen.compare`) with this package's reference manifest (`src/lumen_wc/references.json`); the records make `docs/validation-report.md`
-(`python -m lumen.compare report`); the references are built from the manifest's recipes in lumen's lumen-sim image
-(`python -m lumen.compare reference build`; `refs/README.md` says what each recipe runs). These, and the gradient gates on 64 seeds, need a GPU and run before a release, not in CI.
+The README shows a comparison end to end; lumen's [CLI page](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/reference/cli.md)
+lists every check (`python -m lumen.compare ... --package lumen_wc`), and [refs/README.md](../refs/README.md) what each
+reference runs and how to build it.

@@ -22,7 +22,6 @@ from pathlib import Path
 
 import numpy as np
 
-from lumen._env import tool_environment
 from lumen.compare.recipes import EVENT
 
 HERE = Path(__file__).parent / "wcsim_run"
@@ -85,7 +84,7 @@ def run_chunk(r, inputs, k, n, out) -> None:
                            cwd=run, stdout=log, stderr=subprocess.STDOUT, check=True)  # fmt: skip
         stem = out / f"s{s}"
         # the dictionary's headers are found on ROOT_INCLUDE_PATH, before the library loads
-        env = tool_environment(ROOT_INCLUDE_PATH=str(wcsim / "include" / "WCSim"))
+        env = dict(os.environ, ROOT_INCLUDE_PATH=str(wcsim / "include" / "WCSim"))
         with open(out / f"s{s}_dump.log", "w") as log:
             dump = f'{HERE / "dump_hits.C"}("{root}", "{stem}")'
             subprocess.run(["root.exe", "-l", "-b", "-q", "-e", 'gSystem->Load("libWCSimRoot")', dump], cwd=out,
