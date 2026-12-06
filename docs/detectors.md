@@ -61,10 +61,10 @@ measurements: their per-photoelectron time spread is WCSim's smear of a digit at
 says so in its note (`provenance["warning"]`, read with `lumen.sensors.load_model("lumen_wc:sk_r3600").provenance`; a
 transcribed set's note is not warned at load).
 
-## Validation summary (0.2.3)
+## Validation summary (0.2.4)
 
-Every gated row of the 0.2.3 checks (charge, geometry and gradients; lumen 0.2.3, lumen-sim 0.2.3) passes, 292 of
-292: the numbers are in [validation-report.md](validation-report.md).
+Every gated row of the 0.2.4 checks (charge, Geant4 events, geometry and gradients; lumen 0.2.4, lumen-sim 0.2.4)
+passes, 308 of 308: the numbers are in [validation-report.md](validation-report.md).
 
 **ANNIE against WCSim.** ANNIE's WCSim runs on Geant4 10.1.3, which loses 7 to 8 % of the light reflected off the
 inner-structure frame where g4ref and lumen agree (a navigation difference of that Geant4 build, measured with a minimal
