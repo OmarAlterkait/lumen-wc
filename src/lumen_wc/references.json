@@ -499,6 +499,17 @@
     "--wcsim-hits",
     "--cherenkov"
    ]
+  },
+  "sk-g4ref-examples": {
+   "tool": "g4ref",
+   "detector": "sk",
+   "geometry": "original",
+   "events": "sources/sk_examples.json",
+   "flags": [
+    "--wcsim-hits",
+    "--cherenkov",
+    "--geant4-stock"
+   ]
   }
  }
 }

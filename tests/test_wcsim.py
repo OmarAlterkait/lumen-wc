@@ -135,6 +135,23 @@ def test_the_engine_lumen_follows_gates_and_other_references_of_its_detector_cro
     assert "annie" not in gate
 
 
+def test_the_examples_recipe_regenerates_lumen_wc_0_2_0_s_two_events():
+    """sk-g4ref-examples runs what made the events lumen-wc 0.2.0 downloaded (g4ref-events-wc-933e631d, their
+    meta): the original GDML, a mu- and an e- of 600 MeV at the centre along x, seeds 3111001 and 3111002, Cherenkov
+    light, WCSim's hit rule and Geant4's own Cherenkov count (--geant4-stock); built in lumen-sim it gives the same
+    steps and hits, bit for bit (refs/README.md)."""
+    from lumen.compare import recipes
+
+    r = recipes.recipe("sk-g4ref-examples", (REFERENCES,))
+    assert (r["tool"], r["detector"], r["geometry"]) == ("g4ref", "sk", "original")
+    assert set(r["flags"]) == {"--wcsim-hits", "--cherenkov", "--geant4-stock"}
+    rows = json.loads((Path(REFERENCES).parent / r["events"]).read_text())["rows"]
+    assert [(x["name"], x["particle"], x["mev"], x["vertex_m"], x["direction"], x["seed"]) for x in rows] == [
+        ("sk_mu600", "mu-", 600.0, [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], 3111001),
+        ("sk_e600", "e-", 600.0, [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], 3111002),
+    ]
+
+
 def test_no_reference_is_downloaded():
     """Every reference the checks and notebooks compare against is built by a recipe in lumen-sim
     (refs/README.md): the manifest lists no fixed product, so nothing is fetched."""
