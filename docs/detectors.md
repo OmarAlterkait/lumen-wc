@@ -61,10 +61,11 @@ measurements: their per-photoelectron time spread is WCSim's smear of a digit at
 says so in its note (`provenance["warning"]`, read with `lumen.sensors.load_model("lumen_wc:sk_r3600").provenance`; a
 transcribed set's note is not warned at load).
 
-## Validation summary (0.2.4)
+## Validation summary
 
-Every gated row of the 0.2.4 checks (charge, Geant4 events, geometry and gradients; lumen 0.2.4, lumen-sim 0.2.4)
-passes, 308 of 308: the numbers are in [validation-report.md](validation-report.md).
+Every gated row of the checks (charge, Geant4 events, geometry and gradients; references built in lumen-sim 0.2.4)
+passes, 306 of 306: the numbers are in [validation-report.md](validation-report.md). (0.2.4 had 308: the two were
+ANNIE's WCSim cross-check's, which is no longer run.)
 
 **ANNIE.** ANNIE is validated against Geant4 10.7.4 on the same GDML (`annie_g4`, lumen 0.99958 ± 0.00086 times
 g4ref in 0.2.4) and by its gradients check. It has no WCSim cross-check: ANNIE's WCSim runs on Geant4 10.1.3, which
