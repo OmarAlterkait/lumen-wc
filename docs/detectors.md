@@ -74,6 +74,6 @@ g4ref and lumen agree (a navigation difference of that Geant4 build, measured wi
 
 ## Comparisons
 
-The README shows a comparison end to end; lumen's [CLI page](https://github.com/OmarAlterkait/lumen/blob/v0.2.4/docs/reference/cli.md)
+The README shows a comparison end to end; lumen's [CLI page](https://github.com/OmarAlterkait/lumen/blob/v0.2.5/docs/reference/cli.md)
 lists every check (`python -m lumen.compare ... --package lumen_wc`), and [refs/README.md](../refs/README.md) what each
 reference runs and how to build it.
