@@ -119,7 +119,8 @@ def test_the_engine_lumen_follows_gates_and_other_references_of_its_detector_cro
     """g4ref (Geant4 10.7.4; what g4ref changes in it: refs/README.md) on the overlap-free export gates, with its run
     on the original GDML named beside it where the export rewrote overlaps (ANNIE, Hyper-K ID and OD; none where it
     is written as it is: Super-K, WCTE, Hyper-K, IWCD);
-    every detector's other simulation, WCSim, is then a reported cross-check. No entry scales a parameter to pass."""
+    every detector's other simulation, WCSim, is then a reported cross-check (ANNIE has none: its WCSim runs on
+    Geant4 10.1.3, which lumen-sim does not hold). No entry scales a parameter to pass."""
     from lumen.compare import references
 
     gate = testing.check_references_gate(REFERENCES)
@@ -130,7 +131,31 @@ def test_the_engine_lumen_follows_gates_and_other_references_of_its_detector_cro
     plain = ("sk_g4", "wcte_g4", "hk_g4", "iwcd_g4")  # their exports rewrote nothing
     assert all(originals[n] is None for n in plain)
     assert all(originals[n] == n[:-3].replace("_", "-") + "-g4ref-original" for n in g4 if n not in plain)
-    assert not any(gate[n] for n in ("wcte", "annie", "sk", "hk", "iwcd", "hk_id", "hk_od"))  # WCSim: cross-checks
+    assert not any(gate[n] for n in ("wcte", "sk", "hk", "iwcd", "hk_id", "hk_od"))  # WCSim: cross-checks
+    assert "annie" not in gate
+
+
+def test_the_examples_recipe_regenerates_lumen_wc_0_2_0_s_two_events():
+    """sk-g4ref-examples runs what made the events lumen-wc 0.2.0 downloaded (g4ref-events-wc-933e631d, their
+    meta): the original GDML, a mu- and an e- of 600 MeV at the centre along x, seeds 3111001 and 3111002, Cherenkov
+    light, WCSim's hit rule and Geant4's own Cherenkov count (--geant4-stock); built in lumen-sim it gives the same
+    steps and hits, bit for bit (refs/README.md)."""
+    from lumen.compare import recipes
+
+    r = recipes.recipe("sk-g4ref-examples", (REFERENCES,))
+    assert (r["tool"], r["detector"], r["geometry"]) == ("g4ref", "sk", "original")
+    assert set(r["flags"]) == {"--wcsim-hits", "--cherenkov", "--geant4-stock"}
+    rows = json.loads((Path(REFERENCES).parent / r["events"]).read_text())["rows"]
+    assert [(x["name"], x["particle"], x["mev"], x["vertex_m"], x["direction"], x["seed"]) for x in rows] == [
+        ("sk_mu600", "mu-", 600.0, [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], 3111001),
+        ("sk_e600", "e-", 600.0, [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], 3111002),
+    ]
+
+
+def test_no_reference_is_downloaded():
+    """Every reference the checks and notebooks compare against is built by a recipe in lumen-sim
+    (refs/README.md): the manifest lists no fixed product, so nothing is fetched."""
+    assert json.loads(Path(REFERENCES).read_text())["products"] == {}
 
 
 def test_every_detector_s_mc_gate_entry_names_its_keys_and_sources():

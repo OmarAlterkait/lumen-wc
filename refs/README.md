@@ -21,22 +21,21 @@ python -m lumen.compare events sk_events --package lumen_wc --detector-file sk.l
 | `sk-`, `wcte-`, `hk-`, `iwcd-g4ref-export` | g4ref (lumen's `src/lumen/compare/g4ref.cc`, Geant4 10.7.4), `--wcsim-hits`, sensors `^InteriorWCPMT` | the detector's overlap-free export (`python -m lumen.compare export`); written as it is, so no run on the original | `src/lumen_wc/sources/<det>.cfg` |
 | `annie-`, `hk-id-`, `hk-od-g4ref-export` and their `-original` | the same (`hk-od`: `--wls-profile exponential`, WCSim's G4OpWLS profile) | the export, which cut overlaps; and the original GDML the detector is converted from, its run reported beside the export's (the same seed: paired photon for photon) | the same |
 | `sk-`, `wcte-g4ref-events-export` (the `events` checks `sk_events`, `wcte_events`) | g4ref, `--wcsim-hits --cherenkov`, one particle-gun event per row | the export | `src/lumen_wc/sources/<det>_events.json` (lumen's `tools/g4ref/events.py table`): 100 mu- and 100 e- each, Super-K 600 MeV in r < 14.9 m, \|z\| < 16.1 m (seeds 31, 32), WCTE 300 MeV in r < 1.0 m, \|y\| < 0.85 m (seeds 41, 42), isotropic |
+| `sk-g4ref-examples` (notebook 00's and the README's events) | g4ref, `--wcsim-hits --cherenkov --geant4-stock` (Geant4 10.7.4's own Cherenkov photon count, as lumen-wc 0.2.0's g4ref) | the original GDML | `src/lumen_wc/sources/sk_examples.json`: a mu- and an e- of 600 MeV at the tank's centre along x (seeds 3111001, 3111002); regenerates lumen-wc 0.2.0's downloaded `g4ref-events-wc-933e631d` (`sk_mu600.npz`, `sk_e600.npz`), every step and hit the same |
 | `wcsim-sk`, `wcsim-wcte`, `wcsim-hk`, `wcsim-iwcd`, `wcsim-hk-id`, `wcsim-hk-od` | WCSim e2dc7a48 in lumen-sim (Geant4 10.7.4; `lumen_wc.wcsim_tool`): `src/lumen_wc/wcsim_run/macros/<macro>.mac`, no QE, no collection efficiency, no dark noise, true hits of trigger 0 read by `wcsim_run/dump_hits.C` | WCSim's own | the same |
 
-Fixed inputs, not rebuilt (each file's sha256 in the manifest):
+Nothing is downloaded: every Geant4 and WCSim reference the checks and the validation report compare against is
+built by its recipe in lumen-sim. The MC gate stores nothing: `python -m lumen.compare gate --package lumen_wc` runs
+lumen's latest release tag (or `--base REF`) and the working tree on the same GPU, photons and seeds and compares their
+records bit for bit (lumen's `lumen.compare.mc`).
 
-- `wcsim-annie-e88314b`: ANNIEsoft's WCSim e88314b (with `wcsim/patches/wcsim_annie_gdml.patch`) on Geant4 10.1.3,
-  in the public image `docker.io/anniesoft/wcsim` (its digest in the manifest's producer), which lumen-sim does not
-  hold; run by this repository's `refs/wcsim/run.sh` and `macros/annie.mac` as of lumen-wc 0.2.0 (the macro is now
-  `src/lumen_wc/wcsim_run/macros/annie.mac`). A reported cross-check (`annie_g4` gates). To regenerate: below.
-- `g4ref-events-wc-933e631d` (two Geant4 events of Super-K, a muon and an electron of 600 MeV, the notebooks'
-  examples).
-- The MC gate stores nothing: `python -m lumen.compare gate --package lumen_wc` runs lumen's latest release tag (or `--base REF`) and the working tree
-  on the same GPU, photons and seeds and compares their records bit for bit (lumen's `lumen.compare.mc`).
+ANNIE has no WCSim reference: ANNIE's WCSim (ANNIEsoft/WCSim e88314b) runs on Geant4 10.1.3, which lumen-sim does not
+hold. ANNIE is validated by `annie_g4` (g4ref on its export, with its run on the original GDML) and its gradients
+check.
 
-## Regenerating ANNIE's products
+## Regenerating ANNIE's GDML
 
-`wcsim-annie-e88314b` and ANNIE's shipped GDML (`src/lumen_wc/gdml/annie_v2.gdml.xz`) come from ANNIEsoft/WCSim
+ANNIE's shipped GDML (`src/lumen_wc/gdml/annie_v2.gdml.xz`) comes from ANNIEsoft/WCSim
 e88314b31266255ed02a95ce87677f92d4c2db22 with `wcsim/patches/wcsim_annie_gdml.patch` and
 `wcsim/patches/wcsim_annie_optics_dump.patch`, built and run in ANNIE's public image, pinned by digest:
 
@@ -52,12 +51,6 @@ apptainer exec annie.sif bash -c "source /home/annie/WCSim/WCSim/sourceme; cd bu
 python $LUMEN_WC/refs/wcsim/annie_v2_merge.py annie_v2_raw.gdml annie_v2_optics.tsv annie_v2.gdml
 python -m lumen.gdml.repair annie_v2.gdml annie_v2_repaired.gdml   # the shipped annie_v2.gdml, xz-compressed
 ```
-
-The hits are WCSim runs of the same build of e88314b with the GDML patch only, by lumen-wc 0.2.0's
-`refs/wcsim/run.sh annie hits src/lumen_wc/sources/annie.cfg OUT 8` (one array task per chunk; the script is at tag
-`v0.2.0`, replaced since by `lumen_wc.wcsim_tool`), reduced by lumen
-0.2.0's `tools/g4ref/reduce.py hits OUT STORE wcsim-annie-e88314b --config annie.cfg`, with `--input`
-`annie_v2.gdml` and the build's `macros/tuning_parameters.mac`.
 
 The GDML is regenerable up to two things that change with every process, so a new file is never the same bytes:
 the object names' pointer addresses, and the RINDEX values of `WaterBSCellSurface`, which ANNIE's WCSim leaves
