@@ -29,6 +29,10 @@ built by its recipe in lumen-sim. The MC gate stores nothing: `python -m lumen.c
 lumen's latest release tag (or `--base REF`) and the working tree on the same GPU, photons and seeds and compares their
 records bit for bit (lumen's `lumen.compare.mc`).
 
+Two sets of Geant4 events: the `*-g4ref-events-export` ones, on the export, are what the gated `events` checks and
+notebook 02 compare against; `sk-g4ref-examples`, lumen-wc 0.2.0's two events rebuilt, serve notebook 00's
+`GEANT4_EVENTS` switch and the README's Geant4 block, and gate nothing.
+
 ANNIE has no WCSim reference: ANNIE's WCSim (ANNIEsoft/WCSim e88314b) runs on Geant4 10.1.3, which lumen-sim does not
 hold. ANNIE is validated by `annie_g4` (g4ref on its export, with its run on the original GDML) and its gradients
 check.
